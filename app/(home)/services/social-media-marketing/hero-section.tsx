@@ -1,181 +1,151 @@
-"use client"
+"use client";
 
-import gsap from 'gsap'
-import { useGSAP } from '@gsap/react'
-import Image from 'next/image'
-import { useRef } from 'react'
-import { MotionPathPlugin } from 'gsap/MotionPathPlugin'
+import Image from "next/image";
+import { Button } from "@/components/ui/button";
+import { ArrowUpRight, Calendar } from "lucide-react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
+import { useRef } from "react";
 
-import Icon1 from '@/public/icons/dig_mark/1.svg'
-import Icon2 from '@/public/icons/dig_mark/2.svg'
-import Icon3 from '@/public/icons/dig_mark/3.svg'
-import Icon4 from '@/public/icons/dig_mark/4.svg'
-import Icon5 from '@/public/icons/dig_mark/5.svg'
-import Icon6 from '@/public/icons/dig_mark/6.svg'
-import Icon7 from '@/public/icons/dig_mark/7.svg'
-import Icon8 from '@/public/icons/dig_mark/8.svg'
-import Icon9 from '@/public/icons/dig_mark/9.svg'
+export const HeroSection = () => {
+  const containerRef = useRef<HTMLElement | null>(null);
 
-const data = {
-    heading: 'Digital Marketing',
-    subHeading: 'Strategic campaigns that deliver real visibility, engagement & conversions.',
-}
+  gsap.registerPlugin(useGSAP);
 
-import { BlobAnimation } from './BlobAnimation'
+  useGSAP(() => {
+    const tl = gsap.timeline();
 
-const HeroSection = ({ heading, subHeading }: { heading: string, subHeading: string }) => {
-    const containerRef = useRef<HTMLElement | null>(null)
-    const imageRef = useRef(null)
-    const headingRef = useRef(null)
-    const subHeadingRef = useRef(null)
-    const overlayRef = useRef(null)
+    tl.fromTo(
+      ".hero-text",
+      { opacity: 0, y: 40 },
+      { opacity: 1, y: 0, duration: 1, stagger: 0.15, ease: "power4.out" }
+    );
 
+    tl.fromTo(
+      ".megaphone-img",
+      { opacity: 0, scale: 0.8, rotation: -10 },
+      { opacity: 1, scale: 1, rotation: 0, duration: 1, ease: "back.out(1.7)" },
+      "-=0.5"
+    );
 
-    gsap.registerPlugin(useGSAP, MotionPathPlugin)
+    gsap.to(".megaphone-img", {
+      y: 20,
+      rotation: 2,
+      duration: 3,
+      repeat: -1,
+      yoyo: true,
+      ease: "sine.inOut"
+    });
 
-    useGSAP(() => {
-        const icons_array = gsap.utils.toArray<SVGSVGElement>('.service-icon')
-        const icons_path = gsap.utils.toArray<SVGPathElement>('.service-icon path')
+    const icons = gsap.utils.toArray(".floating-icon");
+    if (icons.length > 0) {
+      tl.fromTo(
+        icons,
+        { opacity: 0, scale: 0, rotation: -45 },
+        { 
+          opacity: 1, 
+          scale: 1, 
+          rotation: 0, 
+          duration: 0.8, 
+          stagger: 0.1, 
+          ease: "back.out(1.5)" 
+        },
+        "-=0.5"
+      );
 
-        gsap.set(overlayRef.current, {
-            opacity: 1,
-            background: 'linear-gradient(270deg, #FFFFFF 98.49%, #000000 100%)',
-        })
+      icons.forEach((icon, i) => {
+        gsap.to(icon as HTMLElement, {
+          y: i % 2 === 0 ? -30 : 30,
+          x: i % 2 === 0 ? 15 : -15,
+          rotation: i % 2 === 0 ? 15 : -15,
+          duration: 3 + i * 0.5,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut",
+          delay: i * 0.2
+        });
+      });
+    }
 
-        const tl = gsap.timeline()
+  }, { scope: containerRef });
 
-        // heading
-        tl.fromTo(
-            headingRef.current,
-            { y: -1000, color: 'black' },
-            { y: 0, duration: 5, ease: 'power2.out', color: 'white' }
-        )
+  return (
+    <section ref={containerRef} className="relative w-full min-h-[90vh] bg-black text-white flex items-center justify-center overflow-hidden pt-20 pb-20 lg:pb-0">
+      <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#d9480f] opacity-20 blur-[150px] rounded-full pointer-events-none" />
 
-        // sub heading
-        tl.fromTo(
-            subHeadingRef.current,
-            { y: -1000, color: 'black' },
-            { y: 0, duration: 5, ease: 'power2.out', color: 'white' },
-            0
-        )
+      <div className="container mx-auto px-6 relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+        
+        {/* Mobile Heading */}
+        <h1 className="hero-text text-4xl md:text-5xl font-bold leading-tight lg:hidden w-full text-left mt-8 order-1">
+          Social Media <span className="text-[#f97316]">Marketing</span>
+        </h1>
 
-        // image
-        tl.fromTo(
-            imageRef.current,
-            { opacity: 0, scale: 0.5 },
-            { opacity: 1, scale: 1, duration: 2, ease: 'bounce.out' },
-            3
-        )
+        {/* Text Content */}
+        <div className="flex flex-col items-start gap-6 max-w-2xl order-3 lg:order-1 w-full">
+          <h1 className="hero-text text-4xl md:text-5xl lg:text-7xl font-bold leading-tight hidden lg:block">
+            Social Media <span className="text-[#f97316]">Marketing</span>
+          </h1>
+          
+          <p className="hero-text text-xl text-gray-200 font-semibold max-w-lg mt-4 lg:mt-0">
+            Transform your online presence with expert social media marketing. We craft engaging content, targeted campaigns, and data-driven strategies to boost your brand, drive real engagement, and deliver measurable business results.
+          </p>
+          
+          <div className="hero-text flex flex-col sm:flex-row flex-wrap items-start sm:items-center gap-4 mt-2 w-full lg:w-auto">
+            <Button className="bg-white text-black lg:hover:bg-gray-200 active:scale-95 rounded-full px-8 py-6 text-base font-semibold transition-all w-full sm:w-auto">
+              Grow Your Business <ArrowUpRight className="ml-2 w-5 h-5" />
+            </Button>
+            <Button variant="ghost" className="text-white lg:hover:text-[#f97316] lg:hover:bg-transparent active:scale-95 rounded-full px-4 sm:px-8 py-6 text-base font-semibold group transition-all w-full sm:w-auto justify-start sm:justify-center">
+              <span className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center mr-3 lg:group-hover:bg-[#f97316]/20 transition-all shrink-0">
+                <Calendar className="w-4 h-4" />
+              </span>
+              Book a Consultation
+            </Button>
+          </div>
+        </div>
 
-        // icons path color change
-        tl.to(icons_path, { fill: '#ffffff', duration: 5, ease: 'none' }, 0)
-
-        // icons position (motion path)
-        icons_array.forEach((icon) => {
-            const startX = gsap.utils.random(-80, 80)
-            const startY = gsap.utils.random(-60, 60)
-            const midX = gsap.utils.random(-40, 40)
-            const midY = gsap.utils.random(-30, 30)
-
-            tl.to(
-                icon,
-                {
-                    motionPath: {
-                        path: [
-                            { x: startX, y: startY },
-                            { x: midX, y: midY },
-                            { x: 0, y: 0 },
-                        ],
-                        curviness: 1.5,
-                    },
-                    duration: 5,
-                    ease: 'power2.out',
-                },
-                0
-            )
-        })
-
-        // overlay gradient transitions
-        tl.to(
-            overlayRef.current,
-            {
-                background: 'linear-gradient(246.46deg, #FFFFFF 46.75%, #000000 100%)',
-                duration: 1,
-                ease: 'none',
-            },
-            0
-        )
-        tl.to(
-            overlayRef.current,
-            {
-                background: 'linear-gradient(136.7deg, #FFFFFF 24.53%, #000000 51.49%)',
-                duration: 1,
-                ease: 'none',
-            },
-            '>'
-        )
-        tl.to(
-            overlayRef.current,
-            { background: '#000000', opacity: 0.45, duration: 1, ease: 'none' },
-            '>'
-        )
-        tl.to(
-            overlayRef.current,
-            { opacity: 0, duration: 1, ease: 'none', pointerEvents: 'none' },
-            '>'
-        )
-    }, { scope: containerRef })
-
-    return (
-        <section
-            className="relative min-h-[calc(100vh-95px)] w-full font-kumbh bg-black"
-            ref={containerRef}
-        >
-            {/* icon container — behind text, clipped to section */}
-            <div className="absolute inset-0 z-10 icon-container pointer-events-none overflow-hidden">
-                <Icon1 className="w-10 h-10 sm:w-14 sm:h-14 lg:w-16 lg:h-16 service-icon absolute top-[3%] left-[3%]" />
-                <Icon5 className="w-10 h-10 sm:w-14 sm:h-14 lg:w-16 lg:h-16 service-icon absolute top-[3%] right-[3%]" />
-                <Icon6 className="w-10 h-10 sm:w-14 sm:h-14 lg:w-16 lg:h-16 service-icon absolute top-[5%] right-[18%] hidden sm:block" />
-                <Icon4 className="w-10 h-10 sm:w-14 sm:h-14 lg:w-16 lg:h-16 service-icon absolute top-[44%] left-[1%] lg:left-[3%]" />
-                <Icon2 className="w-10 h-10 sm:w-14 sm:h-14 lg:w-16 lg:h-16 service-icon absolute bottom-[5%] left-[2%] lg:left-[5%]" />
-                <Icon9 className="w-10 h-10 sm:w-14 sm:h-14 lg:w-16 lg:h-16 service-icon absolute top-[44%] right-[1%] lg:right-[3%]" />
-                <Icon7 className="w-10 h-10 sm:w-14 sm:h-14 lg:w-16 lg:h-16 service-icon absolute bottom-[10%] right-[2%] lg:right-[8%]" />
-                <Icon8 className="w-10 h-10 sm:w-14 sm:h-14 lg:w-16 lg:h-16 service-icon absolute bottom-[3%] left-[12%] hidden sm:block" />
-                <Icon3 className="w-10 h-10 sm:w-14 sm:h-14 lg:w-16 lg:h-16 service-icon absolute bottom-[3%] right-[12%] hidden sm:block" />
-            </div>
-
-            {/* foreground content */}
-            <div className="absolute inset-0 flex flex-col justify-center items-center z-30 px-6 text-center">
-                <Image
-                    src="/services/digital_marketing.png"
-                    alt="Digital Marketing"
-                    width={330}
-                    height={330}
-                    priority
-                    className="object-cover w-40 h-40 sm:w-56 sm:h-56 md:w-72 md:h-72 lg:w-96 lg:h-96 mb-4 lg:mb-0"
-                    ref={imageRef}
-                />
-                <h1
-                    className="scroll-m-20 text-center text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tight text-balance mb-4 md:mb-10 lg:mb-16"
-                    ref={headingRef}
-                >
-                    {heading}
-                </h1>
-                <h2
-                    className="scroll-m-20 pb-2 text-base sm:text-xl md:text-2xl lg:text-3xl font-semibold tracking-tight first:mt-0 max-w-2xl"
-                    ref={subHeadingRef}
-                >
-                    {subHeading}
-                </h2>
-            </div>
-
-            {/* overlay */}
-            <div className="absolute inset-0 z-20" ref={overlayRef} />
-
-            {/* blob animation — separated component */}
-            <BlobAnimation containerRef={containerRef} />
-        </section>
-    )
-}
-
-export { HeroSection }
+        {/* Media Content */}
+        <div className="order-2 relative flex justify-center items-center h-[350px] sm:h-[500px] lg:h-[700px] w-full">
+          <div className="absolute inset-0 flex items-center justify-center">
+            <Image 
+              src="/social-media/megaphone.png" 
+              alt="Megaphone" 
+              width={600} 
+              height={600} 
+              className="megaphone-img object-contain drop-shadow-[0_0_80px_rgba(249,115,22,0.3)] z-10 max-w-full h-auto"
+              priority
+              unoptimized
+            />
+            <Image 
+              src="/social-media/insta.webp" 
+              alt="Instagram" 
+              width={160} 
+              height={160} 
+              className="floating-icon absolute top-4 left-4 lg:top-10 lg:left-0 z-20 w-16 h-16 sm:w-20 sm:h-20 lg:w-32 lg:h-32 object-contain" 
+            />
+            <Image 
+              src="/social-media/linkedin.webp" 
+              alt="LinkedIn" 
+              width={160} 
+              height={160} 
+              className="floating-icon absolute top-10 right-4 lg:top-20 lg:right-0 z-20 w-16 h-16 sm:w-20 sm:h-20 lg:w-32 lg:h-32 object-contain"
+            />
+            <Image 
+              src="/social-media/ana.webp" 
+              alt="Analytics" 
+              width={160} 
+              height={160} 
+              className="floating-icon absolute bottom-10 right-10 lg:bottom-20 lg:right-20 z-20 w-20 h-20 sm:w-24 sm:h-24 lg:w-36 lg:h-36 object-contain"
+            />
+            <Image 
+              src="/social-media/Neon Social Media Icon Tiles.webp" 
+              alt="Tiles" 
+              width={160} 
+              height={160} 
+              className="floating-icon absolute bottom-4 left-10 lg:bottom-10 lg:left-20 z-20 w-20 h-20 sm:w-24 sm:h-24 lg:w-36 lg:h-36 object-contain"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};

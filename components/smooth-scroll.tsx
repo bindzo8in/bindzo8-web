@@ -7,6 +7,11 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { usePathname } from "next/navigation";
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
+ScrollTrigger.defaults({
+  fastScrollEnd: true,
+  preventOverlaps: true
+});
 
 export default function SmoothScroll({
   children,
@@ -78,8 +83,21 @@ export default function SmoothScroll({
   }, []);
 
   useEffect(() => {
+    if (typeof window !== "undefined") {
+      window.history.scrollRestoration = "manual";
+    }
+  }, []);
+
+  useEffect(() => {
     if (lenisRef.current) {
       lenisRef.current.scrollTo(0, { immediate: true });
+      
+      // Delay ScrollTrigger refresh to allow Next.js route components to finish mounting
+      const timeout = setTimeout(() => {
+        ScrollTrigger.refresh();
+      }, 150);
+
+      return () => clearTimeout(timeout);
     }
   }, [pathname]);
 

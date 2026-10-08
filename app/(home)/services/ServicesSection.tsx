@@ -5,16 +5,16 @@ import { useRouter } from "next/navigation";
 
 const services = [
   {
-    id: "digital-marketing",
-    title: "Digital Marketing",
+    id: "social-media-marketing",
+    title: "Social Media Marketing",
     items: [
-      "Search Engine Optimization",
-      "Social Media Marketing",
-      "Search Engine Marketing",
-      "Content Marketing",
-      "Influencer Marketing",
+      "Profile Creation & Optimization",
+      "Social Media Management",
+      "Content Creation & Design",
+      "Paid Campaign",
     ],
-    icon: '/services_icons/digi_marketing.png'
+    icon: '/services_icons/digi_marketing.png',
+    link: '/services/social-media-marketing'
   },
   {
     id: "website-development",
@@ -27,7 +27,8 @@ const services = [
       "SEO Services",
       "CRM Development",
     ],
-    icon: '/services_icons/web_dev.png'
+    icon: '/services_icons/web_dev.png',
+    link: '/services/website-development'
   },
   {
     id: "mobile-app",
@@ -38,7 +39,8 @@ const services = [
       "App Testing & Performance Optimization",
       "App Launch, Deployment & Maintenance",
     ],
-    icon: '/services_icons/mobile_app.png'
+    icon: '/services_icons/mobile_app.png',
+    link: '/services/mobile-app'
   },
   {
     id: "seo",
@@ -49,7 +51,8 @@ const services = [
       "Backlink Strategy & Off-Page SEO",
       "Website Ranking & Performance Boost"
     ],
-    icon: '/services_icons/seo.png'
+    icon: '/services_icons/seo.png',
+    link: '/services/seo'
   },
   {
     id: "graphic-design",
@@ -60,7 +63,8 @@ const services = [
       "Package & Label Design",
       "UI & UX Design"
     ],
-    icon: '/services_icons/graphic-design.png'
+    icon: '/services_icons/graphic-design.png',
+    link: '/services/graphic-design'
   },
   {
     id: "video-editing",
@@ -71,7 +75,8 @@ const services = [
       "Promo, Ad & Reels Editing",
       "Color Grading & Visual Enhancements"
     ],
-    icon: '/services_icons/video_editing.png'
+    icon: '/services_icons/video_editing.png',
+    link: '/services/video-editing'
   },
 ];
 
@@ -91,7 +96,7 @@ export default function ServicesSection() {
           <div
             key={service.id}
             className="bg-[#151515] rounded-xl p-7 flex flex-col gap-4 shadow-xl border border-white/5 transition-transform hover:-translate-y-1"
-            onClick={() => router.push(`/service/${service.id}`)}
+            onClick={() => router.push(service.link)}
           >
             {/* Icon placeholder */}
             <div className="w-32 h-24 mx-auto bg-transparent flex items-center justify-center">

@@ -1,177 +1,270 @@
-"use client"
+"use client";
 
-import gsap from 'gsap'
-import { useGSAP } from '@gsap/react'
-import Image from 'next/image'
-import { useRef } from 'react'
-import { MotionPathPlugin } from 'gsap/MotionPathPlugin'
+import Image from "next/image";
+import { useRef } from "react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-import Icon1 from '@/public/icons/dig_mark/1.svg'
-import Icon2 from '@/public/icons/dig_mark/2.svg'
-import Icon3 from '@/public/icons/dig_mark/3.svg'
-import Icon4 from '@/public/icons/dig_mark/4.svg'
-import Icon5 from '@/public/icons/dig_mark/5.svg'
-import Icon6 from '@/public/icons/dig_mark/6.svg'
-import Icon7 from '@/public/icons/dig_mark/7.svg'
-import Icon8 from '@/public/icons/dig_mark/8.svg'
-import Icon9 from '@/public/icons/dig_mark/9.svg'
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
+const websiteAssets = [
+  "/assets/website-development/10.webp",
+  "/assets/website-development/1.webp",
+  "/assets/website-development/2.webp",
+  "/assets/website-development/3.webp",
+  "/assets/website-development/4.webp",
+  "/assets/website-development/5.webp",
+  "/assets/website-development/6.webp",
+  "/assets/website-development/7.webp",
+  "/assets/website-development/8.webp",
+  "/assets/website-development/9.webp",
+];
 
-import { BlobAnimation } from './BlobAnimation'
+const HeroSection = () => {
+  const containerRef = useRef<HTMLElement>(null);
+  const bgRef = useRef<HTMLDivElement>(null);
+  const textRef = useRef<HTMLDivElement>(null);
+  const orbitRef = useRef<HTMLDivElement>(null);
 
-const HeroSection = ({ heading, subHeading }: { heading: string, subHeading: string }) => {
-    const containerRef = useRef<HTMLElement | null>(null)
-    const imageRef = useRef(null)
-    const headingRef = useRef(null)
-    const subHeadingRef = useRef(null)
-    const overlayRef = useRef(null)
+  useGSAP(() => {
+    let mm = gsap.matchMedia();
 
+    mm.add("(min-width: 768px)", () => {
+      // Parallax for desktop only to avoid mobile jank
+      gsap.to(bgRef.current, {
+        yPercent: 50,
+        ease: "none",
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: "top top",
+          end: "bottom top",
+          scrub: 1.5,
+        }
+      });
 
-    gsap.registerPlugin(useGSAP, MotionPathPlugin)
+      gsap.to(textRef.current, {
+        yPercent: 30,
+        ease: "none",
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: "top top",
+          end: "bottom top",
+          scrub: 1.5,
+        }
+      });
 
-    useGSAP(() => {
-        const icons_array = gsap.utils.toArray<SVGSVGElement>('.service-icon')
-        const icons_path = gsap.utils.toArray<SVGPathElement>('.service-icon path')
+      gsap.to(orbitRef.current, {
+        yPercent: 15,
+        ease: "none",
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: "top top",
+          end: "bottom top",
+          scrub: 1.5,
+        }
+      });
+    });
+  }, { scope: containerRef });
 
-        gsap.set(overlayRef.current, {
-            opacity: 1,
-            background: 'linear-gradient(270deg, #FFFFFF 98.49%, #000000 100%)',
-        })
+  return (
+    <section ref={containerRef} className="relative min-h-dvh w-full font-kumbh bg-[#05050a] text-white overflow-hidden flex flex-col items-center pt-20 sm:pt-28 pb-0">
+      
+      {/* Background Glows and Accents */}
+      <div 
+        ref={bgRef}
+        className="absolute inset-0 z-0 pointer-events-none overflow-hidden"
+      >
+        <div className="absolute top-[50%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-100 h-[400px] sm:w-[800px] sm:h-[800px] bg-[#d3325c]/20 rounded-full blur-[120px] sm:blur-[180px]" />
+        
+        <div className="absolute -top-20 -right-20 sm:-top-40 sm:-right-40 w-[300px] h-[300px] sm:w-[600px] sm:h-[600px] opacity-20 pointer-events-none">
+          <div className="absolute inset-0 border border-[#d3325c]/50 rounded-full scale-[0.4]" />
+          <div className="absolute inset-0 border border-[#d3325c]/50 rounded-full scale-[0.6]" />
+          <div className="absolute inset-0 border border-[#d3325c]/50 rounded-full scale-[0.8]" />
+          <div className="absolute inset-0 border border-[#d3325c]/50 rounded-full scale-[1.0]" />
+        </div>
+      </div>
 
-        const tl = gsap.timeline()
+      {/* Text Content (Centered at the top) */}
+      <div 
+        ref={textRef}
+        className="z-30 flex flex-col items-center text-center px-4 mb-8 sm:mb-16 will-change-transform"
+      >
+        <div className="text-white text-lg sm:text-2xl md:text-3xl tracking-[0.2em] font-medium mb-1 sm:mb-2">
+          YOUR
+        </div>
+        <div className="text-5xl sm:text-7xl md:text-[7rem] lg:text-[9rem] font-black text-transparent bg-clip-text bg-gradient-to-b from-[#f5b546] to-[#d3325c] leading-[0.9] mb-1 sm:mb-2 drop-shadow-[0_0_30px_rgba(211,50,92,0.3)]">
+          WEBSITE
+        </div>
+        <div className="text-4xl sm:text-6xl md:text-[6rem] lg:text-[8rem] font-black text-white leading-[0.9] mb-6 sm:mb-8 drop-shadow-xl">
+          SPEAKS
+        </div>
+        <div className="flex items-center gap-4 sm:gap-6 text-white/90 text-xl sm:text-3xl md:text-4xl font-light">
+          <span className="w-12 sm:w-20 md:w-24 h-[2px] bg-[#d3325c]"></span>
+          <span>before you do</span>
+          <span className="w-12 sm:w-20 md:w-24 h-[2px] bg-[#d3325c]"></span>
+        </div>
+      </div>
 
-        // heading
-        tl.fromTo(
-            headingRef.current,
-            { y: -1000, color: 'black' },
-            { y: 0, duration: 5, ease: 'power2.out', color: 'white' }
-        )
+      {/* 3D Orbit System & Avatar Container */}
+      {/* flex-grow pushes the container to the bottom so the avatar rests exactly on the floor */}
+      <div 
+        ref={orbitRef}
+        className="relative w-full flex-grow flex items-end justify-center z-20 overflow-visible will-change-transform"
+      >
+        
+        {/* Perspective container that establishes the 3D space */}
+        <div className="relative h-[400px] sm:h-[500px] md:h-[650px] lg:h-[800px] w-full max-w-[1400px] perspective-container">
+          <style dangerouslySetInnerHTML={{__html: `
+            .perspective-container {
+              perspective: 2000px;
+              transform-style: preserve-3d;
+            }
+            
+            /* The orbit system is tilted backward by 15deg so the front cards dip down and back cards rise up */
+            .orbit-system {
+              transform-style: preserve-3d;
+              transform: rotateX(-15deg);
+              width: 100%;
+              height: 100%;
+              position: absolute;
+              top: 0;
+              left: 0;
+            }
+            
+            :root {
+              --orbit-r: 450px;
+              --card-w: 200px;
+              --card-h: 125px;
+            }
+            
+            /* Responsive sizes for cards and orbit radius */
+            @media (max-width: 480px) {
+              :root { --orbit-r: 160px; --card-w: 110px; --card-h: 70px; }
+            }
+            @media (min-width: 481px) and (max-width: 768px) {
+              :root { --orbit-r: 250px; --card-w: 150px; --card-h: 95px; }
+            }
+            @media (min-width: 769px) and (max-width: 1024px) {
+              :root { --orbit-r: 340px; --card-w: 180px; --card-h: 112px; }
+            }
+            @media (min-width: 1025px) and (max-width: 1440px) {
+              :root { --orbit-r: 450px; --card-w: 220px; --card-h: 138px; }
+            }
+            @media (min-width: 1441px) {
+              :root { --orbit-r: 550px; --card-w: 250px; --card-h: 156px; }
+            }
 
-        // sub heading
-        tl.fromTo(
-            subHeadingRef.current,
-            { y: -1000, color: 'black' },
-            { y: 0, duration: 5, ease: 'power2.out', color: 'white' },
-            0
-        )
+            .orbit-card {
+              position: absolute;
+              left: 50%;
+              top: 50%; /* Center of the orbit plane */
+              width: var(--card-w);
+              height: var(--card-h);
+              margin-left: calc(var(--card-w) / -2);
+              margin-top: calc(var(--card-h) / -2);
+              transform-style: preserve-3d;
+              animation: orbit-card-anim 40s linear infinite;
+              border-radius: 12px;
+              overflow: hidden;
+              box-shadow: 0 10px 40px rgba(211, 50, 92, 0.2);
+              border: 1px solid rgba(211, 50, 92, 0.4);
+              will-change: transform, opacity, filter;
+            }
 
-        // image
-        tl.fromTo(
-            imageRef.current,
-            { opacity: 0, scale: 0.5 },
-            { opacity: 1, scale: 1, duration: 2, ease: 'bounce.out' },
-            3
-        )
+            @media (prefers-reduced-motion: reduce) {
+              .orbit-card {
+                animation-play-state: paused !important;
+              }
+            }
 
-        // icons path color change
-        tl.to(icons_path, { fill: '#ffffff', duration: 5, ease: 'none' }, 0)
+            /* 
+              Cards rotate in Y to orbit.
+              The inner rotateY creates a slight concave curve facing the center on the sides.
+              The rotateX(15deg) exactly counteracts the orbit-system's -15deg tilt so cards stand perfectly straight.
+            */
+            @keyframes orbit-card-anim {
+              0% { 
+                transform: rotateY(0deg) translateZ(var(--orbit-r)) rotateY(0deg) rotateX(15deg); 
+                opacity: 1; 
+                filter: brightness(1.2); 
+              }
+              25% { 
+                transform: rotateY(90deg) translateZ(var(--orbit-r)) rotateY(-110deg) rotateX(15deg); 
+                opacity: 0.85; 
+                filter: brightness(0.85); 
+              }
+              50% { 
+                transform: rotateY(180deg) translateZ(var(--orbit-r)) rotateY(-180deg) rotateX(15deg); 
+                opacity: 0.3; 
+                filter: brightness(0.4); 
+              }
+              75% { 
+                transform: rotateY(270deg) translateZ(var(--orbit-r)) rotateY(-250deg) rotateX(15deg); 
+                opacity: 0.85; 
+                filter: brightness(0.85); 
+              }
+              100% { 
+                transform: rotateY(360deg) translateZ(var(--orbit-r)) rotateY(-360deg) rotateX(15deg); 
+                opacity: 1; 
+                filter: brightness(1.2); 
+              }
+            }
 
-        // icons position (motion path)
-        icons_array.forEach((icon) => {
-            const startX = gsap.utils.random(-80, 80)
-            const startY = gsap.utils.random(-60, 60)
-            const midX = gsap.utils.random(-40, 40)
-            const midY = gsap.utils.random(-30, 30)
+            .orbit-card::after {
+              content: '';
+              position: absolute;
+              inset: 0;
+              background: linear-gradient(to bottom, rgba(0,0,0,0) 40%, rgba(211,50,92,0.2) 100%);
+              pointer-events: none;
+            }
+          `}} />
 
-            tl.to(
-                icon,
-                {
-                    motionPath: {
-                        path: [
-                            { x: startX, y: startY },
-                            { x: midX, y: midY },
-                            { x: 0, y: 0 },
-                        ],
-                        curviness: 1.5,
-                    },
-                    duration: 5,
-                    ease: 'power2.out',
-                },
-                0
-            )
-        })
+          {/* Central Avatar - Sitting perfectly upright in the master 3D container, Z=0 */}
+          {/* Avatar is highly dominant and anchored to the bottom edge */}
+          <div 
+            className="absolute bottom-0 left-1/2 -translate-x-1/2 w-100 h-100 sm:w-[500px] sm:h-[500px] md:w-[650px] md:h-[650px] lg:w-[800px] lg:h-[800px] pointer-events-none drop-shadow-[0_-10px_50px_rgba(211,50,92,0.3)]"
+            style={{ transform: 'translateZ(0px)' }}
+          >
+            <Image 
+              src="/assets/website-development/avatar_theme_changed.webp"
+              alt="Digital Agency Avatar"
+              fill
+              className="object-contain object-bottom"
+              priority
+            />
+          </div>
 
-        // overlay gradient transitions
-        tl.to(
-            overlayRef.current,
-            {
-                background: 'linear-gradient(246.46deg, #FFFFFF 46.75%, #000000 100%)',
-                duration: 1,
-                ease: 'none',
-            },
-            0
-        )
-        tl.to(
-            overlayRef.current,
-            {
-                background: 'linear-gradient(136.7deg, #FFFFFF 24.53%, #000000 51.49%)',
-                duration: 1,
-                ease: 'none',
-            },
-            '>'
-        )
-        tl.to(
-            overlayRef.current,
-            { background: '#000000', opacity: 0.45, duration: 1, ease: 'none' },
-            '>'
-        )
-        tl.to(
-            overlayRef.current,
-            { opacity: 0, duration: 1, ease: 'none', pointerEvents: 'none' },
-            '>'
-        )
-    }, { scope: containerRef })
-
-    return (
-        <section
-            className="relative min-h-[calc(100vh-95px)] w-full font-kumbh bg-black"
-            ref={containerRef}
-        >
-            {/* icon container — behind text, clipped to section */}
-            <div className="absolute inset-0 z-10 icon-container pointer-events-none overflow-hidden">
-                <Icon1 className="w-10 h-10 sm:w-14 sm:h-14 lg:w-16 lg:h-16 service-icon absolute top-[3%] left-[3%]" />
-                <Icon5 className="w-10 h-10 sm:w-14 sm:h-14 lg:w-16 lg:h-16 service-icon absolute top-[3%] right-[3%]" />
-                <Icon6 className="w-10 h-10 sm:w-14 sm:h-14 lg:w-16 lg:h-16 service-icon absolute top-[5%] right-[18%] hidden sm:block" />
-                <Icon4 className="w-10 h-10 sm:w-14 sm:h-14 lg:w-16 lg:h-16 service-icon absolute top-[44%] left-[1%] lg:left-[3%]" />
-                <Icon2 className="w-10 h-10 sm:w-14 sm:h-14 lg:w-16 lg:h-16 service-icon absolute bottom-[5%] left-[2%] lg:left-[5%]" />
-                <Icon9 className="w-10 h-10 sm:w-14 sm:h-14 lg:w-16 lg:h-16 service-icon absolute top-[44%] right-[1%] lg:right-[3%]" />
-                <Icon7 className="w-10 h-10 sm:w-14 sm:h-14 lg:w-16 lg:h-16 service-icon absolute bottom-[10%] right-[2%] lg:right-[8%]" />
-                <Icon8 className="w-10 h-10 sm:w-14 sm:h-14 lg:w-16 lg:h-16 service-icon absolute bottom-[3%] left-[12%] hidden sm:block" />
-                <Icon3 className="w-10 h-10 sm:w-14 sm:h-14 lg:w-16 lg:h-16 service-icon absolute bottom-[3%] right-[12%] hidden sm:block" />
-            </div>
-
-            {/* foreground content */}
-            <div className="absolute inset-0 flex flex-col justify-center items-center z-30 px-6 text-center">
-                <Image
-                    src="/web_hero.png"
-                    alt="Digital Marketing"
-                    width={330}
-                    height={330}
-                    priority
-                    className="object-cover w-40 h-40 sm:w-56 sm:h-56 md:w-72 md:h-72 lg:w-96 lg:h-96 mb-4 lg:mb-0"
-                    ref={imageRef}
-                />
-                <h1
-                    className="scroll-m-20 text-center text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tight text-balance mb-4 md:mb-10 lg:mb-16"
-                    ref={headingRef}
+          {/* Tilted Orbit System where the cards live */}
+          <div className="orbit-system">
+            
+            {/* Render cards */}
+            {websiteAssets.map((asset, index) => {
+              const delay = -(index / websiteAssets.length) * 40;
+              
+              return (
+                <div 
+                  key={index} 
+                  className="orbit-card group"
+                  style={{ animationDelay: `${delay}s` }}
                 >
-                    {heading}
-                </h1>
-                <h2
-                    className="scroll-m-20 pb-2 text-base sm:text-xl md:text-2xl lg:text-3xl font-semibold tracking-tight first:mt-0 max-w-2xl"
-                    ref={subHeadingRef}
-                >
-                    {subHeading}
-                </h2>
-            </div>
+                  <Image 
+                    src={asset}
+                    alt={`Website Preview ${index + 1}`}
+                    fill
+                    className="object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
+                    sizes="(max-width: 768px) 150px, (max-width: 1440px) 250px, 300px"
+                  />
+                </div>
+              );
+            })}
+          </div>
+        </div>
 
-            {/* overlay */}
-            <div className="absolute inset-0 z-20" ref={overlayRef} />
+      </div>
+      
+    </section>
+  );
+};
 
-            {/* blob animation — separated component */}
-            <BlobAnimation containerRef={containerRef} />
-        </section>
-    )
-}
-
-export { HeroSection }
+export { HeroSection };

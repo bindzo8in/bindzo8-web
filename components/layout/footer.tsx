@@ -98,51 +98,6 @@ export default function Footer() {
         }
 
         /* =====================================================
-           INITIAL STATE
-        ===================================================== */
-
-        gsap.set(topContent, {
-          opacity: 0,
-          y: 30,
-        });
-
-        gsap.set(words, {
-          yPercent: 115,
-        });
-
-        gsap.set(description, {
-          opacity: 0,
-          y: 30,
-        });
-
-        gsap.set(ctaButton, {
-          opacity: 0,
-          scale: 0.75,
-          rotate: -8,
-        });
-
-        gsap.set(marquee, {
-          opacity: 0,
-          y: 30,
-        });
-
-        gsap.set(footerColumns, {
-          opacity: 0,
-          y: 35,
-        });
-
-        gsap.set(bottom, {
-          opacity: 0,
-          y: 20,
-        });
-
-        gsap.set(watermark, {
-          opacity: 0,
-          scale: 0.85,
-          y: 100,
-        });
-
-        /* =====================================================
            MAIN REVEAL
         ===================================================== */
 
@@ -154,15 +109,19 @@ export default function Footer() {
           },
         });
 
-        tl.to(topContent, {
-          opacity: 1,
-          y: 0,
-          duration: 0.7,
-          ease: "power3.out",
-        });
+        tl.fromTo(topContent, 
+          { opacity: 0, y: 30 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.7,
+            ease: "power3.out",
+          }
+        );
 
-        tl.to(
+        tl.fromTo(
           words,
+          { yPercent: 115 },
           {
             yPercent: 0,
             duration: 1.1,
@@ -172,8 +131,9 @@ export default function Footer() {
           "-=0.35",
         );
 
-        tl.to(
+        tl.fromTo(
           description,
+          { opacity: 0, y: 30 },
           {
             opacity: 1,
             y: 0,
@@ -183,8 +143,9 @@ export default function Footer() {
           "-=0.7",
         );
 
-        tl.to(
+        tl.fromTo(
           ctaButton,
+          { opacity: 0, scale: 0.75, rotate: -8 },
           {
             opacity: 1,
             scale: 1,
@@ -195,8 +156,9 @@ export default function Footer() {
           "-=0.55",
         );
 
-        tl.to(
+        tl.fromTo(
           marquee,
+          { opacity: 0, y: 30 },
           {
             opacity: 1,
             y: 0,
@@ -206,8 +168,9 @@ export default function Footer() {
           "-=0.35",
         );
 
-        tl.to(
+        tl.fromTo(
           footerColumns,
+          { opacity: 0, y: 35 },
           {
             opacity: 1,
             y: 0,
@@ -218,8 +181,9 @@ export default function Footer() {
           "-=0.3",
         );
 
-        tl.to(
+        tl.fromTo(
           bottom,
+          { opacity: 0, y: 20 },
           {
             opacity: 1,
             y: 0,
@@ -229,8 +193,9 @@ export default function Footer() {
           "-=0.2",
         );
 
-        tl.to(
+        tl.fromTo(
           watermark,
+          { opacity: 0, scale: 0.85, y: 100 },
           {
             opacity: 1,
             scale: 1,
@@ -344,40 +309,6 @@ export default function Footer() {
         }
 
         /* =====================================================
-           INITIAL
-        ===================================================== */
-
-        gsap.set(
-          [
-            topContent,
-            description,
-            ctaButton,
-            marquee,
-            ...columns,
-            bottom,
-            watermark,
-          ],
-          {
-            opacity: 0,
-            y: 35,
-          },
-        );
-
-        gsap.set(words, {
-          yPercent: 115,
-        });
-
-        gsap.set(ctaButton, {
-          scale: 0.85,
-          rotate: -5,
-        });
-
-        gsap.set(watermark, {
-          scale: 0.85,
-          y: 60,
-        });
-
-        /* =====================================================
            MOBILE REVEAL
         ===================================================== */
 
@@ -389,15 +320,19 @@ export default function Footer() {
           },
         });
 
-        tl.to(topContent, {
-          opacity: 1,
-          y: 0,
-          duration: 0.5,
-          ease: "power3.out",
-        });
+        tl.fromTo(topContent, 
+          { opacity: 0, y: 35 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.5,
+            ease: "power3.out",
+          }
+        );
 
-        tl.to(
+        tl.fromTo(
           words,
+          { yPercent: 115 },
           {
             yPercent: 0,
             duration: 0.8,
@@ -407,8 +342,9 @@ export default function Footer() {
           "-=0.2",
         );
 
-        tl.to(
+        tl.fromTo(
           description,
+          { opacity: 0, y: 35 },
           {
             opacity: 1,
             y: 0,
@@ -418,8 +354,9 @@ export default function Footer() {
           "-=0.4",
         );
 
-        tl.to(
+        tl.fromTo(
           ctaButton,
+          { opacity: 0, y: 35, scale: 0.85, rotate: -5 },
           {
             opacity: 1,
             y: 0,
@@ -431,8 +368,9 @@ export default function Footer() {
           "-=0.3",
         );
 
-        tl.to(
+        tl.fromTo(
           marquee,
+          { opacity: 0, y: 35 },
           {
             opacity: 1,
             y: 0,
@@ -442,8 +380,9 @@ export default function Footer() {
           "-=0.2",
         );
 
-        tl.to(
+        tl.fromTo(
           columns,
+          { opacity: 0, y: 35 },
           {
             opacity: 1,
             y: 0,
@@ -454,8 +393,9 @@ export default function Footer() {
           "-=0.2",
         );
 
-        tl.to(
+        tl.fromTo(
           bottom,
+          { opacity: 0, y: 35 },
           {
             opacity: 1,
             y: 0,
@@ -464,8 +404,9 @@ export default function Footer() {
           "-=0.2",
         );
 
-        tl.to(
+        tl.fromTo(
           watermark,
+          { opacity: 0, y: 60, scale: 0.85 },
           {
             opacity: 1,
             scale: 1,
