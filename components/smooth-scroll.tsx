@@ -28,30 +28,14 @@ export default function SmoothScroll({
     });
     lenisRef.current = lenis;
 
-    // Tell ScrollTrigger to use Lenis for scroll position so pinned
-    // sections are driven by Lenis's virtualscroll, not native scroll.
-    ScrollTrigger.scrollerProxy(document.documentElement, {
-      scrollTop(value) {
-        if (arguments.length && value !== undefined) {
-          lenis.scrollTo(value, { immediate: true });
-        }
-        return lenis.scroll;
-      },
-      getBoundingClientRect() {
-        return {
-          top: 0,
-          left: 0,
-          width: window.innerWidth,
-          height: window.innerHeight,
-        };
-      },
-    });
+    if (typeof window !== "undefined") {
+      (window as any).lenis = lenis;
+    }
 
     // Keep ScrollTrigger in sync with every Lenis scroll tick.
     lenis.on("scroll", ScrollTrigger.update);
 
-    // When ScrollTrigger refreshes (e.g. after a pin spacer is added),
-    // tell Lenis to recalculate scrollable distance.
+    // Tell Lenis to recalculate scrollable distance when ScrollTrigger refreshes (e.g. pin spacer added)
     const onRefresh = () => lenis.resize();
     ScrollTrigger.addEventListener("refresh", onRefresh);
 
@@ -65,20 +49,27 @@ export default function SmoothScroll({
     // Initial refresh so pin spacers are accounted for on mount.
     ScrollTrigger.refresh();
 
-    // Create a ResizeObserver to refresh ScrollTrigger and Lenis when the body size changes (e.g., when images load).
-    // This fixes the issue where the page gets stuck and cannot be scrolled to the bottom.
+    // Debounced ResizeObserver to refresh ScrollTrigger and Lenis when content height updates (e.g. images load).
+    let resizeTimer: ReturnType<typeof setTimeout> | null = null;
     const resizeObserver = new ResizeObserver(() => {
-      ScrollTrigger.refresh();
-      lenis.resize();
+      if (resizeTimer) clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        ScrollTrigger.refresh();
+        lenis.resize();
+      }, 150);
     });
     
     resizeObserver.observe(document.body);
 
     return () => {
+      if (resizeTimer) clearTimeout(resizeTimer);
       resizeObserver.disconnect();
       ScrollTrigger.removeEventListener("refresh", onRefresh);
       gsap.ticker.remove(update);
       lenis.destroy();
+      if (typeof window !== "undefined") {
+        delete (window as any).lenis;
+      }
     };
   }, []);
 
@@ -89,16 +80,44 @@ export default function SmoothScroll({
   }, []);
 
   useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    // Clear ScrollTrigger's scroll memory so it doesn't try to restore stale scroll offsets
+    ScrollTrigger.clearScrollMemory();
+
+    // Reset window and lenis scroll position on route change
+    window.scrollTo(0, 0);
     if (lenisRef.current) {
       lenisRef.current.scrollTo(0, { immediate: true });
-      
-      // Delay ScrollTrigger refresh to allow Next.js route components to finish mounting
-      const timeout = setTimeout(() => {
-        ScrollTrigger.refresh();
-      }, 150);
-
-      return () => clearTimeout(timeout);
     }
+
+    // If there is a hash in the URL (e.g. #services), scroll to it smoothly after route components mount
+    const hash = window.location.hash;
+    let hashTimer: ReturnType<typeof setTimeout> | null = null;
+    if (hash) {
+      hashTimer = setTimeout(() => {
+        const target = document.querySelector(hash);
+        if (target && lenisRef.current) {
+          lenisRef.current.scrollTo(target as HTMLElement, { offset: -80, duration: 1.2 });
+        }
+      }, 350);
+    }
+
+    // Staged refreshes to ensure all Next.js async route components, layouts and fonts are rendered
+    const t1 = setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 150);
+
+    const t2 = setTimeout(() => {
+      ScrollTrigger.refresh();
+      if (lenisRef.current) lenisRef.current.resize();
+    }, 500);
+
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+      if (hashTimer) clearTimeout(hashTimer);
+    };
   }, [pathname]);
 
   return <>{children}</>;

@@ -282,7 +282,7 @@ const KeySeoContent = () => {
           py-12
           sm:py-14
 
-          lg:mt-[96px]
+          lg:mt-24
           lg:h-[calc(100%-96px)]
           lg:py-0
         "
@@ -294,7 +294,7 @@ const KeySeoContent = () => {
             mx-auto
             flex
             w-full
-            max-w-[1320px]
+            max-w-330
             flex-col
             gap-8
             px-5
@@ -310,9 +310,6 @@ const KeySeoContent = () => {
             lg:py-2
 
             lg:grid-cols-[380px_1fr]
-            lg:grid-rows-1
-            lg:gap-4
-            lg:px-8
             lg:py-0
 
             xl:grid-cols-[420px_1fr]
@@ -324,11 +321,11 @@ const KeySeoContent = () => {
               SEO Services
             </p>
 
-            <h2 className="max-w-[340px] text-[28px] font-semibold leading-tight text-white">
+            <h2 className="max-w-85 text-[28px] font-semibold leading-tight text-white">
               Key SEO Services We Provide
             </h2>
 
-            <p className="mt-3 max-w-[350px] text-[14px] leading-relaxed text-white/70">
+            <p className="mt-3 max-w-87.5 text-[14px] leading-relaxed text-white/70">
               Improve search visibility, page performance, keyword ranking, and
               organic business growth.
             </p>
@@ -391,7 +388,7 @@ const KeySeoContent = () => {
                     <ul className="mt-2 space-y-1.5 text-[12px] leading-relaxed text-white/75 lg:mt-0.5 lg:space-y-0 lg:text-[13px] lg:leading-snug">
                       {item.points.map((point) => (
                         <li key={point} className="flex gap-2 lg:block">
-                          <span className="mt-[1px] text-[#d3325c] lg:hidden">
+                          <span className="mt-px text-[#d3325c] lg:hidden">
                             •
                           </span>
                           <span>

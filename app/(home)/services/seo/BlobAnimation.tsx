@@ -91,9 +91,9 @@ const BlobAnimation = ({ containerRef }: BlobAnimationProps) => {
 
     return (
         <div ref={blobWrapperRef} className="absolute inset-0 z-10 overflow-hidden">
-            <div className="absolute blob blob-yellow bg-yellow-400 opacity-40 size-[350px] rounded-full blur-[125px]" />
-            <div className="absolute blob blob-cyan bg-cyan-400 opacity-40 size-[350px] rounded-full blur-[125px]" />
-            <div className="absolute blob blob-pink bg-pink-600 opacity-40 size-[350px] rounded-full blur-[125px]" />
+            <div className="absolute blob blob-yellow bg-[#E7325C] opacity-20 size-[360px] rounded-full blur-[140px]" />
+            <div className="absolute blob blob-cyan bg-[#EF8030] opacity-15 size-[360px] rounded-full blur-[140px]" />
+            <div className="absolute blob blob-pink bg-[#E7325C] opacity-15 size-[360px] rounded-full blur-[140px]" />
         </div>
     )
 }

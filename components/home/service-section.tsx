@@ -172,7 +172,7 @@ export default function ServiceSection() {
   );
 
   return (
-    <section id="home-what-we-do" className="w-full">
+    <section id="services" data-section="home-what-we-do" className="w-full">
       {/* Intro */}
       <div
         ref={introRef}
@@ -415,14 +415,6 @@ function DesktopServiceSection() {
         const white70 = "rgba(255,255,255,0.7)";
 
         /*
-         * Gap between cards (matches `gap-2` on the flex column below).
-         * Used so the wrapper travels the *exact* distance needed to
-         * bring the next card fully into view, regardless of how many
-         * cards there are or how tall each one renders.
-         */
-        const CARD_GAP_PX = 8;
-
-        /*
          * =========================================================
          * INITIAL STATE
          * =========================================================
@@ -450,46 +442,46 @@ function DesktopServiceSection() {
 
         /*
          * =========================================================
-         * SHIFT SCALING
+         * SHIFT SCALING DYNAMIC LOGIC
          * =========================================================
-         *
-         * Each card transition shifts the wrapper up by roughly that
-         * card's own final height. Summed over every card, that would
-         * move the wrapper further than necessary once the container
-         * is taller than a single card — there just isn't enough
-         * content left below to fill it, so the tail end shows blank
-         * space.
-         *
-         * Instead we cap the TOTAL distance the wrapper travels at
-         * exactly (full stack height − visible container height) —
-         * the real amount of content that needs to scroll past — and
-         * scale every individual shift down proportionally so they
-         * still sum to that exact total. Bigger cards still get
-         * bigger shifts, just uniformly scaled so the stack never
-         * overshoots and leaves the container's bottom empty.
          */
+        
+        let dynamicYOffsets: number[] = [];
 
-        const cardFinalHeights = cards.map(
-          (card, i) => card.offsetHeight + descriptions[i].scrollHeight,
-        );
+        const calculateLayout = () => {
+          const CARD_GAP_PX = 8;
+          const cardFinalHeights = cards.map(
+            (card, i) => card.offsetHeight + descriptions[i].scrollHeight,
+          );
 
-        const totalStackHeight =
-          cardFinalHeights.reduce((sum, h) => sum + h, 0) +
-          CARD_GAP_PX * (cards.length - 1);
+          const totalStackHeight =
+            cardFinalHeights.reduce((sum, h) => sum + h, 0) +
+            CARD_GAP_PX * (cards.length - 1);
 
-        const pt = parseFloat(window.getComputedStyle(section).paddingTop) || 0;
-        const pb =
-          parseFloat(window.getComputedStyle(section).paddingBottom) || 0;
-        const availableHeight = section.clientHeight - pt - pb;
+          const pt = parseFloat(window.getComputedStyle(section).paddingTop) || 0;
+          const pb = parseFloat(window.getComputedStyle(section).paddingBottom) || 0;
+          const availableHeight = section.clientHeight - pt - pb;
 
-        const maxScroll = Math.max(totalStackHeight - availableHeight, 0);
+          const maxScroll = Math.max(totalStackHeight - availableHeight, 0);
 
-        const shiftableHeight = cardFinalHeights
-          .slice(0, -1)
-          .reduce((sum, h) => sum + h + CARD_GAP_PX, 0);
+          const shiftableHeight = cardFinalHeights
+            .slice(0, -1)
+            .reduce((sum, h) => sum + h + CARD_GAP_PX, 0);
 
-        const shiftScale =
-          shiftableHeight > 0 ? Math.min(maxScroll / shiftableHeight, 1) : 1;
+          const shiftScale =
+            shiftableHeight > 0 ? Math.min(maxScroll / shiftableHeight, 1) : 1;
+            
+          let currentY = 0;
+          dynamicYOffsets = cards.map((_, i) => {
+             if (i === 0) return 0;
+             currentY += (cardFinalHeights[i - 1] + CARD_GAP_PX) * shiftScale;
+             return -currentY;
+          });
+        };
+
+        // Initialize layout constraints and ensure it recalculates on resize
+        calculateLayout();
+        ScrollTrigger.addEventListener("refreshInit", calculateLayout);
 
         /*
          * =========================================================
@@ -594,21 +586,12 @@ function DesktopServiceSection() {
 
           if (index < cards.length - 1) {
             /*
-             * Move by this card's FINAL height — collapsed height +
-             * however much taller it gets once its description expands
-             * + the gap — scaled down so the total across every card
-             * never exceeds the real scrollable distance (see
-             * SHIFT SCALING above).
+             * Shift to the pre-calculated dynamic position for the next card.
+             * This function evaluates during ScrollTrigger's refresh cycle.
              */
-            const moveAmount =
-              (card.offsetHeight + description.scrollHeight + CARD_GAP_PX) *
-              shiftScale;
-
             tl.to(wrapper, {
-              y: `-=${moveAmount}`,
-
+              y: () => dynamicYOffsets[index + 1],
               duration: 1.8,
-
               ease: "power2.inOut",
             });
 
@@ -715,7 +698,8 @@ function DesktopServiceSection() {
 
         return () => {
           window.removeEventListener("load", refresh);
-          st.kill();
+          ScrollTrigger.removeEventListener("refreshInit", calculateLayout);
+          st.kill(true);
           tl.kill();
         };
       });

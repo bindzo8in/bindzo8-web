@@ -2,173 +2,139 @@
 
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
-import Image from 'next/image'
-import { useRef } from 'react'
-import { MotionPathPlugin } from 'gsap/MotionPathPlugin'
-
-import Icon1 from '@/public/icons/dig_mark/1.svg'
-import Icon2 from '@/public/icons/dig_mark/2.svg'
-import Icon3 from '@/public/icons/dig_mark/3.svg'
-import Icon4 from '@/public/icons/dig_mark/4.svg'
-import Icon5 from '@/public/icons/dig_mark/5.svg'
-import Icon6 from '@/public/icons/dig_mark/6.svg'
-import Icon7 from '@/public/icons/dig_mark/7.svg'
-import Icon8 from '@/public/icons/dig_mark/8.svg'
-import Icon9 from '@/public/icons/dig_mark/9.svg'
-
-
+import { useRef, useEffect, useState } from 'react'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { ArrowRight } from 'lucide-react'
 import { BlobAnimation } from './BlobAnimation'
+
+gsap.registerPlugin(useGSAP, ScrollTrigger)
 
 const HeroSection = ({ heading, subHeading }: { heading: string, subHeading: string }) => {
     const containerRef = useRef<HTMLElement | null>(null)
-    const imageRef = useRef(null)
-    const headingRef = useRef(null)
-    const subHeadingRef = useRef(null)
-    const overlayRef = useRef(null)
+    const textRef = useRef<HTMLDivElement | null>(null)
+    const svgContainerRef = useRef<HTMLDivElement | null>(null)
+    const [svgContent, setSvgContent] = useState<string>('')
 
-
-    gsap.registerPlugin(useGSAP, MotionPathPlugin)
+    useEffect(() => {
+        // Fetch the SVG as text so we can inject it inline and animate its internal IDs
+        fetch('/seo_container.svg')
+            .then(res => res.text())
+            .then(text => setSvgContent(text))
+            .catch(err => console.error("Failed to load SVG:", err))
+    }, [])
 
     useGSAP(() => {
-        const icons_array = gsap.utils.toArray<SVGSVGElement>('.service-icon')
-        const icons_path = gsap.utils.toArray<SVGPathElement>('.service-icon path')
+        if (!svgContent) return;
 
-        gsap.set(overlayRef.current, {
-            opacity: 1,
-            background: 'linear-gradient(270deg, #FFFFFF 98.49%, #000000 100%)',
+        const tl = gsap.timeline({
+            scrollTrigger: {
+                trigger: containerRef.current,
+                start: 'top 60%',
+                toggleActions: 'play none none reverse',
+            }
         })
 
-        const tl = gsap.timeline()
-
-        // heading
-        tl.fromTo(
-            headingRef.current,
-            { y: -1000, color: 'black' },
-            { y: 0, duration: 5, ease: 'power2.out', color: 'white' }
-        )
-
-        // sub heading
-        tl.fromTo(
-            subHeadingRef.current,
-            { y: -1000, color: 'black' },
-            { y: 0, duration: 5, ease: 'power2.out', color: 'white' },
-            0
-        )
-
-        // image
-        tl.fromTo(
-            imageRef.current,
-            { opacity: 0, scale: 0.5 },
-            { opacity: 1, scale: 1, duration: 2, ease: 'bounce.out' },
-            3
-        )
-
-        // icons path color change
-        tl.to(icons_path, { fill: '#ffffff', duration: 5, ease: 'none' }, 0)
-
-        // icons position (motion path)
-        icons_array.forEach((icon) => {
-            const startX = gsap.utils.random(-80, 80)
-            const startY = gsap.utils.random(-60, 60)
-            const midX = gsap.utils.random(-40, 40)
-            const midY = gsap.utils.random(-30, 30)
-
-            tl.to(
-                icon,
-                {
-                    motionPath: {
-                        path: [
-                            { x: startX, y: startY },
-                            { x: midX, y: midY },
-                            { x: 0, y: 0 },
-                        ],
-                        curviness: 1.5,
-                    },
-                    duration: 5,
-                    ease: 'power2.out',
-                },
-                0
+        // Text reveal
+        if (textRef.current?.children) {
+            tl.fromTo(
+                Array.from(textRef.current.children),
+                { y: 50, opacity: 0 },
+                { y: 0, opacity: 1, duration: 1, stagger: 0.2, ease: 'power3.out' }
             )
-        })
+        }
 
-        // overlay gradient transitions
-        tl.to(
-            overlayRef.current,
-            {
-                background: 'linear-gradient(246.46deg, #FFFFFF 46.75%, #000000 100%)',
-                duration: 1,
-                ease: 'none',
-            },
-            0
-        )
-        tl.to(
-            overlayRef.current,
-            {
-                background: 'linear-gradient(136.7deg, #FFFFFF 24.53%, #000000 51.49%)',
-                duration: 1,
-                ease: 'none',
-            },
-            '>'
-        )
-        tl.to(
-            overlayRef.current,
-            { background: '#000000', opacity: 0.45, duration: 1, ease: 'none' },
-            '>'
-        )
-        tl.to(
-            overlayRef.current,
-            { opacity: 0, duration: 1, ease: 'none', pointerEvents: 'none' },
-            '>'
-        )
-    }, { scope: containerRef })
+        // Target internal IDs from the loaded SVG
+        const searchBar = document.getElementById('search_bar')
+        const human = document.getElementById('human')
+        const container = document.getElementById('container') // Group wrapper
+
+        if (container) {
+           gsap.set(container, { transformOrigin: 'center center' })
+        }
+
+        if (searchBar && human) {
+            // Animate search bar sliding up
+            tl.fromTo(
+                searchBar,
+                { y: 300, opacity: 0 },
+                { y: 0, opacity: 1, duration: 1.2, ease: 'back.out(1.5)' },
+                "-=0.5"
+            )
+            // Animate human popping in
+            tl.fromTo(
+                human,
+                { scale: 0.8, opacity: 0, y: 100 },
+                { scale: 1, opacity: 1, y: 0, duration: 1.2, ease: 'elastic.out(1, 0.7)' },
+                "-=0.8"
+            )
+
+            // Add continuous floating effect to the human
+            gsap.to(container, {
+                y: -30,
+                duration: 1.5,
+                yoyo: true,
+                repeat: -1,
+                ease: 'sine.inOut',
+                delay: 0.5
+            })
+        }
+    }, { scope: containerRef, dependencies: [svgContent] })
 
     return (
         <section
-            className="relative min-h-[calc(100vh-95px)] w-full font-kumbh bg-black"
+            className="relative min-h-[calc(100vh-95px)] w-full font-kumbh bg-[#05050a] flex items-center pt-20 pb-10 overflow-hidden"
             ref={containerRef}
         >
-            {/* icon container — behind text, clipped to section */}
-            <div className="absolute inset-0 z-10 icon-container pointer-events-none overflow-hidden">
-                <Icon1 className="w-10 h-10 sm:w-14 sm:h-14 lg:w-16 lg:h-16 service-icon absolute top-[3%] left-[3%]" />
-                <Icon5 className="w-10 h-10 sm:w-14 sm:h-14 lg:w-16 lg:h-16 service-icon absolute top-[3%] right-[3%]" />
-                <Icon6 className="w-10 h-10 sm:w-14 sm:h-14 lg:w-16 lg:h-16 service-icon absolute top-[5%] right-[18%] hidden sm:block" />
-                <Icon4 className="w-10 h-10 sm:w-14 sm:h-14 lg:w-16 lg:h-16 service-icon absolute top-[44%] left-[1%] lg:left-[3%]" />
-                <Icon2 className="w-10 h-10 sm:w-14 sm:h-14 lg:w-16 lg:h-16 service-icon absolute bottom-[5%] left-[2%] lg:left-[5%]" />
-                <Icon9 className="w-10 h-10 sm:w-14 sm:h-14 lg:w-16 lg:h-16 service-icon absolute top-[44%] right-[1%] lg:right-[3%]" />
-                <Icon7 className="w-10 h-10 sm:w-14 sm:h-14 lg:w-16 lg:h-16 service-icon absolute bottom-[10%] right-[2%] lg:right-[8%]" />
-                <Icon8 className="w-10 h-10 sm:w-14 sm:h-14 lg:w-16 lg:h-16 service-icon absolute bottom-[3%] left-[12%] hidden sm:block" />
-                <Icon3 className="w-10 h-10 sm:w-14 sm:h-14 lg:w-16 lg:h-16 service-icon absolute bottom-[3%] right-[12%] hidden sm:block" />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,var(--tw-gradient-stops))] from-[#E7325C]/15 via-[#05050a]/40 to-[#05050a] pointer-events-none" />
+            
+            <div className="container mx-auto px-6 relative z-30 flex flex-col lg:flex-row items-center justify-between gap-12">
+                
+                {/* Text Content */}
+                <div 
+                    ref={textRef} 
+                    className="flex-1 flex flex-col items-start text-left max-w-2xl"
+                >
+                    <div className="inline-block px-4 py-1.5 mb-6 rounded-full border border-[#E7325C]/30 bg-[#E7325C]/10 text-[#E7325C] text-sm font-semibold tracking-wider uppercase backdrop-blur-sm">
+                        Premium SEO Services
+                    </div>
+                    <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-white mb-6 leading-tight">
+                        SEO <br/>
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#E7325C] to-[#EF8030]">
+                            (Search Engine Optimization)
+                        </span>
+                    </h1>
+                    <p className="text-lg sm:text-xl text-gray-400 mb-10 max-w-xl leading-relaxed">
+                        {subHeading}
+                    </p>
+                    <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+                        <button className="px-8 py-4 bg-gradient-to-r from-[#E7325C] to-[#EF8030] hover:opacity-90 text-white rounded-lg font-semibold transition-all duration-300 flex items-center justify-center gap-2 group shadow-[0_0_20px_rgba(231,50,92,0.35)] hover:shadow-[0_0_30px_rgba(231,50,92,0.55)] relative overflow-hidden">
+                            <span className="relative z-10 flex items-center gap-2">
+                                Start Ranking <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                            </span>
+                            <div className="absolute inset-0 -translate-x-full group-hover:animate-[shimmer_1.5s_infinite] bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+                        </button>
+                        <button className="px-8 py-4 bg-white/5 hover:bg-white/10 text-white border border-white/10 rounded-lg font-semibold transition-all duration-300 backdrop-blur-sm">
+                            View Case Studies
+                        </button>
+                    </div>
+                </div>
+
+                {/* SVG Illustration Container */}
+                <div 
+                    ref={svgContainerRef}
+                    className="flex-1 w-full max-w-3xl lg:max-w-none relative aspect-square lg:aspect-auto lg:h-[600px] flex justify-center items-center"
+                >
+                    {svgContent ? (
+                        <div 
+                            dangerouslySetInnerHTML={{ __html: svgContent }} 
+                            className="w-full h-full max-h-[600px] flex justify-center items-center drop-shadow-[0_0_30px_rgba(231,50,92,0.15)] [&>svg]:w-full [&>svg]:h-auto [&>svg]:max-h-full"
+                        />
+                    ) : (
+                        <div className="w-32 h-32 rounded-full border-4 border-[#E7325C]/30 border-t-[#E7325C] animate-spin" />
+                    )}
+                </div>
             </div>
 
-            {/* foreground content */}
-            <div className="absolute inset-0 flex flex-col justify-center items-center z-30 px-6 text-center">
-                <Image
-                    src="/seo_hero.png"
-                    alt="Digital Marketing"
-                    width={330}
-                    height={330}
-                    priority
-                    className="object-cover w-40 h-40 sm:w-56 sm:h-56 md:w-72 md:h-72 lg:w-96 lg:h-96 mb-4 lg:mb-0"
-                    ref={imageRef}
-                />
-                <h1
-                    className="scroll-m-20 text-center text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tight text-balance mb-4 md:mb-10 lg:mb-16"
-                    ref={headingRef}
-                >
-                    {heading}
-                </h1>
-                <h2
-                    className="scroll-m-20 pb-2 text-base sm:text-xl md:text-2xl lg:text-3xl font-semibold tracking-tight first:mt-0 max-w-2xl"
-                    ref={subHeadingRef}
-                >
-                    {subHeading}
-                </h2>
-            </div>
-
-            {/* overlay */}
-            <div className="absolute inset-0 z-20" ref={overlayRef} />
-
-            {/* blob animation — separated component */}
             <BlobAnimation containerRef={containerRef} />
         </section>
     )

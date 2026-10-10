@@ -1,18 +1,13 @@
-import HorizontalScroll from "@/components/horizontal-scroll/HorizontalScroll";
-import { HeroSection } from "./hero-section";
-import InfoSection from "./info-section";
-import UsageContent from "./usage-content";
-import ProcessContent from "./process-content";
-import KeybenefitContent from "./keybenefit-content";
-import ServiceContent from "./service-content";
-import KeyseoContent from "./keyseo-content";
-import ProjectContent from "./proj-content";
-import SectionFixedBlobs from "./section-fix";
-import StepContent from "./step-content";
-import SeoWhyChooseContent from "./whychoose-content";
 import { Metadata } from "next";
 import JsonLd from "@/components/seo/JsonLd";
 import { getServiceSchema } from "@/components/seo/Schemas";
+import { HeroSection } from "./hero-section";
+import { IntroSection } from "./components/intro-section";
+import { ServicesSection } from "./components/services-section";
+import { BenefitsSection } from "./components/benefits-section";
+import { ProcessSection } from "./components/process-section";
+import { WhyChooseSection } from "./components/why-choose-section";
+import { CTASection } from "./components/cta-section";
 
 export const metadata: Metadata = {
   title: "SEO - Search Engine Optimization",
@@ -24,23 +19,18 @@ export const metadata: Metadata = {
 
 const Page = () => {
   return (
-    <main className="min-h-screen w-full overflow-hidden font-kumbh">
+    <main className="min-h-screen w-full overflow-hidden font-kumbh bg-[#05050a]">
       <JsonLd data={getServiceSchema("SEO (Search Engine Optimization)", "Proven SEO strategies that improve visibility and grow your business organically.")} />
-      <HeroSection heading="Seo (Search Engine
-Optimization)" subHeading="Proven SEO strategies that improve visibility and grow your business organically." />
-
-      <InfoSection content="SEO is the long-term engine that drives your business to the top of Google. At Bindzo 8 Private Limited, we optimize websites to rank higher, attract organic traffic, and convert visitors into customers."/>
-
-      <SectionFixedBlobs>
-        <HorizontalScroll>
-          <KeyseoContent />
-          <SeoWhyChooseContent />
-          <StepContent />
-          <ProcessContent />
-        </HorizontalScroll>
-
-        <KeybenefitContent />
-      </SectionFixedBlobs>
+      
+      <HeroSection heading="SEO (Search Engine Optimization)" subHeading="Proven SEO strategies that improve visibility and grow your business organically." />
+      
+      <IntroSection />
+      <ServicesSection />
+      <BenefitsSection />
+      <ProcessSection />
+      <WhyChooseSection />
+      <CTASection />
+      
     </main>
   );
 };

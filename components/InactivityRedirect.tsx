@@ -24,9 +24,16 @@ export default function InactivityRedirect() {
         const servicesEl = document.getElementById("services");
 
         if (servicesEl) {
-          servicesEl.scrollIntoView({
-            behavior: "smooth",
-          });
+          if (typeof window !== "undefined" && (window as any).lenis) {
+            (window as any).lenis.scrollTo(servicesEl, {
+              offset: -80,
+              duration: 1.5,
+            });
+          } else {
+            servicesEl.scrollIntoView({
+              behavior: "smooth",
+            });
+          }
         }
       }
     }, INACTIVITY_TIMEOUT);

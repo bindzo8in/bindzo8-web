@@ -92,8 +92,8 @@ export default function HorizontalScrollSection({
       });
 
       return () => {
+        horizontalTween.scrollTrigger?.kill(true);
         horizontalTween.kill();
-        ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
       };
     },
     {
