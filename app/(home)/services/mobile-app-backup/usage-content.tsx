@@ -24,7 +24,7 @@ const UsageContent = () => {
                         "Meta Ads Manager",
                         "Google Ads",
                         "Google Analytics",
-                        "Canva, Photoshop, Illustrator",
+                        "Photoshop, Illustrator, Figma, Canva",
                         "Mailchimp / SendGrid",
                         "Keyword research tools (SEMrush, Ahrefs)",
                     ]}

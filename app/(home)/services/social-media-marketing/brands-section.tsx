@@ -24,7 +24,7 @@ export const BrandsSection = () => {
     "Meta Ads Manager",
     "Google Ads",
     "Google Analytics",
-    "Canva, Photoshop, Illustrator",
+    "Photoshop, Illustrator, Figma, Canva",
     "Mailchimp / SendGrid",
     "Keyword research tools (SEMrush, Ahrefs)",
   ];
@@ -40,12 +40,12 @@ export const BrandsSection = () => {
       }
     });
 
-    tl.fromTo(".info-box", 
+    tl.fromTo(".info-box",
       { y: 50, opacity: 0 },
       { y: 0, opacity: 1, duration: 0.8, stagger: 0.2, ease: "power3.out" }
     );
 
-    tl.fromTo(".info-list-item", 
+    tl.fromTo(".info-list-item",
       { x: -20, opacity: 0 },
       { x: 0, opacity: 1, duration: 0.4, stagger: 0.05, ease: "power2.out" },
       "-=0.4"
