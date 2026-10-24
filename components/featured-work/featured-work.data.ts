@@ -113,17 +113,6 @@ export const WORK_ITEMS: WorkItem[] = [
   //   title: "Studio Site",
   //   year: "2024",
   // },
-  // {
-  //   id: 1,
-  //   category: "website",
-  //   size: "c6",
-  //   image:
-  //     "https://picsum.photos/seed/anndoctor-store/1200/820",
-  //   alt: "Ann Doctor",
-  //   categoryLabel: "Website · E-Commerce",
-  //   title: "Ann Doctor",
-  //   year: "2025",
-  // },
   {
     id: 7,
     category: "video",

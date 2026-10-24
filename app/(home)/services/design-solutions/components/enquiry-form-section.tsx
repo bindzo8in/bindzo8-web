@@ -623,7 +623,7 @@ export const EnquiryFormSection = () => {
                         className="mt-1 accent-[#E7325C] w-4 h-4 rounded cursor-pointer"
                       />
                       <span className="text-xs text-white/70 leading-relaxed">
-                        I confirm that the details provided are accurate, and I agree to receive project correspondence and creative proposals from Design Hub (Bindzo 8 Private Limited).
+                        I confirm that the details provided are accurate, and I agree to receive project correspondence and creative proposals from Bindzo 8 Private Limited.
                       </span>
                     </label>
                     {errors.consent && <p className="text-red-400 text-xs mt-1.5">{errors.consent}</p>}

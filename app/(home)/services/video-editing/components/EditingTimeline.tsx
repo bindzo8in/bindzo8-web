@@ -22,49 +22,47 @@ export default function EditingTimeline() {
 
   useGSAP(
     () => {
-      // Pinning the section to animate playhead on scroll
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: "center center",
-          end: "+=150%",
-          pin: true,
-          scrub: 1,
-        },
-      });
-
-      // Move playhead across the track
-      tl.to(playheadRef.current, {
-        left: "100%",
-        ease: "none",
-        duration: 1,
-      });
-
-      // Highlight stages sequentially based on playhead position
-      stagesRef.current.forEach((stage, i) => {
-        const stageStart = i / stagesRef.current.length;
-        const stageEnd = (i + 1) / stagesRef.current.length;
-
-        // Animate scale/opacity of the stage item
-        tl.to(
-          stage,
-          {
-            color: "#E7325C", // brand primary accent
-            scale: 1.05,
-            duration: 0.1,
-            ease: "none",
+      gsap.matchMedia().add("(min-width: 1280px)", () => {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: containerRef.current,
+            start: "center center",
+            end: "+=150%",
+            pin: true,
+            scrub: 1,
           },
-          stageStart
-        ).to(
-          stage,
-          {
-            color: "#9ca3af", // gray-400
-            scale: 1,
-            duration: 0.1,
-            ease: "none",
-          },
-          stageEnd
-        );
+        });
+
+        tl.to(playheadRef.current, {
+          left: "100%",
+          ease: "none",
+          duration: 1,
+        });
+
+        stagesRef.current.forEach((stage, i) => {
+          const stageStart = i / stagesRef.current.length;
+          const stageEnd = (i + 1) / stagesRef.current.length;
+
+          tl.to(
+            stage,
+            {
+              color: "#E7325C",
+              scale: 1.05,
+              duration: 0.1,
+              ease: "none",
+            },
+            stageStart
+          ).to(
+            stage,
+            {
+              color: "#9ca3af",
+              scale: 1,
+              duration: 0.1,
+              ease: "none",
+            },
+            stageEnd
+          );
+        });
       });
     },
     { scope: containerRef }
@@ -119,12 +117,12 @@ export default function EditingTimeline() {
                 ref={(el) => {
                   if (el) stagesRef.current[index] = el;
                 }}
-                className="flex flex-col items-center gap-3 text-gray-400 transition-colors w-[15%] text-center"
+                className="flex w-1/6 min-w-0 flex-col items-center gap-2 text-center text-gray-400 transition-colors sm:gap-3"
               >
                 <div className="w-10 h-10 rounded-full bg-[#111] border border-white/10 flex items-center justify-center">
                   {step.icon}
                 </div>
-                <span className="text-xs sm:text-sm font-medium uppercase tracking-wider">{step.label}</span>
+                <span className="text-[9px] leading-3 font-medium uppercase tracking-normal sm:text-sm sm:leading-normal sm:tracking-wider">{step.label}</span>
               </div>
             ))}
           </div>

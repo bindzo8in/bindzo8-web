@@ -5,19 +5,22 @@ import { useEffect, useRef, useState, useMemo } from "react";
 import MasonryLayout from "@/components/ui/masonry-layout";
 import FeaturedWorkCard from "@/components/featured-work/FeaturedWorkCard";
 import { normalizeProjectToFeaturedWorkItem } from "@/components/featured-work/featured-work.utils";
-import type { FeaturedWorkItem } from "@/components/featured-work/featured-work.types";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 interface FeaturedPortfolioListProps {
   services: { id: string, name: string }[];
   defaultServiceId?: string;
   excludeServiceId?: string;
+  showFilters?: boolean;
+  emptyMessage?: string;
 }
 
 export default function FeaturedPortfolioList({
   services,
   defaultServiceId,
-  excludeServiceId
+  excludeServiceId,
+  showFilters = true,
+  emptyMessage = "No projects found matching your criteria.",
 }: FeaturedPortfolioListProps) {
   const [serviceId, setServiceId] = useState<string>(defaultServiceId || "all");
 
@@ -28,12 +31,15 @@ export default function FeaturedPortfolioList({
     take: 12
   });
 
-  const projects = data?.pages.flatMap(p => p.data) || [];
-  
-  const normalizedItems = useMemo<FeaturedWorkItem[]>(() => {
-    // We cast project to any since useProjects returns the API project type which contains what we need
-    return projects.map((project: any) => normalizeProjectToFeaturedWorkItem(project));
-  }, [projects]);
+  const projects = useMemo(
+    () => data?.pages.flatMap((page) => page.data) ?? [],
+    [data],
+  );
+
+  const normalizedItems = useMemo(
+    () => projects.map(normalizeProjectToFeaturedWorkItem),
+    [projects],
+  );
 
   const loadMoreRef = useRef<HTMLDivElement>(null);
 
@@ -68,33 +74,34 @@ export default function FeaturedPortfolioList({
 
   return (
     <div className="mx-auto w-full max-w-[1560px] px-5 pb-[clamp(90px,11vw,150px)] sm:px-8 lg:px-[clamp(40px,6vw,72px)]">
-      {/* Filters */}
-      <div className="mb-[clamp(30px,4vw,46px)] flex flex-wrap items-center justify-between gap-4">
-        <div className="flex flex-wrap gap-[clamp(18px,2.4vw,32px)]">
-          {allFilters.map((filter) => {
-            const active = serviceId === filter.id;
-            return (
-              <button
-                key={filter.id}
-                type="button"
-                data-cursor-select
-                onClick={() => setServiceId(filter.id)}
-                className="group relative cursor-pointer border-0 bg-transparent pb-2 font-[var(--font-space-grotesk)] text-[clamp(14px,1.6vw,17px)] tracking-[0.01em] transition-colors duration-300"
-                style={{
-                  color: active ? "#f2efe9" : "#8b8985",
-                }}
-              >
-                {filter.name}
-                <span
-                  className={`absolute bottom-0 left-0 h-px w-full origin-left bg-gradient-to-r from-[#E7325C] to-[#EF8030] transition-transform duration-300 ${
-                    active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
-                  }`}
-                />
-              </button>
-            );
-          })}
+      {showFilters && (
+        <div className="mb-[clamp(30px,4vw,46px)] flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap gap-[clamp(18px,2.4vw,32px)]">
+            {allFilters.map((filter) => {
+              const active = serviceId === filter.id;
+              return (
+                <button
+                  key={filter.id}
+                  type="button"
+                  data-cursor-select
+                  onClick={() => setServiceId(filter.id)}
+                  className="group relative cursor-pointer border-0 bg-transparent pb-2 font-[var(--font-space-grotesk)] text-[clamp(14px,1.6vw,17px)] tracking-[0.01em] transition-colors duration-300"
+                  style={{
+                    color: active ? "#f2efe9" : "#8b8985",
+                  }}
+                >
+                  {filter.name}
+                  <span
+                    className={`absolute bottom-0 left-0 h-px w-full origin-left bg-gradient-to-r from-[#E7325C] to-[#EF8030] transition-transform duration-300 ${
+                      active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                    }`}
+                  />
+                </button>
+              );
+            })}
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Grid */}
       {isLoading ? (
@@ -133,7 +140,7 @@ export default function FeaturedPortfolioList({
         </>
       ) : (
         <div className="text-center py-20 text-[#8b8985] font-[var(--font-space-grotesk)]">
-          <p className="text-lg">No projects found matching your criteria.</p>
+          <p className="text-lg">{emptyMessage}</p>
         </div>
       )}
     </div>

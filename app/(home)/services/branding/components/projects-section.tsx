@@ -8,29 +8,34 @@ import { ArrowRight } from 'lucide-react'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
 
+const getBrandAsset = (filename: string) => `/images/branding-review/${encodeURIComponent(filename)}`
+
 export const ProjectsSection = () => {
     const containerRef = useRef<HTMLElement>(null)
     const projectsRef = useRef<HTMLDivElement>(null)
 
     useGSAP(() => {
         if (!projectsRef.current) return;
-        
-        const projects = gsap.utils.toArray(projectsRef.current.children);
-        
-        projects.forEach((proj: any, i) => {
-            gsap.fromTo(proj,
+
+        const projects = gsap.utils.toArray<HTMLElement>(projectsRef.current.children);
+
+        projects.forEach((proj) => {
+            gsap.fromTo(
+                proj,
                 { y: 100, opacity: 0 },
                 {
-                    y: 0, opacity: 1, duration: 1, ease: 'power3.out',
+                    y: 0,
+                    opacity: 1,
+                    duration: 1,
+                    ease: 'power3.out',
                     scrollTrigger: {
                         trigger: proj,
                         start: 'top 75%',
                     }
                 }
-            )
-            
-            // Image parallax
-            const img = proj.querySelector('.parallax-img');
+            );
+
+            const img = proj.querySelector('.parallax-img') as HTMLElement | null;
             if (img) {
                 gsap.to(img, {
                     yPercent: 15,
@@ -41,25 +46,25 @@ export const ProjectsSection = () => {
                         end: 'bottom top',
                         scrub: true
                     }
-                })
+                });
             }
         });
-    }, { scope: containerRef })
+    }, { scope: containerRef });
 
     const projects = [
         {
-            name: "Lumina Coffee",
-            industry: "Food & Beverage",
-            services: "Brand Identity, Packaging, Digital",
-            rationale: "Creating a warm, minimal, and highly recognizable identity for an artisanal coffee roaster aiming to stand out on retail shelves.",
-            img: "https://images.unsplash.com/photo-1559525839-b184a4d698c7?q=80&w=1000&auto=format&fit=crop"
+            name: "Moringa Capsules",
+            industry: "Health & Wellness",
+            services: "Brand Identity, Packaging",
+            rationale: "A clean, wellness-led identity system designed to convey trust, nature, and premium positioning across product packaging and retail touchpoints.",
+            img: getBrandAsset('Moringa CAPSULES.webp')
         },
         {
-            name: "Aura Cosmetics",
-            industry: "Beauty & Skincare",
-            services: "Strategy, Visual Identity, Packaging",
-            rationale: "A premium, sophisticated brand system that balances clinical trust with luxurious aesthetics for a modern skincare line.",
-            img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=1000&auto=format&fit=crop"
+            name: "Bindzo Brand System",
+            industry: "Brand Experience",
+            services: "Visual Identity, Social Design",
+            rationale: "A cohesive identity framework featuring bold campaign graphics, marketing collateral, and social assets built for consistent brand recognition across channels.",
+            img: getBrandAsset('Bindzo post 7-05.webp')
         }
     ]
 
@@ -103,9 +108,6 @@ export const ProjectsSection = () => {
                                 <p className="text-gray-400 font-light text-lg mb-8 leading-relaxed">
                                     {proj.rationale}
                                 </p>
-                                <button className="pb-2 border-b-2 border-white/20 hover:border-[#d3325c] text-white font-bold tracking-widest uppercase text-sm transition-colors duration-300">
-                                    Read Case Study
-                                </button>
                             </div>
                         </div>
                     ))}

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useState, useEffect } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { MoveHorizontal } from "lucide-react";
@@ -102,13 +103,15 @@ export default function BeforeAfterShowcase() {
         >
           {/* After Image (Background) */}
           <div className="absolute inset-0">
-            <img 
-              src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=2071&auto=format&fit=crop" 
-              alt="Color Graded - After" 
-              className="w-full h-full object-cover"
+            <Image
+              src="/services/video-editing/video-after.webp"
+              alt="Warm sunset light over layered mountain ridges"
+              fill
+              sizes="(max-width: 768px) 100vw, 1152px"
+              className="object-cover"
               draggable="false"
             />
-            <div className="absolute bottom-6 right-6 px-3 py-1 bg-black/60 backdrop-blur-md rounded border border-white/20 text-sm font-semibold tracking-wider">
+            <div className="absolute bottom-3 right-3 rounded border border-white/20 bg-black/60 px-2 py-1 text-[10px] leading-none font-semibold tracking-normal backdrop-blur-md sm:bottom-6 sm:right-6 sm:px-3 sm:py-1 sm:text-sm sm:leading-normal sm:tracking-wider">
               AFTER (Graded)
             </div>
           </div>
@@ -118,14 +121,15 @@ export default function BeforeAfterShowcase() {
             className="absolute inset-0 z-10"
             style={{ clipPath: `inset(0 ${100 - sliderPosition}% 0 0)` }}
           >
-            {/* We can use a CSS filter to simulate the 'raw' look if we don't have a real before/after pair */}
-            <img 
-              src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=2071&auto=format&fit=crop" 
-              alt="Raw Footage - Before" 
-              className="w-full h-full object-cover saturate-0 contrast-75 brightness-110"
+            <Image
+              src="/services/video-editing/video-before.webp"
+              alt="Photographer capturing a mountain valley before editing"
+              fill
+              sizes="(max-width: 768px) 100vw, 1152px"
+              className="object-cover"
               draggable="false"
             />
-            <div className="absolute bottom-6 left-6 px-3 py-1 bg-black/60 backdrop-blur-md rounded border border-white/20 text-sm font-semibold tracking-wider">
+            <div className="absolute bottom-3 left-3 rounded border border-white/20 bg-black/60 px-2 py-1 text-[10px] leading-none font-semibold tracking-normal backdrop-blur-md sm:bottom-6 sm:left-6 sm:px-3 sm:py-1 sm:text-sm sm:leading-normal sm:tracking-wider">
               BEFORE (Raw)
             </div>
           </div>

@@ -23,11 +23,12 @@ function Page() {
 
       <section className="w-full">
         <iframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7832.516115684343!2d76.95919829357906!3d11.019254899999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba859b3d51d070d%3A0x9facd5c3639bffc2!2sDesign%20Hub!5e0!3m2!1sen!2sin!4v1777458087079!5m2!1sen!2sin"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3916.2577730069474!2d76.9687217!3d11.0192763!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8a4c9a5afd9a8d5f%3A0x158c73467daac0ca!2sBINDZO%208%20PRIVATE%20LIMITED!5e0!3m2!1sen!2sin!4v1792852014590!5m2!1sen!2sin"
+          title="BINDZO 8 PRIVATE LIMITED location on Google Maps"
           className="h-[300px] w-full border-0 md:h-[400px] lg:h-[500px]"
           allowFullScreen
           loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
+          referrerPolicy="strict-origin-when-cross-origin"
         />
       </section>
     </main>

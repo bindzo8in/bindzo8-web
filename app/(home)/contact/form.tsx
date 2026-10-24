@@ -156,13 +156,6 @@ export default function ContactForm() {
                                             {process.env.NEXT_PUBLIC_EMAIL_1}
                                         </a>
 
-                                        <a className={`text-sm text-white/70 hover:text-[#EF8030] transition-colors`} href={`mailto:${process.env.NEXT_PUBLIC_EMAIL_2}`}>
-                                            {process.env.NEXT_PUBLIC_EMAIL_2}
-                                        </a>
-
-                                        <a className={`text-sm text-white/70 hover:text-[#EF8030] transition-colors`} href={`mailto:${process.env.NEXT_PUBLIC_EMAIL_3}`}>
-                                            {process.env.NEXT_PUBLIC_EMAIL_3}
-                                        </a>
                                         {/* <p className="text-sm text-gray-700 break-all">
                                             bindzo8in@gmail.com
                                         </p> */}

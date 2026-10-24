@@ -90,15 +90,17 @@ const HeroSection = () => {
         ref={textRef}
         className="z-30 flex flex-col items-center text-center px-4 mb-8 sm:mb-16 will-change-transform"
       >
-        <div className="text-white text-lg sm:text-2xl md:text-3xl tracking-[0.2em] font-medium mb-1 sm:mb-2">
-          YOUR
-        </div>
-        <div className="text-5xl sm:text-7xl md:text-[7rem] lg:text-[9rem] font-black text-transparent bg-clip-text bg-gradient-to-b from-[#f5b546] to-[#d3325c] leading-[0.9] mb-1 sm:mb-2 drop-shadow-[0_0_30px_rgba(211,50,92,0.3)]">
-          WEBSITE
-        </div>
-        <div className="text-4xl sm:text-6xl md:text-[6rem] lg:text-[8rem] font-black text-white leading-[0.9] mb-6 sm:mb-8 drop-shadow-xl">
-          SPEAKS
-        </div>
+        <h1 className="m-0 flex flex-col items-center">
+          <span className="text-white text-lg sm:text-2xl md:text-3xl tracking-[0.2em] font-medium mb-1 sm:mb-2">
+            YOUR
+          </span>
+          <span className="text-5xl sm:text-7xl md:text-[7rem] lg:text-[9rem] font-black text-transparent bg-clip-text bg-gradient-to-b from-[#f5b546] to-[#d3325c] leading-[0.9] mb-1 sm:mb-2 drop-shadow-[0_0_30px_rgba(211,50,92,0.3)]">
+            WEBSITE
+          </span>
+          <span className="text-4xl sm:text-6xl md:text-[6rem] lg:text-[8rem] font-black text-white leading-[0.9] mb-6 sm:mb-8 drop-shadow-xl">
+            SPEAKS
+          </span>
+        </h1>
         <div className="flex items-center gap-4 sm:gap-6 text-white/90 text-xl sm:text-3xl md:text-4xl font-light">
           <span className="w-12 sm:w-20 md:w-24 h-[2px] bg-[#d3325c]"></span>
           <span>before you do</span>

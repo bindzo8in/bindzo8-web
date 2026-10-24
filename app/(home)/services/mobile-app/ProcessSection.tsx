@@ -15,15 +15,23 @@ const steps = [
   { num: "05", title: "Deployment", desc: "Launching the app on the App Store and Google Play, managing all technical guidelines.", img: "/services/rocket.png" }
 ];
 
+const processOverview = [
+  { num: "01", title: "Discover", detail: "Align goals, users, and scope." },
+  { num: "02", title: "Design", detail: "Shape flows and interface." },
+  { num: "03", title: "Develop", detail: "Build and integrate features." },
+  { num: "04", title: "Validate", detail: "Test quality across devices." },
+  { num: "05", title: "Launch", detail: "Publish, monitor, and improve." },
+];
+
 export function ProcessSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
-    let mm = gsap.matchMedia();
+    const mm = gsap.matchMedia();
     mm.add("(min-width: 1024px)", () => {
-      const sections = gsap.utils.toArray(".process-panel");
-      
+      const sections = gsap.utils.toArray<HTMLElement>(".process-panel");
+
       gsap.to(sections, {
         xPercent: -100 * (sections.length - 1),
         ease: "none",
@@ -39,10 +47,12 @@ export function ProcessSection() {
 
     // Mobile animation
     mm.add("(max-width: 1023px)", () => {
-      const items = gsap.utils.toArray(".process-panel-mobile");
-      items.forEach((item: any) => {
+      const items = gsap.utils.toArray<HTMLElement>(".process-panel-mobile");
+      items.forEach((item) => {
         gsap.from(item, {
-          y: 50, opacity: 0, duration: 0.8,
+          y: 50,
+          opacity: 0,
+          duration: 0.8,
           scrollTrigger: {
             trigger: item,
             start: "top 85%"
@@ -60,9 +70,18 @@ export function ProcessSection() {
         
         {/* Intro Panel */}
         <div className="process-panel w-screen h-full flex-shrink-0 flex items-center justify-center px-12 relative">
-           <div className="max-w-2xl text-center">
+           <div className="max-w-5xl text-center">
              <h2 className="text-5xl md:text-7xl font-black tracking-tight mb-6 text-white">Our Proven <br/><span className="text-white/50">Process.</span></h2>
-             <p className="text-xl text-white/70">From concept to launch, our streamlined methodology ensures your vision becomes a successful reality.</p>
+             <p className="mx-auto max-w-2xl text-xl leading-relaxed text-white/70">From the first product conversation to launch day, we turn your idea into a reliable mobile experience through clear milestones, collaborative decisions, and careful quality checks.</p>
+             <ol className="mt-12 grid grid-cols-5 gap-3 text-left">
+               {processOverview.map((item) => (
+                 <li key={item.num} className="rounded-xl border border-white/10 bg-white/[0.04] p-4">
+                   <span className="mb-3 block text-sm font-bold tracking-widest text-[#d3325c]">{item.num}</span>
+                   <h3 className="mb-2 text-lg font-bold text-white">{item.title}</h3>
+                   <p className="text-sm leading-relaxed text-white/60">{item.detail}</p>
+                 </li>
+               ))}
+             </ol>
            </div>
            <div className="absolute bottom-20 right-20 flex items-center gap-4 text-white/50 font-bold tracking-widest uppercase text-sm">
              Scroll <div className="w-16 h-px bg-white/20"></div>

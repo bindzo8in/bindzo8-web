@@ -136,9 +136,9 @@ export default function VideoHero() {
         {/* Main Headline */}
         <h1
           ref={headingRef}
-          className="text-5xl md:text-7xl lg:text-[7rem] font-bold tracking-tighter leading-[0.9] text-center mb-8 uppercase"
+          className="w-full max-w-full text-[clamp(2rem,9.5vw,3rem)] sm:text-5xl md:text-7xl lg:text-[7rem] font-bold tracking-tighter leading-[0.9] text-center mb-8 uppercase"
         >
-          <div className="overflow-hidden leading-tight">
+          <div className="overflow-hidden leading-tight whitespace-nowrap">
             <span className="inline-block char">Y</span>
             <span className="inline-block char">O</span>
             <span className="inline-block char">U</span>
@@ -151,7 +151,7 @@ export default function VideoHero() {
             <span className="inline-block char">Y</span>
             <span className="inline-block char">.</span>
           </div>
-          <div className="overflow-hidden leading-tight gradient-line">
+          <div className="overflow-hidden leading-tight whitespace-nowrap gradient-line">
             <span className="inline-block char text-transparent bg-clip-text bg-gradient-to-r from-[#E7325C] to-[#EF8030]">O</span>
             <span className="inline-block char text-transparent bg-clip-text bg-gradient-to-r from-[#E7325C] to-[#EF8030]">U</span>
             <span className="inline-block char text-transparent bg-clip-text bg-gradient-to-r from-[#E7325C] to-[#EF8030]">R</span>
@@ -162,7 +162,7 @@ export default function VideoHero() {
             <span className="inline-block char text-transparent bg-clip-text bg-gradient-to-r from-[#E7325C] to-[#EF8030]">T</span>
             <span className="inline-block char text-transparent bg-clip-text bg-gradient-to-r from-[#E7325C] to-[#EF8030]">.</span>
           </div>
-          <div className="overflow-hidden leading-tight">
+          <div className="overflow-hidden leading-tight whitespace-nowrap">
             <span className="inline-block char">P</span>
             <span className="inline-block char">U</span>
             <span className="inline-block char">R</span>

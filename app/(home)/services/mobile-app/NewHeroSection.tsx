@@ -17,8 +17,8 @@ export function NewHeroSection() {
   const card2Ref = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
-    let mm = gsap.matchMedia();
-    mm.add("(min-width: 1024px)", () => {
+    const mm = gsap.matchMedia();
+    mm.add("(min-width: 1280px)", () => {
       const tl = gsap.timeline();
       
       // Initial entrance with blur
@@ -96,7 +96,7 @@ export function NewHeroSection() {
       });
     });
 
-    mm.add("(max-width: 1023px)", () => {
+    mm.add("(max-width: 1279px)", () => {
       gsap.from([contentRef.current!.children, imageWrapperRef.current], {
         y: 40, 
         opacity: 0, 
@@ -114,25 +114,25 @@ export function NewHeroSection() {
       <div className="absolute top-0 right-0 w-[60vw] h-[60vw] max-w-[800px] max-h-[800px] bg-[#d3325c]/10 rounded-full blur-[120px] -z-10 translate-x-1/3 -translate-y-1/3" />
       <div className="absolute bottom-0 left-0 w-[50vw] h-[50vw] max-w-[600px] max-h-[600px] bg-[#d3325c]/10 rounded-full blur-[100px] -z-10 -translate-x-1/3 translate-y-1/3" />
       
-      <div className="container mx-auto px-6 lg:px-12 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+      <div className="container mx-auto px-6 xl:px-12 relative z-10 grid grid-cols-1 xl:grid-cols-12 gap-12 xl:gap-8 items-center">
         
         {/* Left Content */}
-        <div ref={contentRef} className="col-span-1 lg:col-span-6 flex flex-col gap-8 text-center lg:text-left z-20 mt-8 lg:mt-0">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 w-fit mx-auto lg:mx-0 backdrop-blur-md">
+        <div ref={contentRef} className="col-span-1 xl:col-span-6 flex flex-col gap-8 text-center xl:text-left z-20 mt-8 xl:mt-0">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 w-fit mx-auto xl:mx-0 backdrop-blur-md">
             <Smartphone className="w-4 h-4 text-[#d3325c]" />
             <span className="text-xs font-bold uppercase tracking-widest text-[#d3325c]">Mobile App Development</span>
           </div>
           
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tight text-white text-balance leading-[1.05]">
-            Turn Ideas Into <br className="hidden lg:block" />
+          <h1 className="text-5xl md:text-7xl xl:text-8xl font-black tracking-tight text-white text-balance leading-[1.05]">
+            Turn Ideas Into <br className="hidden xl:block" />
             <span className="text-white/50">Experiences.</span>
           </h1>
           
-          <p className="text-lg md:text-xl text-white/70 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-medium">
+          <p className="text-lg md:text-xl text-white/70 max-w-2xl mx-auto xl:mx-0 leading-relaxed font-medium">
             We design and develop mobile applications that combine intuitive experiences, reliable functionality, and thoughtful technology to help businesses grow.
           </p>
           
-          <div className="flex flex-col sm:flex-row items-center gap-4 mt-4 justify-center lg:justify-start">
+          <div className="flex flex-col sm:flex-row items-center gap-4 mt-4 justify-center xl:justify-start">
             <Link href="/contact" className="group inline-flex items-center justify-center rounded-full bg-[#d3325c] text-white px-8 py-4 text-base font-bold transition-all hover:bg-[#d3325c]/90 w-full sm:w-auto shadow-lg hover:shadow-[#d3325c]/20 hover:-translate-y-1">
               Discuss Your App
             </Link>
@@ -143,8 +143,8 @@ export function NewHeroSection() {
         </div>
 
         {/* Right Visuals */}
-        <div className="col-span-1 lg:col-span-6 relative w-full h-[60vh] lg:h-[80vh] flex items-center justify-center mt-12 lg:mt-0">
-          <div ref={imageWrapperRef} className="relative w-full max-w-[450px] lg:max-w-[550px] aspect-[4/5] z-10">
+        <div className="col-span-1 xl:col-span-6 relative w-full h-[60vh] xl:h-[80vh] flex items-center justify-center mt-12 xl:mt-0">
+          <div ref={imageWrapperRef} className="relative w-full max-w-[450px] xl:max-w-[550px] aspect-[4/5] z-10">
              <Image 
                 src="/mobile-app-development-hero.webp" 
                 alt="Smartphone App Mockup"
@@ -152,10 +152,14 @@ export function NewHeroSection() {
                 priority
                 className="object-contain drop-shadow-2xl"
              />
+             <div
+               aria-hidden="true"
+               className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[28%] bg-gradient-to-b from-transparent via-[#05050a]/80 to-[#05050a]"
+             />
           </div>
 
           {/* Floating UI Card 1 */}
-          <div ref={card1Ref} className="hidden lg:flex absolute top-[15%] -left-[10%] z-20 bg-[#05050a]/80 backdrop-blur-xl border border-white/10 p-5 rounded-2xl shadow-2xl flex-col gap-3 w-64">
+          <div ref={card1Ref} className="hidden xl:flex absolute top-[15%] -left-[10%] z-20 bg-[#05050a]/80 backdrop-blur-xl border border-white/10 p-5 rounded-2xl shadow-2xl flex-col gap-3 w-64">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-[#d3325c]/20 flex items-center justify-center">
                 <Code className="w-5 h-5 text-[#d3325c]" />
@@ -171,7 +175,7 @@ export function NewHeroSection() {
           </div>
 
           {/* Floating UI Card 2 */}
-          <div ref={card2Ref} className="hidden lg:flex absolute bottom-[20%] -right-[5%] z-20 bg-[#05050a]/80 backdrop-blur-xl border border-white/10 p-5 rounded-2xl shadow-2xl flex-col gap-3 w-56">
+          <div ref={card2Ref} className="hidden xl:flex absolute bottom-[20%] -right-[5%] z-20 bg-[#05050a]/80 backdrop-blur-xl border border-white/10 p-5 rounded-2xl shadow-2xl flex-col gap-3 w-56">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-[#d3325c]/20 flex items-center justify-center">
                 <Zap className="w-5 h-5 text-[#d3325c]" />

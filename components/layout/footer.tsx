@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useRef } from "react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -30,6 +31,12 @@ const navigation = [
   ["PORTFOLIO", "/portfolio"],
   ["CONTACT", "/contact"],
 ];
+
+const whatsappUrl = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER
+  ? `https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER}?text=${encodeURIComponent(
+      "Hi, I would like to know more about your services.",
+    )}`
+  : undefined;
 
 // Two lines, each split into words so we can mask-reveal word by word.
 const headline = [
@@ -749,7 +756,7 @@ export default function Footer() {
             py-20
             md:grid-cols-2
             md:py-24
-            lg:grid-cols-4
+            lg:grid-cols-5
           "
         >
           {/* BRAND */}
@@ -849,6 +856,74 @@ export default function Footer() {
               ))}
             </ul>
           </div>
+
+          {/* CONTACT */}
+
+          <div className="footer-column">
+            <p
+              className="
+                mb-7
+                text-xs
+                uppercase
+                tracking-[0.25em]
+                text-white/50
+              "
+            >
+              Contact
+            </p>
+
+            <address className="space-y-5 not-italic">
+              <div className="flex items-start gap-3">
+                <MapPin
+                  aria-hidden="true"
+                  className="mt-1 h-4 w-4 shrink-0 text-primary"
+                />
+                <p className="text-sm leading-6 text-white/65">
+                  #197 &amp; 198, 2nd Street, Gandhipuram,
+                  <br />
+                  Coimbatore - 641 012
+                </p>
+              </div>
+
+              {process.env.NEXT_PUBLIC_PHONE && (
+                <div className="flex items-start gap-3">
+                  <Phone
+                    aria-hidden="true"
+                    className="mt-1 h-4 w-4 shrink-0 text-primary"
+                  />
+                  <a
+                    href={`tel:${process.env.NEXT_PUBLIC_PHONE.replace(/\s+/g, "")}`}
+                    className="break-all text-sm text-white/65 transition-colors hover:text-white"
+                  >
+                    {process.env.NEXT_PUBLIC_PHONE_LABEL ??
+                      process.env.NEXT_PUBLIC_PHONE}
+                  </a>
+                </div>
+              )}
+
+              {process.env.NEXT_PUBLIC_EMAIL_1 && (
+                <div className="flex items-start gap-3">
+                  <Mail
+                    aria-hidden="true"
+                    className="mt-1 h-4 w-4 shrink-0 text-primary"
+                  />
+                  <div className="flex min-w-0 flex-col gap-2">
+                    {[process.env.NEXT_PUBLIC_EMAIL_1]
+                      .filter((email): email is string => Boolean(email))
+                      .map((email) => (
+                        <a
+                          key={email}
+                          href={`mailto:${email}`}
+                          className="break-all text-sm text-white/65 transition-colors hover:text-white"
+                        >
+                          {email}
+                        </a>
+                      ))}
+                  </div>
+                </div>
+              )}
+            </address>
+          </div>
         </div>
 
         {/* =====================================================
@@ -869,21 +944,54 @@ export default function Footer() {
             md:justify-between
           "
         >
-          <span
-            className="
-              text-[10px]
-              uppercase
-              tracking-[0.22em]
-              text-white/50
-              md:text-xs
-            "
-          >
-            © {new Date().getFullYear()} Bindzo8. All rights reserved.
-          </span>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+            <span
+              className="
+                text-[10px]
+                uppercase
+                tracking-[0.22em]
+                text-white/50
+                md:text-xs
+              "
+            >
+              © {new Date().getFullYear()} Bindzo8. All rights reserved.
+            </span>
+            <a
+              href="/terms-of-services"
+              className="text-[10px] uppercase tracking-[0.22em] text-white/50 transition-colors hover:text-white md:text-xs"
+            >
+              Terms &amp; Conditions
+            </a>
+            <a
+              href="/privacy-policy"
+              className="text-[10px] uppercase tracking-[0.22em] text-white/50 transition-colors hover:text-white md:text-xs"
+            >
+              Privacy Policy
+            </a>
+          </div>
 
           <div className="flex gap-7">
+            {process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK && (
+              <a
+                href={process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="
+                  text-[10px]
+                  uppercase
+                  tracking-[0.22em]
+                  text-white/50
+                  transition-colors
+                  hover:text-white
+                  md:text-xs
+                "
+              >
+                Facebook
+              </a>
+            )}
+
             <a
-              href="https://instagram.com/bindzo8"
+              href="https://a.com/bindzo8"
               target="_blank"
               rel="noopener noreferrer"
               className="
@@ -915,6 +1023,44 @@ export default function Footer() {
             >
               LinkedIn
             </a>
+
+            {process.env.NEXT_PUBLIC_SOCIAL_X && (
+              <a
+                href={process.env.NEXT_PUBLIC_SOCIAL_X}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="
+                  text-[10px]
+                  uppercase
+                  tracking-[0.22em]
+                  text-white/50
+                  transition-colors
+                  hover:text-white
+                  md:text-xs
+                "
+              >
+                X
+              </a>
+            )}
+
+            {whatsappUrl && (
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="
+                  text-[10px]
+                  uppercase
+                  tracking-[0.22em]
+                  text-white/50
+                  transition-colors
+                  hover:text-white
+                  md:text-xs
+                "
+              >
+                WhatsApp
+              </a>
+            )}
           </div>
         </div>
       </div>

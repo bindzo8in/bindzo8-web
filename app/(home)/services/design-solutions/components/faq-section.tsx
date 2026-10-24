@@ -16,7 +16,7 @@ interface FAQItem {
 const faqs: FAQItem[] = [
   {
     question: "What design services do you offer?",
-    answer: "Design Hub provides end-to-end creative solutions covering Logo Design & Brand Identity Systems, Retail Packaging & Label Dielines, Social Media Content Kits, Corporate Brochures & Catalogues, Performance Advertising Creatives, UI/UX Digital Product Interfaces, and Event/Marketing Collateral.",
+    answer: "Bindzo 8 provides end-to-end creative solutions covering Logo Design & Brand Identity Systems, Retail Packaging & Label Dielines, Social Media Content Kits, Corporate Brochures & Catalogues, Performance Advertising Creatives, UI/UX Digital Product Interfaces, and Event/Marketing Collateral.",
   },
   {
     question: "Can I request a custom design package?",

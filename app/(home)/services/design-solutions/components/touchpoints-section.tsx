@@ -5,19 +5,25 @@ import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { CheckCircle2, ArrowRight, Eye, Monitor, Smartphone, Package, FileText, Layers } from "lucide-react";
+import { CheckCircle2, ArrowRight, Monitor, Smartphone, Package, Layers } from "lucide-react";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
+
+interface TouchpointVisual {
+  src: string;
+  alt: string;
+}
 
 interface TouchpointItem {
   id: string;
   category: string;
   headline: string;
   summary: string;
-  icon: any;
+  icon: React.ComponentType<{ className?: string }>;
   bulletPoints: string[];
   specs: { label: string; value: string }[];
   visualTag: string;
+  visuals: TouchpointVisual[];
   mockupBg: string;
   accentColor: string;
 }
@@ -40,6 +46,12 @@ const touchpoints: TouchpointItem[] = [
       { label: "Formats", value: "AI, EPS, PDF, Print Dielines" },
     ],
     visualTag: "Corporate Stationery Set",
+    visuals: [
+      {
+        src: "/images/design-solutions/touchpoints/brand-stationery.webp",
+        alt: "Brand and stationery design project",
+      },
+    ],
     mockupBg: "from-[#0F172A] to-[#1E293B]",
     accentColor: "#E7325C",
   },
@@ -60,6 +72,12 @@ const touchpoints: TouchpointItem[] = [
       { label: "Pre-press", value: "300 DPI Pre-Flight Verified" },
     ],
     visualTag: "Retail Packaging Architecture",
+    visuals: [
+      {
+        src: "/images/design-solutions/touchpoints/packaging-retail.webp",
+        alt: "Retail packaging design project",
+      },
+    ],
     mockupBg: "from-[#1A1A24] to-[#111116]",
     accentColor: "#EF8030",
   },
@@ -80,6 +98,12 @@ const touchpoints: TouchpointItem[] = [
       { label: "Assets", value: "Figma Kits, Canva Masters, MP4" },
     ],
     visualTag: "Omnichannel Social Grid",
+    visuals: [
+      {
+        src: "/images/design-solutions/touchpoints/social-performance.jpeg",
+        alt: "Social media campaign design for Doctor Mattresses",
+      },
+    ],
     mockupBg: "from-[#181824] to-[#0A0A10]",
     accentColor: "#38BDF8",
   },
@@ -100,6 +124,20 @@ const touchpoints: TouchpointItem[] = [
       { label: "Handoff", value: "Developer-Ready Specs" },
     ],
     visualTag: "Web & SaaS Interface Surfaces",
+    visuals: [
+      {
+        src: "/images/design-solutions/touchpoints/yassh-desktop.webp",
+        alt: "Yassh website shown on a desktop screen",
+      },
+      {
+        src: "/images/design-solutions/touchpoints/yassh-tablet.jpg",
+        alt: "Yassh website shown on a tablet screen",
+      },
+      {
+        src: "/images/design-solutions/touchpoints/yassh-mobile.webp",
+        alt: "Yassh website shown on a mobile screen",
+      },
+    ],
     mockupBg: "from-[#161226] to-[#0D0B18]",
     accentColor: "#A855F7",
   },
@@ -125,8 +163,6 @@ export const TouchpointsSection = () => {
       }
     );
   }, { scope: containerRef });
-
-  const current = touchpoints.find((t) => t.id === activeTab) || touchpoints[0];
 
   return (
     <section
@@ -155,7 +191,7 @@ export const TouchpointsSection = () => {
         </div>
 
         {/* Category Navigation Tabs */}
-        <div className="flex flex-wrap items-center justify-center gap-3 mb-12 sm:mb-16">
+        <div className="hidden items-center justify-center gap-3 mb-12 md:flex md:flex-wrap md:mb-16">
           {touchpoints.map((item) => {
             const Icon = item.icon;
             const isActive = item.id === activeTab;
@@ -176,27 +212,32 @@ export const TouchpointsSection = () => {
           })}
         </div>
 
-        {/* Interactive Feature Panel */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch rounded-3xl bg-white/[0.02] border border-white/10 p-6 sm:p-10 lg:p-12 relative overflow-hidden">
+        {/* Interactive Feature Panels */}
+        <div className="space-y-8 md:space-y-0">
+          {touchpoints.map((item) => (
+            <div
+              key={item.id}
+              className={`${item.id === activeTab ? "md:grid" : "md:hidden"} grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch rounded-3xl bg-white/[0.02] border border-white/10 p-6 sm:p-10 lg:p-12 relative overflow-hidden`}
+            >
           
           {/* Left Column: Details & Specs */}
           <div className="lg:col-span-6 flex flex-col justify-between z-10">
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/5 border border-white/10 text-xs font-mono font-bold text-[#E7325C] uppercase tracking-wider mb-6">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#E7325C]" />
-                {current.visualTag}
+                {item.visualTag}
               </div>
 
               <h3 className="text-2xl sm:text-4xl font-bold text-white mb-4 leading-tight">
-                {current.headline}
+                {item.headline}
               </h3>
 
               <p className="text-white/70 text-base sm:text-lg leading-relaxed mb-8 font-light">
-                {current.summary}
+                {item.summary}
               </p>
 
               <div className="space-y-3.5 mb-8">
-                {current.bulletPoints.map((bp, i) => (
+                {item.bulletPoints.map((bp, i) => (
                   <div key={i} className="flex items-start gap-3">
                     <CheckCircle2 className="w-5 h-5 text-[#E7325C] shrink-0 mt-0.5" />
                     <span className="text-sm sm:text-base text-white/85 leading-snug">{bp}</span>
@@ -207,7 +248,7 @@ export const TouchpointsSection = () => {
 
             {/* Technical Specifications */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-white/10">
-              {current.specs.map((spec, sIdx) => (
+              {item.specs.map((spec, sIdx) => (
                 <div key={sIdx} className="flex flex-col">
                   <span className="text-xs text-white/40 uppercase tracking-wider mb-1">{spec.label}</span>
                   <span className="text-xs sm:text-sm font-semibold text-white/90">{spec.value}</span>
@@ -216,65 +257,67 @@ export const TouchpointsSection = () => {
             </div>
           </div>
 
-          {/* Right Column: Visual Canvas Showcase */}
-          <div className={`lg:col-span-6 rounded-2xl bg-gradient-to-br ${current.mockupBg} border border-white/10 p-8 flex flex-col items-center justify-center relative min-h-[380px] sm:min-h-[440px] overflow-hidden`}>
-            
-            {/* Ambient Graphic Elements */}
+          {/* Right Column: Real project visuals */}
+          <div className={`lg:col-span-6 rounded-2xl bg-gradient-to-br ${item.mockupBg} border border-white/10 p-5 sm:p-8 flex flex-col items-center justify-center relative min-h-[380px] sm:min-h-[440px] overflow-hidden`}>
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(231,50,92,0.15),transparent_70%)]" />
 
-            {/* Stylized Touchpoint Mockup Display */}
-            <div className="relative z-10 w-full max-w-md flex flex-col items-center text-center">
-              
-              {/* Graphic container card */}
-              <div className="w-full bg-[#05050a]/80 backdrop-blur-xl border border-white/15 rounded-2xl p-6 shadow-2xl relative mb-6">
-                
-                {/* Simulated interface header */}
-                <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-4">
-                  <div className="flex items-center gap-2">
-                    <div className="w-3 h-3 rounded-full bg-red-500/80" />
-                    <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
-                    <div className="w-3 h-3 rounded-full bg-green-500/80" />
-                  </div>
-                  <span className="text-xs font-mono text-white/40 tracking-wider">
-                    {current.id.toUpperCase()}_SPEC_FINAL.AI
-                  </span>
+            <div className="relative z-10 flex w-full max-w-xl flex-col items-center gap-5">
+              {item.visuals.length === 1 ? (
+                <div className="relative h-[300px] w-full sm:h-[360px]">
+                  <Image
+                    src={item.visuals[0].src}
+                    alt={item.visuals[0].alt}
+                    fill
+                    sizes="(max-width: 1024px) 90vw, 45vw"
+                    className="object-contain drop-shadow-2xl"
+                  />
                 </div>
-
-                {/* Content visual layers */}
-                <div className="space-y-3 text-left">
-                  <div className="h-6 w-3/4 rounded bg-gradient-to-r from-[#E7325C]/40 to-transparent" />
-                  <div className="h-3 w-full rounded bg-white/10" />
-                  <div className="h-3 w-5/6 rounded bg-white/10" />
-                  
-                  <div className="grid grid-cols-3 gap-2 pt-3">
-                    <div className="h-16 rounded-lg bg-white/5 border border-white/10 flex flex-col items-center justify-center">
-                      <span className="text-[10px] text-white/40 font-mono">PRIMARY</span>
-                      <div className="w-5 h-5 rounded-full bg-[#E7325C] mt-1 shadow-sm" />
+              ) : (
+                <>
+                  <div className="relative h-[190px] w-full overflow-hidden rounded-xl border border-white/15 bg-black/30 shadow-2xl sm:h-[230px]">
+                    <Image
+                      src={item.visuals[0].src}
+                      alt={item.visuals[0].alt}
+                      fill
+                      sizes="(max-width: 1024px) 90vw, 45vw"
+                      className="object-cover object-top"
+                    />
+                  </div>
+                  <div className="grid w-full grid-cols-[1.2fr_0.8fr] items-end gap-4">
+                    <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-white/15 bg-black/30 shadow-xl">
+                      <Image
+                        src={item.visuals[1].src}
+                        alt={item.visuals[1].alt}
+                        fill
+                        sizes="(max-width: 1024px) 55vw, 28vw"
+                        className="object-cover object-top"
+                      />
                     </div>
-                    <div className="h-16 rounded-lg bg-white/5 border border-white/10 flex flex-col items-center justify-center">
-                      <span className="text-[10px] text-white/40 font-mono">SECONDARY</span>
-                      <div className="w-5 h-5 rounded-full bg-[#EF8030] mt-1 shadow-sm" />
-                    </div>
-                    <div className="h-16 rounded-lg bg-white/5 border border-white/10 flex flex-col items-center justify-center">
-                      <span className="text-[10px] text-white/40 font-mono">ACCENT</span>
-                      <div className="w-5 h-5 rounded-full bg-white mt-1 shadow-sm" />
+                    <div className="relative mx-auto aspect-[9/16] max-h-[190px] w-full overflow-hidden rounded-xl border border-white/15 bg-black/30 shadow-xl">
+                      <Image
+                        src={item.visuals[2].src}
+                        alt={item.visuals[2].alt}
+                        fill
+                        sizes="(max-width: 1024px) 35vw, 18vw"
+                        className="object-cover object-top"
+                      />
                     </div>
                   </div>
-                </div>
-              </div>
+                </>
+              )}
 
-              {/* Action trigger */}
               <a
                 href="#enquiry"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-sm font-bold text-white transition-all duration-300"
+                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-6 py-3 text-sm font-bold text-white transition-all duration-300 hover:bg-white/20"
               >
-                <span>Request {current.category} Scope</span>
-                <ArrowRight className="w-4 h-4 text-[#E7325C]" />
+                <span>Request {item.category} Scope</span>
+                <ArrowRight className="h-4 w-4 text-[#E7325C]" />
               </a>
             </div>
-
           </div>
 
+            </div>
+          ))}
         </div>
 
       </div>

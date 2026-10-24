@@ -371,6 +371,17 @@
   }
 }
 
+@keyframes crm-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
 /* * {
   border: 1px solid red;
 } */

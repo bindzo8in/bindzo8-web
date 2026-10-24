@@ -1,11 +1,14 @@
 "use client"
 
+import Image from 'next/image'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 import { useRef } from 'react'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
+
+const getBrandAsset = (filename: string) => `/images/branding-review/${encodeURIComponent(filename)}`
 
 export const ShowcaseSection = () => {
     const containerRef = useRef<HTMLDivElement>(null)
@@ -14,7 +17,7 @@ export const ShowcaseSection = () => {
     useGSAP(() => {
         if (!scrollContainerRef.current || !containerRef.current) return;
         
-        let ctx = gsap.context(() => {
+        const ctx = gsap.context(() => {
             const sections = gsap.utils.toArray(".showcase-item");
             
             gsap.to(sections, {
@@ -34,12 +37,11 @@ export const ShowcaseSection = () => {
     }, { scope: containerRef });
 
     const items = [
-        { title: "Brand Marks", desc: "Primary & Secondary Logos", img: "https://images.unsplash.com/photo-1626785774573-4b799315345d?q=80&w=800&auto=format&fit=crop" },
-        { title: "Typography", desc: "Type Systems & Hierarchy", img: "https://images.unsplash.com/photo-1561070791-2526d30994b5?q=80&w=800&auto=format&fit=crop" },
-        { title: "Color Systems", desc: "Palettes & Usage", img: "https://images.unsplash.com/photo-1557682250-33bd709cbe85?q=80&w=800&auto=format&fit=crop" },
-        { title: "Packaging", desc: "Product & Box Design", img: "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?q=80&w=800&auto=format&fit=crop" },
-        { title: "Stationery", desc: "Business Cards & Letterheads", img: "https://images.unsplash.com/photo-1621845425640-52fb9cc7648d?q=80&w=800&auto=format&fit=crop" },
-        { title: "Digital", desc: "Web & Social Applications", img: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=800&auto=format&fit=crop" },
+        { title: "Product Packaging", desc: "Distinctive, shelf-ready product design", img: getBrandAsset('Artboard 3.webp') },
+        { title: "Brand Brochure", desc: "A complete identity across print collateral", img: getBrandAsset('ChatGPT Image Jul 13, 2026, 10_42_12 AM.webp') },
+        { title: "Campaign Design", desc: "Promotional artwork for brand touchpoints", img: getBrandAsset('Flyer.webp') },
+        { title: "Product Identity", desc: "Packaging that brings a product brand to life", img: getBrandAsset('Moringa CAPSULES.webp') },
+        { title: "Visual Identity", desc: "Consistent brand expression across materials", img: getBrandAsset('Artboard 2.webp') },
     ];
 
     return (
@@ -56,9 +58,21 @@ export const ShowcaseSection = () => {
             <div className="flex w-full overflow-hidden flex-1 items-center">
                 <div ref={scrollContainerRef} className="flex gap-8 px-6 lg:px-20 w-[600vw] lg:w-[400vw] h-full items-center">
                     {items.map((item, idx) => (
-                        <div key={idx} className="showcase-item w-[80vw] lg:w-[50vw] xl:w-[40vw] flex-shrink-0 group">
+                        <div key={item.title} className="showcase-item w-[80vw] lg:w-[50vw] xl:w-[40vw] flex-shrink-0 group">
                             <div className="relative aspect-[4/3] mb-6 overflow-hidden bg-zinc-900 rounded-sm">
-                                <div className="absolute inset-0 bg-cover bg-center opacity-70 group-hover:opacity-100 transition-all duration-700 group-hover:scale-105" style={{ backgroundImage: `url(${item.img})` }} />
+                                <div
+                                    aria-hidden="true"
+                                    className="absolute inset-0 scale-110 bg-cover bg-center opacity-50 blur-2xl transition-opacity duration-700 group-hover:opacity-70"
+                                    style={{ backgroundImage: `url(${item.img})` }}
+                                />
+                                <div aria-hidden="true" className="absolute inset-0 bg-black/20" />
+                                <Image
+                                    src={item.img}
+                                    alt={item.title}
+                                    fill
+                                    sizes="(min-width: 1280px) 40vw, (min-width: 1024px) 50vw, 80vw"
+                                    className="object-contain p-4 md:p-6 transition-transform duration-700 group-hover:scale-[1.02]"
+                                />
                                 <div className="absolute inset-0 border border-white/10" />
                             </div>
                             <div className="flex items-center justify-between border-t border-white/10 pt-4">

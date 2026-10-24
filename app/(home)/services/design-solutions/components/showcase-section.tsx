@@ -5,9 +5,14 @@ import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowRight, Sparkles, Layers, Box, Monitor, CheckCircle, ExternalLink } from "lucide-react";
+import { ArrowRight, CheckCircle } from "lucide-react";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
+
+interface ShowcaseVisual {
+  src: string;
+  alt: string;
+}
 
 interface ShowcaseItem {
   id: string;
@@ -15,56 +20,81 @@ interface ShowcaseItem {
   title: string;
   subtitle: string;
   description: string;
-  tools: string[];
+  projectElements: string[];
   deliverables: string[];
   clientSector: string;
   gradient: string;
+  visuals: ShowcaseVisual[];
 }
 
 const showcaseData: ShowcaseItem[] = [
   {
     id: "identity",
     category: "Identity Systems",
-    title: "Aura Botanicals Luxury Brand Identity",
-    subtitle: "Organic Wellness & High-End Skincare",
-    description: "Engineered a timeless visual identity rooted in minimal serif typography, earth-tone luxury palettes, and a mathematical floral monogram that scales seamlessly from perfume caps to digital storefronts.",
-    tools: ["Adobe Illustrator", "Photoshop", "Figma"],
-    deliverables: ["Vector Logotype Kit", "Typography Rules", "Color Palette Guide", "Stationery Mockups"],
-    clientSector: "Organic Wellness / Luxury FMCG",
+    title: "Aero Ocean X Brand Identity",
+    subtitle: "Enterprise identity and visual applications",
+    description: "A cohesive identity for Aero Ocean X Enterprises, shown across logo variations, a construction grid, color treatments, typography, and branded applications.",
+    projectElements: ["Primary and alternate logo lockups", "Logo construction grid", "Color and typography guidance", "Branded cap and print applications"],
+    deliverables: ["Primary and alternate logo versions", "Logo construction artwork", "Color and typography system", "Branded cap and print applications"],
+    clientSector: "Aero Ocean X / Enterprise Branding",
     gradient: "from-[#FF5376]/20 via-[#E7325C]/10 to-transparent",
+    visuals: [
+      {
+        src: "/images/design-solutions/showcase/aero-ocean-x-identity.webp",
+        alt: "Aero Ocean X brand identity and logo applications",
+      },
+    ],
   },
   {
     id: "packaging",
     category: "Packaging & Labels",
-    title: "Origin Cold Brew Craft Coffee Cans",
-    subtitle: "Artisanal Single-Origin Beverage Series",
-    description: "Designed a 3-flavor canned beverage line utilizing metallic foil finish accents, vibrant matte gradient backgrounds, and bold brutalist typography engineered to leap off supermarket shelves.",
-    tools: ["Adobe Illustrator", "Lightroom", "3D Dimension"],
-    deliverables: ["Rotary Print Dielines", "FDA / FSSAI Regulatory Specs", "Foil Stamping Layers", "3D E-Commerce Renders"],
-    clientSector: "Craft Beverage & Retail",
+    title: "PAKVA Black Pepper Powder Packaging",
+    subtitle: "Front-and-back retail pouch design",
+    description: "A premium pouch concept for PAKVA Iron Pound Black Pepper Powder. The front panel highlights the product, while the reverse organizes nutrition facts, ingredients, storage guidance, and barcode details.",
+    projectElements: ["Front-of-pack product hierarchy", "Reverse-panel information layout", "Nutrition and ingredients panel", "Barcode and pack details"],
+    deliverables: ["Front and back pouch artwork", "Product name and variant hierarchy", "Nutrition, ingredients, and storage layout", "Barcode and net-weight placement"],
+    clientSector: "PAKVA Foods / Black Pepper",
     gradient: "from-[#EF8030]/20 via-[#E7325C]/10 to-transparent",
+    visuals: [
+      {
+        src: "/images/design-solutions/showcase/packaging-labels.webp",
+        alt: "PAKVA Iron Pound Black Pepper Powder pouch packaging, front and back",
+      },
+    ],
   },
   {
     id: "digital",
     category: "Digital & Social Creatives",
-    title: "Apex FinTech Omnichannel Ad Campaign",
-    subtitle: "High-Growth B2B SaaS Product Launch",
-    description: "Structured a high-converting performance marketing ad suite and 12-part educational Instagram carousel series that achieved a 3.4x improvement in cost-per-acquisition over previous agency assets.",
-    tools: ["Figma", "Photoshop", "After Effects"],
-    deliverables: ["Meta / Google Display Sets", "10-Slide Carousel Kits", "Motion Story Reels", "Modular Template System"],
-    clientSector: "Fintech & Enterprise Software",
+    title: "Doctor Mattresses Buy 1 Get 1 Campaign",
+    subtitle: "Promotional creative for mattress retail",
+    description: "A bold retail promotion built around the Buy 1 Get 1 offer, pairing mattress product imagery with clear offer messaging and Doctor Mattresses branding.",
+    projectElements: ["Offer-led campaign artwork", "Mattress product imagery", "Brand and website details", "Promotional message hierarchy"],
+    deliverables: ["Buy 1 Get 1 promotional creative", "Product-focused campaign layout", "Retail offer messaging", "Branded digital ad artwork"],
+    clientSector: "Doctor Mattresses / Promotional Creative",
     gradient: "from-[#38BDF8]/20 via-[#6366F1]/10 to-transparent",
+    visuals: [
+      {
+        src: "/images/design-solutions/showcase/digital-social-campaign.jpeg",
+        alt: "Doctor Mattresses Buy 1 Get 1 promotional campaign creative",
+      },
+    ],
   },
   {
     id: "collateral",
     category: "Marketing Collateral",
-    title: "Solstice Architecture Corporate Profile",
-    subtitle: "Luxury Real Estate & Architectural Portfolio",
-    description: "Curated a 36-page hardcover corporate monograph and interactive digital client pitch deck, combining stark architectural photography with swiss grid layouts and blind-debossed cover specifications.",
-    tools: ["Adobe InDesign", "Photoshop", "Lightroom"],
-    deliverables: ["36-Page Print Catalogue", "Interactive Client PDF", "Sales One-Sheets", "Pre-Press CMYK Proofs"],
-    clientSector: "Commercial Real Estate",
+    title: "SPH Parvathy Healthcare Tri-Fold Brochure",
+    subtitle: "Patient-facing healthcare marketing collateral",
+    description: "A tri-fold brochure layout for SPH Parvathy Healthcare, organizing service information, facility imagery, and care highlights into clear, easy-to-scan panels.",
+    projectElements: ["Tri-fold panel structure", "Healthcare service information", "Facility and care imagery", "Contact and QR code placement"],
+    deliverables: ["Tri-fold brochure layout", "Service and facility content panels", "Healthcare-focused visuals", "Contact and QR code panel"],
+    clientSector: "SPH Parvathy Healthcare / Brochure",
     gradient: "from-[#A855F7]/20 via-[#E7325C]/10 to-transparent",
+    visuals: [
+      {
+        src: "/images/design-solutions/showcase/marketing-collateral-trifold.webp",
+        alt: "SPH Parvathy Healthcare tri-fold brochure with service information and facility imagery",
+      },
+    ],
   },
 ];
 
@@ -114,7 +144,7 @@ export const ShowcaseSection = () => {
             </span>
           </h2>
           <p className="text-white/70 text-base sm:text-lg leading-relaxed">
-            Explore how we synthesize typography, color science, and tactile packaging into unified creative solutions for competitive brands.
+            Explore selected brand identities, product packaging, campaign creatives, and print collateral created for different businesses.
           </p>
         </div>
 
@@ -147,7 +177,7 @@ export const ShowcaseSection = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
             
             {/* Left Column: Case Information */}
-            <div className="lg:col-span-6 flex flex-col justify-between">
+            <div className={`flex flex-col justify-between ${active.visuals.length > 0 ? "lg:col-span-6" : "lg:col-span-12"}`}>
               <div>
                 <div className="flex items-center gap-3 mb-4">
                   <span className="px-3 py-1 rounded-md bg-[#E7325C]/15 border border-[#E7325C]/30 text-xs font-mono font-bold text-[#E7325C] uppercase tracking-wider">
@@ -168,18 +198,18 @@ export const ShowcaseSection = () => {
                   {active.description}
                 </p>
 
-                {/* Software Tools Utilized */}
+                {/* Project elements shown in the selected asset */}
                 <div className="mb-8">
                   <span className="text-xs text-white/40 font-mono uppercase tracking-wider block mb-3">
-                    SOFTWARE & SUITE USED
+                    PROJECT ELEMENTS
                   </span>
                   <div className="flex flex-wrap gap-2">
-                    {active.tools.map((tool, tIdx) => (
+                    {active.projectElements.map((element, elementIdx) => (
                       <span
-                        key={tIdx}
+                        key={elementIdx}
                         className="px-3.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-semibold text-white/80"
                       >
-                        {tool}
+                        {element}
                       </span>
                     ))}
                   </div>
@@ -188,7 +218,7 @@ export const ShowcaseSection = () => {
                 {/* Scope & Deliverables */}
                 <div className="border-t border-white/10 pt-6 mb-8">
                   <span className="text-xs text-white/40 font-mono uppercase tracking-wider block mb-3">
-                    CORE DELIVERABLES SHIPPED
+                    PROJECT HIGHLIGHTS
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {active.deliverables.map((del, dIdx) => (
@@ -213,47 +243,26 @@ export const ShowcaseSection = () => {
               </div>
             </div>
 
-            {/* Right Column: Visual Stage with Layered Cards */}
-            <div className="lg:col-span-6 relative flex flex-col items-center justify-center min-h-[380px] sm:min-h-[460px] p-6 sm:p-10 rounded-2xl bg-black/40 border border-white/10 backdrop-blur-md">
-              
-              {/* Decorative Studio Framing */}
-              <div className="w-full relative aspect-[4/3] rounded-xl bg-gradient-to-br from-white/[0.06] to-white/[0.01] border border-white/15 p-8 flex flex-col justify-between shadow-2xl overflow-hidden group">
-                
-                {/* Background Grid Pattern */}
-                <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:30px_30px]" />
-                
-                {/* Top Corner Badge */}
-                <div className="relative z-10 flex items-center justify-between">
-                  <div className="w-8 h-8 rounded-lg bg-[#E7325C]/20 border border-[#E7325C]/40 flex items-center justify-center text-[#E7325C] font-mono font-bold text-xs">
-                    01
-                  </div>
-                  <span className="text-xs font-mono text-white/40 tracking-wider">
-                    PRODUCTION READY
-                  </span>
+            {active.visuals.length > 0 && (
+              <div className="lg:col-span-6 relative flex items-center justify-center rounded-2xl bg-black/40 p-4 sm:p-6 border border-white/10 backdrop-blur-md">
+                <div className={`grid w-full gap-4 ${active.visuals.length > 1 ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1"}`}>
+                  {active.visuals.map((visual) => (
+                    <div
+                      key={visual.src}
+                      className="relative aspect-[4/3] overflow-hidden rounded-xl border border-white/10 bg-white/[0.03]"
+                    >
+                      <Image
+                        src={visual.src}
+                        alt={visual.alt}
+                        fill
+                        sizes="(max-width: 1024px) 90vw, 45vw"
+                        className="object-contain"
+                      />
+                    </div>
+                  ))}
                 </div>
-
-                {/* Center Creative Emblem */}
-                <div className="relative z-10 text-center py-6">
-                  <div className="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-tr from-[#E7325C] to-[#EF8030] flex items-center justify-center shadow-[0_0_40px_rgba(231,50,92,0.5)] mb-4 group-hover:scale-110 transition-transform duration-500">
-                    <Sparkles className="w-10 h-10 text-white" />
-                  </div>
-                  <div className="text-xl font-bold text-white tracking-tight">
-                    {active.category}
-                  </div>
-                  <div className="text-xs text-white/60 font-mono mt-1">
-                    300 DPI · VECTOR MASTER · ALL FORMATS
-                  </div>
-                </div>
-
-                {/* Bottom Spec Footer */}
-                <div className="relative z-10 flex items-center justify-between pt-4 border-t border-white/10 text-xs font-mono text-white/50">
-                  <span>SCALE: VECTOR (INFINITE)</span>
-                  <span className="text-[#E7325C]">CONFIDENTIAL DESIGN HUB</span>
-                </div>
-
               </div>
-
-            </div>
+            )}
 
           </div>
 

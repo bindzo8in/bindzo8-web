@@ -42,7 +42,7 @@ export const CaseStudiesSection = () => {
             <p className="case-study-text text-xs font-bold tracking-widest text-gray-500 uppercase mb-4">CASE STUDIES</p>
             <h2 className="case-study-text text-4xl md:text-5xl font-bold leading-tight mb-6">Real Strategies. <br/> Real Results.</h2>
             <p className="case-study-text text-gray-400 text-sm leading-relaxed mb-8">
-              See how we've helped brands across industries achieve exceptional growth.
+              See how we&apos;ve helped brands across industries achieve exceptional growth.
             </p>
             <div className="case-study-text">
               <Button className="bg-transparent border border-white/20 text-white lg:hover:bg-white lg:hover:text-black active:bg-white active:text-black rounded-full px-6 py-6 transition-all">
@@ -55,11 +55,10 @@ export const CaseStudiesSection = () => {
             {/* Card 1 */}
             <div className="case-study-card relative rounded-3xl overflow-hidden group h-[400px]">
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-10" />
-              {/* Suggested Image */}
               <div className="absolute inset-0 bg-[#1a1a1a]">
-                <Image 
-                  src="/projects/1.jpeg" 
-                  alt="Case Study 1" 
+                <Image
+                  src="/images/social-media-marketing/social-case-study-1.webp"
+                  alt="Social media marketing case study featuring Sai Sai Coffee"
                   fill
                   className="object-cover opacity-50 lg:group-hover:scale-105 active:scale-105 transition-transform duration-700" 
                 />
@@ -77,11 +76,10 @@ export const CaseStudiesSection = () => {
             {/* Card 2 */}
             <div className="case-study-card relative rounded-3xl overflow-hidden group h-[400px]">
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-10" />
-              {/* Suggested Image */}
               <div className="absolute inset-0 bg-[#1a1a1a]">
-                <Image 
-                  src="/projects/2.jpeg" 
-                  alt="Case Study 2" 
+                <Image
+                  src="/images/social-media-marketing/social-case-study-2.webp"
+                  alt="Social media marketing case study featuring Yassh Skin and Hair"
                   fill
                   className="object-cover opacity-50 lg:group-hover:scale-105 active:scale-105 transition-transform duration-700" 
                 />

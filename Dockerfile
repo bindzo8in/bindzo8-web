@@ -61,13 +61,12 @@ RUN --mount=type=secret,id=DATABASE_URL,env=DATABASE_URL \
     --mount=type=secret,id=CLOUDINARY_API_KEY,env=CLOUDINARY_API_KEY \
     --mount=type=secret,id=CLOUDINARY_API_SECRET,env=CLOUDINARY_API_SECRET \
     --mount=type=secret,id=RESEND_API_KEY,env=RESEND_API_KEY \
+    --mount=type=secret,id=RESEND_FROM_EMAIL,env=RESEND_FROM_EMAIL \
     --mount=type=secret,id=NEXT_PUBLIC_SOCIAL_FACEBOOK,env=NEXT_PUBLIC_SOCIAL_FACEBOOK \
     --mount=type=secret,id=NEXT_PUBLIC_SOCIAL_INSTAGRAM,env=NEXT_PUBLIC_SOCIAL_INSTAGRAM \
     --mount=type=secret,id=NEXT_PUBLIC_SOCIAL_GOOGLE,env=NEXT_PUBLIC_SOCIAL_GOOGLE \
     --mount=type=secret,id=NEXT_PUBLIC_SOCIAL_BEHANCE,env=NEXT_PUBLIC_SOCIAL_BEHANCE \
     --mount=type=secret,id=NEXT_PUBLIC_EMAIL_1,env=NEXT_PUBLIC_EMAIL_1 \
-    --mount=type=secret,id=NEXT_PUBLIC_EMAIL_2,env=NEXT_PUBLIC_EMAIL_2 \
-    --mount=type=secret,id=NEXT_PUBLIC_EMAIL_3,env=NEXT_PUBLIC_EMAIL_3 \
     --mount=type=secret,id=NEXT_PUBLIC_PHONE,env=NEXT_PUBLIC_PHONE \
     --mount=type=secret,id=NEXT_PUBLIC_WHATSAPP_NUMBER,env=NEXT_PUBLIC_WHATSAPP_NUMBER \
     --mount=type=secret,id=NEXT_PUBLIC_PHONE_LABEL,env=NEXT_PUBLIC_PHONE_LABEL \

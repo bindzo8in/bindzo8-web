@@ -6,7 +6,6 @@ import { ShowcaseSection } from "./components/showcase-section";
 import { ServicesSection } from "./components/services-section";
 import { ProcessSection } from "./components/process-section";
 import { ProjectsSection } from "./components/projects-section";
-import { BeforeAfterSection } from "./components/before-after-section";
 import { WhyChooseSection } from "./components/why-choose-section";
 import { FAQSection } from "./components/faq-section";
 import { CTASection } from "./components/cta-section";
@@ -29,7 +28,6 @@ const Page = () => {
       <ServicesSection />
       <ProcessSection />
       <ProjectsSection />
-      <BeforeAfterSection />
       <WhyChooseSection />
       <FAQSection />
       <CTASection />

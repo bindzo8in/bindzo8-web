@@ -12,6 +12,7 @@ gsap.registerPlugin(useGSAP, ScrollTrigger)
 const HeroSection = ({ heading, subHeading }: { heading: string, subHeading: string }) => {
     const containerRef = useRef<HTMLElement | null>(null)
     const textRef = useRef<HTMLDivElement | null>(null)
+    const copyRef = useRef<HTMLDivElement | null>(null)
     const svgContainerRef = useRef<HTMLDivElement | null>(null)
     const [svgContent, setSvgContent] = useState<string>('')
 
@@ -40,6 +41,15 @@ const HeroSection = ({ heading, subHeading }: { heading: string, subHeading: str
                 Array.from(textRef.current.children),
                 { y: 50, opacity: 0 },
                 { y: 0, opacity: 1, duration: 1, stagger: 0.2, ease: 'power3.out' }
+            )
+        }
+
+        if (copyRef.current?.children) {
+            tl.fromTo(
+                Array.from(copyRef.current.children),
+                { y: 50, opacity: 0 },
+                { y: 0, opacity: 1, duration: 1, stagger: 0.2, ease: 'power3.out' },
+                "-=0.5"
             )
         }
 
@@ -87,42 +97,27 @@ const HeroSection = ({ heading, subHeading }: { heading: string, subHeading: str
         >
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,var(--tw-gradient-stops))] from-[#E7325C]/15 via-[#05050a]/40 to-[#05050a] pointer-events-none" />
             
-            <div className="container mx-auto px-6 relative z-30 flex flex-col lg:flex-row items-center justify-between gap-12">
+            <div className="container mx-auto px-6 relative z-30 grid grid-cols-1 items-center gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
                 
-                {/* Text Content */}
                 <div 
-                    ref={textRef} 
-                    className="flex-1 flex flex-col items-start text-left max-w-2xl"
+                    ref={textRef}
+                    className="max-w-2xl lg:col-start-1 lg:row-start-1"
                 >
                     <div className="inline-block px-4 py-1.5 mb-6 rounded-full border border-[#E7325C]/30 bg-[#E7325C]/10 text-[#E7325C] text-sm font-semibold tracking-wider uppercase backdrop-blur-sm">
                         Premium SEO Services
                     </div>
-                    <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-white mb-6 leading-tight">
+                    <h1 aria-label={heading} className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-white mb-6 leading-tight">
                         SEO <br/>
                         <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#E7325C] to-[#EF8030]">
                             (Search Engine Optimization)
                         </span>
                     </h1>
-                    <p className="text-lg sm:text-xl text-gray-400 mb-10 max-w-xl leading-relaxed">
-                        {subHeading}
-                    </p>
-                    <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
-                        <button className="px-8 py-4 bg-gradient-to-r from-[#E7325C] to-[#EF8030] hover:opacity-90 text-white rounded-lg font-semibold transition-all duration-300 flex items-center justify-center gap-2 group shadow-[0_0_20px_rgba(231,50,92,0.35)] hover:shadow-[0_0_30px_rgba(231,50,92,0.55)] relative overflow-hidden">
-                            <span className="relative z-10 flex items-center gap-2">
-                                Start Ranking <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                            </span>
-                            <div className="absolute inset-0 -translate-x-full group-hover:animate-[shimmer_1.5s_infinite] bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-                        </button>
-                        <button className="px-8 py-4 bg-white/5 hover:bg-white/10 text-white border border-white/10 rounded-lg font-semibold transition-all duration-300 backdrop-blur-sm">
-                            View Case Studies
-                        </button>
-                    </div>
                 </div>
 
-                {/* SVG Illustration Container */}
+                {/* Illustration follows the title on small screens and remains at right on desktop. */}
                 <div 
                     ref={svgContainerRef}
-                    className="flex-1 w-full max-w-3xl lg:max-w-none relative aspect-square lg:aspect-auto lg:h-[600px] flex justify-center items-center"
+                    className="w-full max-w-3xl lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-w-none relative aspect-square lg:aspect-auto lg:h-[600px] flex justify-center items-center"
                 >
                     {svgContent ? (
                         <div 
@@ -132,6 +127,23 @@ const HeroSection = ({ heading, subHeading }: { heading: string, subHeading: str
                     ) : (
                         <div className="w-32 h-32 rounded-full border-4 border-[#E7325C]/30 border-t-[#E7325C] animate-spin" />
                     )}
+                </div>
+
+                <div
+                    ref={copyRef}
+                    className="flex max-w-2xl flex-col items-start text-left lg:col-start-1 lg:row-start-2"
+                >
+                    <p className="text-lg sm:text-xl text-gray-400 mb-10 max-w-xl leading-relaxed">
+                        {subHeading}
+                    </p>
+                    <div className="flex w-full flex-col sm:w-auto sm:flex-row gap-4">
+                        <button className="px-8 py-4 bg-gradient-to-r from-[#E7325C] to-[#EF8030] hover:opacity-90 text-white rounded-lg font-semibold transition-all duration-300 flex items-center justify-center gap-2 group shadow-[0_0_20px_rgba(231,50,92,0.35)] hover:shadow-[0_0_30px_rgba(231,50,92,0.55)] relative overflow-hidden">
+                            <span className="relative z-10 flex items-center gap-2">
+                                Start Ranking <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                            </span>
+                            <div className="absolute inset-0 -translate-x-full group-hover:animate-[shimmer_1.5s_infinite] bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+                        </button>
+                    </div>
                 </div>
             </div>
 

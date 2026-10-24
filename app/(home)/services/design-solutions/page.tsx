@@ -4,13 +4,14 @@ import { getServiceSchema } from "@/components/seo/Schemas";
 import { HeroSection } from "./components/hero-section";
 import { CapabilitiesSection } from "./components/capabilities-section";
 import { TouchpointsSection } from "./components/touchpoints-section";
-import { ShowcaseSection } from "./components/showcase-section";
 import { ProcessSection } from "./components/process-section";
-import { PortfolioSection } from "./components/portfolio-section";
+import { SelectedProjectsSection } from "./components/selected-projects-section";
 import { WhyChooseSection } from "./components/why-choose-section";
 import { FAQSection } from "./components/faq-section";
 import { EnquiryFormSection } from "./components/enquiry-form-section";
 import { CTASection } from "./components/cta-section";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Design Solutions & Creative Studio | Bindzo 8",
@@ -47,16 +48,13 @@ const DesignSolutionsPage = () => {
       {/* Section 03: Design Across Touchpoints (Physical & Digital Architecture) */}
       <TouchpointsSection />
 
-      {/* Section 04: Interactive Design Showcase */}
-      <ShowcaseSection />
+      {/* Section 04: Design Solution Portfolio */}
+      <SelectedProjectsSection />
 
       {/* Section 05: 5-Stage Design Process */}
       <ProcessSection />
 
-      {/* Section 06: Selected Work / Filterable Portfolio */}
-      <PortfolioSection />
-
-      {/* Section 07: Why Design Hub (Strategic Pillars) */}
+      {/* Section 07: Why Choose Bindzo 8 (Strategic Pillars) */}
       <WhyChooseSection />
 
       {/* Section 08: Frequently Asked Questions */}

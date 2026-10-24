@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ArrowUpRight, Calendar } from "lucide-react";
 import gsap from "gsap";
@@ -91,14 +92,18 @@ export const HeroSection = () => {
           </p>
           
           <div className="hero-text flex flex-col sm:flex-row flex-wrap items-start sm:items-center gap-4 mt-2 w-full lg:w-auto">
-            <Button className="bg-white text-black lg:hover:bg-gray-200 active:scale-95 rounded-full px-8 py-6 text-base font-semibold transition-all w-full sm:w-auto">
-              Grow Your Business <ArrowUpRight className="ml-2 w-5 h-5" />
+            <Button asChild className="bg-white text-black lg:hover:bg-gray-200 active:scale-95 rounded-full px-8 py-6 text-base font-semibold transition-all w-full sm:w-auto">
+              <Link href="/contact">
+                Grow Your Business <ArrowUpRight className="ml-2 w-5 h-5" />
+              </Link>
             </Button>
-            <Button variant="ghost" className="text-white lg:hover:text-[#f97316] lg:hover:bg-transparent active:scale-95 rounded-full px-4 sm:px-8 py-6 text-base font-semibold group transition-all w-full sm:w-auto justify-start sm:justify-center">
-              <span className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center mr-3 lg:group-hover:bg-[#f97316]/20 transition-all shrink-0">
-                <Calendar className="w-4 h-4" />
-              </span>
-              Book a Consultation
+            <Button asChild variant="ghost" className="text-white lg:hover:text-[#f97316] lg:hover:bg-transparent active:scale-95 rounded-full px-4 sm:px-8 py-6 text-base font-semibold group transition-all w-full sm:w-auto justify-start sm:justify-center">
+              <Link href="/contact">
+                <span className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center mr-3 lg:group-hover:bg-[#f97316]/20 transition-all shrink-0">
+                  <Calendar className="w-4 h-4" />
+                </span>
+                Book a Consultation
+              </Link>
             </Button>
           </div>
         </div>

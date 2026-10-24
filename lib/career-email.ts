@@ -3,7 +3,7 @@
 import { Resend } from "resend";
 import { AdminNotification } from "@/email/career/admin-notification";
 import { ApplicantConfirmation } from "@/email/career/applicant-confirmation";
-import { resend } from "./email";
+import { getResendFrom, resend } from "./email";
 
 export async function sendCareerAdminMail(data: {
   to: string;
@@ -22,7 +22,7 @@ export async function sendCareerAdminMail(data: {
   const buffer = Buffer.from(arrayBuffer);
 
   const { data: result, error } = await resend.emails.send({
-    from: `${process.env.NEXT_PUBLIC_COMPANY_NAME} <${process.env.NEXT_PUBLIC_EMAIL_2}>`,
+    from: getResendFrom(),
     to: data.to,
     subject: data.subject,
     react: AdminNotification({
@@ -64,7 +64,7 @@ export async function sendApplicantConfirmationMail(data: {
 }) {
   try {
     const res = await resend.emails.send({
-       from: `${process.env.NEXT_PUBLIC_COMPANY_NAME} <${process.env.NEXT_PUBLIC_EMAIL_2}>`,
+      from: getResendFrom(),
       to: data.to,
       subject: `Application Received - ${data.position}`,
       react: ApplicantConfirmation({ name: data.name, email: data.email, position: data.position, mobileNumber: data.mobileNumber })

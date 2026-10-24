@@ -81,7 +81,7 @@ export const WhyChooseSection = () => {
         {/* Section Header */}
         <div className="why-header text-center mb-16 md:mb-20 max-w-3xl mx-auto">
           <p className="text-[#E7325C] text-xs sm:text-sm font-bold tracking-[0.22em] uppercase mb-4">
-            WHY DESIGN HUB
+            WHY CHOOSE BINDZO 8
           </p>
           <h2 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white mb-6 leading-tight">
             CREATIVITY WITH A <br />
@@ -137,7 +137,7 @@ export const WhyChooseSection = () => {
             “Design is not what it looks like and feels like. Design is how it works, how it speaks, and how it is remembered.”
           </p>
           <span className="text-xs sm:text-sm font-mono tracking-widest text-[#E7325C] uppercase font-bold">
-            THE DESIGN HUB PHILOSOPHY
+            THE BINDZO 8 DESIGN PHILOSOPHY
           </span>
         </div>
 

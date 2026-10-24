@@ -9,6 +9,14 @@ import { CheckCircle2, Sparkles } from "lucide-react";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
+type ScrollableLenis = Window["lenis"] & {
+  scrollTo: (target: number, options: { duration: number }) => void;
+};
+
+function isScrollableLenis(lenis: Window["lenis"]): lenis is ScrollableLenis {
+  return "scrollTo" in lenis && typeof lenis.scrollTo === "function";
+}
+
 const stages = [
   {
     id: "shoot",
@@ -103,10 +111,10 @@ export default function EditingProcess() {
       const mm = gsap.matchMedia();
 
       // =========================================================
-      // DESKTOP PIN ANIMATION (min-width: 1024px)
+      // DESKTOP PIN ANIMATION (min-width: 1280px)
       // PINNING STARTS AFTER THE TITLE HAS SCROLLED PAST!
       // =========================================================
-      mm.add("(min-width: 1024px)", () => {
+      mm.add("(min-width: 1280px)", () => {
         const container = pinnedWrapperRef.current;
         if (!container) return;
 
@@ -206,11 +214,12 @@ export default function EditingProcess() {
   // Jump to stage on click
   const handleStageClick = (idx: number) => {
     setActiveStep(idx);
-    if (stRef.current && window.innerWidth >= 1024) {
+    if (stRef.current && window.innerWidth >= 1280) {
       const progress = (idx + 0.12) / 4;
       const targetScroll = stRef.current.start + progress * (stRef.current.end - stRef.current.start);
-      if (typeof window !== "undefined" && (window as any).lenis) {
-        (window as any).lenis.scrollTo(targetScroll, { duration: 1 });
+      const lenis = window.lenis;
+      if (isScrollableLenis(lenis)) {
+        lenis.scrollTo(targetScroll, { duration: 1 });
       } else {
         window.scrollTo({ top: targetScroll, behavior: "smooth" });
       }
@@ -226,7 +235,7 @@ export default function EditingProcess() {
       <div className="absolute top-1/4 left-0 w-[500px] h-[500px] bg-[#E7325C]/15 blur-[160px] rounded-full pointer-events-none" />
       <div className="absolute bottom-1/4 right-0 w-[500px] h-[500px] bg-[#EF8030]/10 blur-[160px] rounded-full pointer-events-none" />
 
-      {/* SECTION HEADER: Scrolls naturally and completes BEFORE pinning starts */}
+      {/* Section header scrolls naturally before the desktop pin starts. */}
       <div ref={titleRef} className="text-center max-w-3xl mx-auto mb-14 lg:mb-28 px-6 relative z-10">
         <p className="text-xs font-bold tracking-widest text-[#E7325C] uppercase mb-3 flex items-center justify-center gap-2">
           <span className="w-2 h-2 rounded-full bg-[#E7325C] animate-pulse" />
@@ -243,12 +252,12 @@ export default function EditingProcess() {
         </p>
       </div>
 
-      {/* PINNED SHOWCASE CONTAINER: This container pins cleanly after the title */}
+      {/* This container pins after the title on desktop; smaller screens scroll naturally. */}
       <div ref={pinnedWrapperRef} className="max-w-7xl mx-auto px-6 w-full relative z-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 lg:gap-12 items-start">
 
           {/* LEFT COLUMN: The 3D Reference Showcase Poster */}
-          <div className="lg:col-span-5 w-full flex justify-center lg:justify-end">
+          <div className="xl:col-span-5 w-full flex justify-center xl:justify-end">
             <div
               ref={posterRef}
               className="relative w-full max-w-[420px] sm:max-w-[440px] h-[576px] rounded-[32px] bg-[#0c0c0e] border border-white/10 p-6 sm:p-7 shadow-[0_20px_80px_rgba(0,0,0,0.85)] flex flex-col justify-between overflow-hidden transition-all duration-500 hover:border-[#E7325C]/40 select-none"
@@ -465,13 +474,12 @@ export default function EditingProcess() {
             </div>
           </div>
 
-          {/* RIGHT COLUMN: Pinned Production Stage Cards matching user's exact mockup */}
-          <div className="lg:col-span-7 w-full h-[576px] relative overflow-hidden rounded-[24px]">
-            {/* Sliding Cards Track: Exactly 2 full cards fit in the 576px viewport! */}
+          {/* Stage cards scroll normally on mobile/tablet and slide while pinned on desktop. */}
+          <div className="xl:col-span-7 w-full rounded-[24px] xl:relative xl:h-[576px] xl:overflow-hidden">
             <div
-              className="flex flex-col gap-4 transition-transform duration-700 ease-out"
+              className="flex flex-col gap-4 xl:transition-transform xl:duration-700 xl:ease-out"
               style={{
-                transform: typeof window !== "undefined" && window.innerWidth >= 1024
+                transform: typeof window !== "undefined" && window.innerWidth >= 1280
                   ? `translateY(${activeStep >= 2 ? "-592px" : "0px"})`
                   : "none"
               }}
@@ -483,15 +491,15 @@ export default function EditingProcess() {
                   <div
                     key={stage.id}
                     onClick={() => handleStageClick(idx)}
-                    className={`w-full h-[280px] shrink-0 rounded-[24px] border p-6 sm:p-7 flex flex-col justify-between cursor-pointer transition-all duration-500 ${
+                    className={`w-full min-h-[280px] xl:h-[280px] xl:min-h-0 xl:shrink-0 rounded-[24px] border p-4 sm:p-6 xl:p-7 flex flex-col justify-between cursor-pointer transition-all duration-500 ${
                       isActive
                         ? "bg-[#131316] border-[#E7325C]/70 shadow-[0_0_35px_rgba(231,50,92,0.2)]"
                         : "bg-[#0f0f11] border-white/10 opacity-75 hover:opacity-100 hover:border-white/20"
                     }`}
                   >
                     {/* Top Row: Left (Number + Category badge) | Right (Tools badges) */}
-                    <div className="flex items-center justify-between gap-3">
-                      <div className="flex items-center gap-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div className="flex min-w-0 flex-wrap items-center gap-2.5">
                         <span
                           className={`w-7 h-7 rounded-full flex items-center justify-center font-mono text-xs font-bold shrink-0 transition-colors ${
                             isActive
@@ -501,17 +509,17 @@ export default function EditingProcess() {
                         >
                           {stage.num}
                         </span>
-                        <span className="px-3 py-1 rounded-full bg-[#1b1b1e] border border-white/10 text-[10px] sm:text-[11px] font-mono tracking-wider uppercase text-gray-300 font-semibold whitespace-nowrap">
+                        <span className="max-w-full rounded-full border border-white/10 bg-[#1b1b1e] px-2.5 py-1 font-mono text-[9px] font-semibold uppercase leading-tight tracking-normal text-gray-300 sm:px-3 sm:text-[11px] sm:tracking-wider xl:whitespace-nowrap">
                           {stage.badge}
                         </span>
                       </div>
 
                       {/* Right: Tool Badges */}
-                      <div className="flex items-center gap-2">
+                      <div className="flex max-w-full flex-wrap items-center gap-2">
                         {stage.tools.map((tool, tIdx) => (
                           <div
                             key={tIdx}
-                            className="flex items-center gap-1.5 bg-[#17171a] border border-white/10 px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] text-gray-300 font-mono"
+                            className="flex max-w-full items-center gap-1.5 rounded-full border border-white/10 bg-[#17171a] px-2.5 py-1 font-mono text-[9px] text-gray-300 sm:text-[11px]"
                           >
                             {'src' in tool && tool.src ? (
                               <div className="w-3.5 h-3.5 relative shrink-0">
@@ -520,7 +528,7 @@ export default function EditingProcess() {
                             ) : (
                               'icon' in tool ? tool.icon : null
                             )}
-                            <span className="truncate">{tool.label}</span>
+                            <span className="break-words">{tool.label}</span>
                           </div>
                         ))}
                       </div>
@@ -528,7 +536,7 @@ export default function EditingProcess() {
 
                     {/* Middle: Title & Description */}
                     <div>
-                      <h3 className="text-2xl sm:text-[26px] font-bold text-white tracking-tight mb-2">
+                      <h3 className="mb-2 text-xl font-bold tracking-tight text-white sm:text-2xl xl:text-[26px]">
                         {stage.title}
                       </h3>
                       <p className="text-gray-400 text-xs sm:text-[13px] leading-relaxed font-light">
@@ -541,7 +549,7 @@ export default function EditingProcess() {
                       {stage.highlights.map((item, hIdx) => (
                         <div key={hIdx} className="flex items-center gap-2 text-xs text-gray-300">
                           <CheckCircle2 className="w-3.5 h-3.5 text-[#E7325C] shrink-0" />
-                          <span className="truncate">{item}</span>
+                          <span className="break-words">{item}</span>
                         </div>
                       ))}
                     </div>

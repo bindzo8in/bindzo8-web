@@ -34,7 +34,7 @@ const services: Service[] = [
     description: "Scalable and intuitive mobile solutions for iOS and Android that provide a seamless user experience.",
     media: "/home_service_icons/mobile-app-development.webp",
     slug: "mobile-app",
-    href: `/service/mobile-app`
+    href: `/services/mobile-app`
   },
   {
     title: "SEO Optimization",
@@ -56,42 +56,42 @@ const services: Service[] = [
     description: "Access global inventory and advanced targeting capabilities with our DV 360 services.",
     media: "/home_service_icons/dv-360.webp",
     slug: "dv-360",
-    href: `/services/dv-360`,
+    href: `/services/dv360-advertising-services`,
   },
   {
     title: "E-Commerce Development",
     description: "Robust and user-friendly e-commerce platforms designed to maximize your sales and growth.",
     media: "/home_service_icons/ecommerce.webp",
     slug: "ecommerce",
-    href: `/service/ecommerce-solutions`,
+    href: `/services/ecommerce-website-development-services`,
   },
   {
     title: "Branding",
     description: "Build a strong and memorable brand identity that resonates with your customers.",
     media: "/home_service_icons/branding.webp",
     slug: "branding",
-    href: `/service/branding`,
+    href: `/services/branding`,
   },
   {
     title: "Google Ads",
     description: "Drive qualified traffic and maximize ROI with expertly managed Google Ads campaigns across Search, Display, and YouTube.",
     media: "/home_service_icons/google-ads.webp",
     slug: "google-ads",
-    href: `/service/google-ads`,
+    href: `/services/google-ads`,
   },
   {
-    title: "Product Shooting",
-    description: "Professional product photography and videography that showcases your products with cinematic quality.",
+    title: "Production Services",
+    description: "Product photography, commercial video, model shoots, podcasts, studio content, and on-location production.",
     media: "/home_service_icons/product-shooting.webp",
-    slug: "product-shooting",
-    href: `/service/product-shooting`,
+    slug: "production",
+    href: `/services/production`,
   },
   {
     title: "Design Solution",
     description: "Creative and impactful design solutions that capture your brand essence and engage your audience.",
     media: "/home_service_icons/design-solution.webp",
-    slug: "graphic-design",
-    href: `/services/graphic-design`
+    slug: "design-solutions",
+    href: `/services/design-solutions`,
   },
 ];
 
@@ -168,13 +168,13 @@ export default function ServiceSection() {
           onMouseLeave={() => setIsHovered(false)}
         >
           {services.map((service, index) => (
-            <button
-              key={index}
-              onClick={() => setCurrent(index)}
+            <Link
+              key={service.slug}
+              href={service.href}
               className={`group relative flex items-center justify-between min-w-max lg:min-w-0 w-auto lg:w-full p-3 lg:p-4 rounded-xl transition-all duration-300 snap-center outline-none ${index === current
                 ? "text-white scale-110 lg:scale-100"
                 : "text-white/40 hover:text-white/70"
-                }`}
+                } focus-visible:ring-2 focus-visible:ring-[#d3325c] focus-visible:ring-offset-2 focus-visible:ring-offset-[#05050a]`}
             >
               <div className="flex flex-col lg:flex-row items-center gap-2 lg:gap-4 z-10">
                 <span
@@ -223,7 +223,7 @@ export default function ServiceSection() {
                   : "text-white/10 opacity-0 group-hover:opacity-100"
                   }`}
               />
-            </button>
+            </Link>
           ))}
         </div>
       </div>

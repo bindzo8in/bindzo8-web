@@ -1,12 +1,12 @@
 "use client"
 
+import Image from 'next/image'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 import { useRef } from 'react'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { ArrowRight } from 'lucide-react'
+gsap.registerPlugin(useGSAP)
 
-gsap.registerPlugin(useGSAP, ScrollTrigger)
+const getBrandAsset = (filename: string) => `/images/branding-review/${encodeURIComponent(filename)}`
 
 export const HeroSection = () => {
     const containerRef = useRef<HTMLElement | null>(null)
@@ -14,14 +14,9 @@ export const HeroSection = () => {
     const imagesRef = useRef<HTMLDivElement | null>(null)
 
     useGSAP(() => {
-        const tl = gsap.timeline({
-            scrollTrigger: {
-                trigger: containerRef.current,
-                start: 'top 60%',
-                toggleActions: 'play none none reverse',
-            }
-        })
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
+        const tl = gsap.timeline()
         if (textRef.current?.children) {
             tl.fromTo(
                 Array.from(textRef.current.children),
@@ -30,26 +25,14 @@ export const HeroSection = () => {
             )
         }
 
-        if (imagesRef.current?.children) {
+        const imageCards = imagesRef.current?.querySelectorAll('figure')
+        if (imageCards?.length) {
             tl.fromTo(
-                Array.from(imagesRef.current.children),
+                imageCards,
                 { y: 100, opacity: 0, scale: 0.95, rotation: gsap.utils.random(-10, 10, true) },
                 { y: 0, opacity: 1, scale: 1, rotation: 0, duration: 1.2, stagger: 0.15, ease: 'back.out(1.2)' },
                 "-=0.6"
             )
-        }
-
-        if (imagesRef.current?.children) {
-            Array.from(imagesRef.current.children).forEach((el, index) => {
-                gsap.to(el, {
-                    y: `+=${10 + index * 5}`,
-                    duration: 3 + index * 0.5,
-                    repeat: -1,
-                    yoyo: true,
-                    ease: 'sine.inOut',
-                    delay: index * 0.2
-                })
-            })
         }
     }, { scope: containerRef })
 
@@ -60,51 +43,82 @@ export const HeroSection = () => {
         >
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-[#d3325c]/15 via-[#05050a]/40 to-[#05050a] pointer-events-none" />
             
-            <div className="container mx-auto px-6 relative z-30 flex flex-col lg:flex-row items-center justify-between gap-16">
+            <div className="container mx-auto px-6 relative z-30 flex flex-col lg:flex-row items-center justify-between gap-10 xl:gap-16">
                 
-                <div ref={textRef} className="flex-1 flex flex-col items-start text-left max-w-2xl relative z-10">
+                <div ref={textRef} className="flex min-w-0 flex-1 flex-col items-start text-left max-w-2xl relative z-10 lg:flex-[0.9]">
                     <div className="inline-block px-5 py-2 mb-8 rounded-full border border-[#d3325c]/30 bg-[#d3325c]/10 text-[#d3325c] text-xs font-bold tracking-[0.2em] uppercase backdrop-blur-sm">
                         Branding • Strategy • Visual Identity
                     </div>
-                    <h1 className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tight text-white text-balance leading-[1.05] mb-8">
+                    <h1 className="text-5xl md:text-7xl lg:text-[clamp(3.75rem,5.5vw,5.5rem)] font-black tracking-tight text-white text-balance leading-[1.05] mb-8">
                         We build brands that get <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#f5b546] to-[#d3325c] italic font-serif pr-2 lowercase">remembered.</span>
                     </h1>
                     <p className="text-xl text-gray-300 mb-12 max-w-lg leading-relaxed font-light">
                         From strategy to visual identity, we create distinctive brands that connect with people and stand out in competitive markets.
                     </p>
-                    <div className="flex flex-col sm:flex-row gap-5 w-full sm:w-auto">
-                        <button className="px-8 py-4 bg-[#d3325c] hover:bg-[#b0294c] text-white rounded-none font-bold tracking-wide transition-all duration-300 flex items-center justify-center gap-3 group relative overflow-hidden">
-                            <span className="relative z-10 flex items-center gap-2">
-                                Build My Brand <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform" />
-                            </span>
-                        </button>
-                        <button className="px-8 py-4 bg-transparent hover:bg-white/5 text-white border border-white/20 rounded-none font-bold tracking-wide transition-all duration-300 flex items-center justify-center">
-                            Explore Our Work
-                        </button>
+                    <div className="mt-2 flex flex-wrap items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/65">
+                        <span className="rounded-full border border-white/10 bg-white/[0.02] px-3 py-2">Brand strategy</span>
+                        <span className="rounded-full border border-white/10 bg-white/[0.02] px-3 py-2">Visual identity</span>
+                        <span className="rounded-full border border-white/10 bg-white/[0.02] px-3 py-2">Packaging</span>
                     </div>
                 </div>
 
-                <div ref={imagesRef} className="flex-1 w-full max-w-2xl lg:max-w-none relative aspect-square lg:aspect-auto lg:h-[700px] mt-12 lg:mt-0">
-                    <div className="absolute top-10 right-10 w-48 h-64 bg-zinc-900 rounded-sm shadow-2xl rotate-12 overflow-hidden border border-white/10 z-10">
-                        <div className="absolute inset-0 bg-gradient-to-br from-[#d3325c]/40 to-gray-900" />
-                        <div className="absolute bottom-4 left-4 text-white/50 text-xs font-mono">ID: 001<br/>STATIONERY</div>
-                    </div>
-                    
-                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 md:w-80 h-96 bg-zinc-900 rounded-sm shadow-[0_30px_60px_rgba(0,0,0,0.6)] -rotate-6 border border-zinc-800 z-30 overflow-hidden group">
-                         <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1600861194942-f883de0dfe96?q=80&w=800&auto=format&fit=crop')] bg-cover bg-center opacity-80 mix-blend-luminosity group-hover:mix-blend-normal transition-all duration-700" />
-                         <div className="absolute inset-0 bg-gradient-to-t from-[#05050a] via-transparent to-transparent opacity-80" />
-                         <h3 className="absolute bottom-6 left-6 text-2xl font-bold tracking-tight text-white">Identity<br/>Systems</h3>
-                    </div>
+                <div
+                    ref={imagesRef}
+                    className="relative w-full max-w-2xl lg:max-w-none lg:flex-[1.1] min-w-0 h-[480px] sm:h-[600px] lg:h-[620px] mt-2 lg:mt-0"
+                >
+                    <div aria-hidden="true" className="absolute -inset-8 rounded-full bg-[#d3325c]/10 blur-3xl" />
+                    <div className="relative grid h-full grid-cols-2 grid-rows-[minmax(0,1.35fr)_minmax(0,1fr)] gap-3 sm:gap-4">
+                        <figure className="group relative col-span-2 min-h-0 overflow-hidden rounded-2xl border border-white/10 bg-[#e7ded2] shadow-[0_24px_80px_rgba(0,0,0,0.35)]">
+                            <div className="absolute inset-x-0 top-0 bottom-16">
+                                <Image
+                                    src={getBrandAsset('ChatGPT Image Jun 25, 2026, 01_28_54 PM.webp')}
+                                    alt="Pakva black pepper packaging design shown on front and back pouches"
+                                    fill
+                                    priority
+                                    sizes="(min-width: 1024px) 42vw, 100vw"
+                                    className="object-contain p-3 transition-transform duration-700 group-hover:scale-[1.03] sm:p-5"
+                                />
+                            </div>
+                            <figcaption className="absolute inset-x-0 bottom-0 flex h-16 items-center justify-between gap-4 bg-[#101014] px-4 sm:px-6">
+                                <div className="min-w-0">
+                                    <p className="truncate text-sm font-semibold text-white sm:text-base">Pakva Foods</p>
+                                    <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-white/55 sm:text-xs">Packaging identity</p>
+                                </div>
+                                <span className="shrink-0 font-mono text-xs text-[#f5b546]">01 / 03</span>
+                            </figcaption>
+                        </figure>
 
-                    <div className="absolute bottom-20 left-4 md:left-10 w-48 md:w-56 h-48 md:h-56 bg-zinc-800 rounded-sm shadow-xl rotate-6 overflow-hidden border border-zinc-700 z-20">
-                        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1628147171485-645398cb28be?q=80&w=600&auto=format&fit=crop')] bg-cover bg-center opacity-70" />
-                    </div>
+                        <figure className="group relative min-h-0 overflow-hidden rounded-2xl border border-white/10 bg-[#26352b] shadow-[0_18px_48px_rgba(0,0,0,0.28)]">
+                            <div className="absolute inset-0 bottom-11">
+                                <Image
+                                    src={getBrandAsset('Artboard 2.webp')}
+                                    alt="Yassh natural hair oil product branding"
+                                    fill
+                                    sizes="(min-width: 1024px) 21vw, 50vw"
+                                    className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.04]"
+                                />
+                            </div>
+                            <figcaption className="absolute inset-x-0 bottom-0 flex h-11 items-center justify-between gap-2 bg-[#101014] px-3 sm:px-4">
+                                <span className="truncate text-xs font-medium text-white sm:text-sm">Yassh Haircare</span>
+                                <span className="shrink-0 font-mono text-[10px] text-white/50">02</span>
+                            </figcaption>
+                        </figure>
 
-                    <div className="absolute bottom-10 right-12 md:right-20 w-32 md:w-40 h-32 md:h-40 bg-[#d3325c] rounded-full shadow-[0_0_40px_rgba(211,50,92,0.4)] z-40 flex items-center justify-center p-6 text-center">
-                        <div className="text-white">
-                            <div className="font-serif italic text-3xl font-bold mb-1">Aa</div>
-                            <div className="text-[9px] md:text-[10px] tracking-widest uppercase opacity-80">Type Specimen</div>
-                        </div>
+                        <figure className="group relative min-h-0 overflow-hidden rounded-2xl border border-white/10 bg-[#17191d] shadow-[0_18px_48px_rgba(0,0,0,0.28)]">
+                            <div className="absolute inset-0 bottom-11">
+                                <Image
+                                    src={getBrandAsset('834t7dnhn -7.webp')}
+                                    alt="Tri-fold brochure branding and print design"
+                                    fill
+                                    sizes="(min-width: 1024px) 21vw, 50vw"
+                                    className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.04]"
+                                />
+                            </div>
+                            <figcaption className="absolute inset-x-0 bottom-0 flex h-11 items-center justify-between gap-2 bg-[#101014] px-3 sm:px-4">
+                                <span className="truncate text-xs font-medium text-white sm:text-sm">Print collateral</span>
+                                <span className="shrink-0 font-mono text-[10px] text-white/50">03</span>
+                            </figcaption>
+                        </figure>
                     </div>
                 </div>
             </div>

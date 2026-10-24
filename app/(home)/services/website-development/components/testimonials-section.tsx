@@ -63,7 +63,7 @@ export const TestimonialsSection = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12">
           {testimonials.map((test, index) => (
             <div 
               key={index} 
@@ -78,7 +78,7 @@ export const TestimonialsSection = () => {
               </div>
               
               <p className="text-xl md:text-2xl text-white font-medium leading-relaxed mb-10 relative z-10">
-                "{test.quote}"
+                &quot;{test.quote}&quot;
               </p>
               
               <div className="flex items-center gap-4">

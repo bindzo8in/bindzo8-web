@@ -3,6 +3,7 @@ import { Marquee } from "./ui/marquee";
 import Image from "next/image";
 import { Heart, Mail, MailOpen, MapPin, Phone, Smartphone } from "lucide-react";
 import { FaInstagram, FaFacebookF, FaGoogle, FaBehance, FaLinkedinIn, FaWhatsapp } from "react-icons/fa";
+import { FaXTwitter } from "react-icons/fa6";
 import QuoteModal from "./contact-model";
 
 
@@ -12,31 +13,43 @@ const socialLinks = [
   {
     icon: FaFacebookF,
     href: process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK,
+    label: "Facebook",
     color: "#1877F2", // Facebook
+  },
+  {
+    icon: FaXTwitter,
+    href: process.env.NEXT_PUBLIC_SOCIAL_X,
+    label: "X",
+    color: "#ffffff",
   },
   {
     icon: FaInstagram,
     href: process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM,
+    label: "Instagram",
     color: "#E4405F", // Instagram
   },
   {
     icon: FaGoogle,
     href: process.env.NEXT_PUBLIC_SOCIAL_GOOGLE,
+    label: "Google",
     color: "#DB4437", // Google
   },
   {
     icon: FaBehance,
     href: process.env.NEXT_PUBLIC_SOCIAL_BEHANCE,
+    label: "Behance",
     color: "#1769FF", // Behance
   },
   {
     icon: FaLinkedinIn,
     href: "#",
+    label: "LinkedIn",
     color: "#0A66C2", // LinkedIn
   },
   {
     icon: FaWhatsapp,
-    href: `https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER}`,
+    href: `https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi, I would like to know more about your services.")}`,
+    label: "WhatsApp",
     color: "#25D366", // WhatsApp
   },
 ];
@@ -55,7 +68,7 @@ const links = {
     { title: "Who We Work", href: "/who-we-are#who-we-work" },
     { title: "What We do", href: "/who-we-are#what-we-do" },
     { title: "Our Achievements", href: "/who-we-are#our-achievements" },
-    { title: "Terms Of Services", href: "/terms-of-services" },
+    { title: "Terms & Conditions", href: "/terms-of-services" },
     { title: "Privacy Policy", href: "/privacy-policy" },
   ],
 }
@@ -92,8 +105,8 @@ export default function Footer() {
             <div className="h-px w-8 bg-[#d6335a]"></div>
           </div>
           <div className="flex flex-wrap justify-center gap-3">
-            {socialLinks.map((item, i) => (
-              <a key={i} href={item.href}
+            {socialLinks.map((item) => (
+              <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer" aria-label={`Visit us on ${item.label}`}
                 className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/70 text-base hover:bg-[#d6335a] hover:text-white hover:border-[#d6335a] transition-all duration-300 hover:-translate-y-1 active:scale-95"
               ><item.icon style={{ color: item.color }} /></a>
             ))}
@@ -179,26 +192,19 @@ export default function Footer() {
               <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#d6335a]" />
 
               <div className="flex min-w-0 flex-col gap-1 text-[14px] font-medium text-gray-700">
-                <a
-                  href={`mailto:${process.env.NEXT_PUBLIC_EMAIL_1}`}
-                  className="break-all hover:text-[#d6335a]"
-                >
-                  {process.env.NEXT_PUBLIC_EMAIL_1}
-                </a>
-
-                <a
-                  href={`mailto:${process.env.NEXT_PUBLIC_EMAIL_2}`}
-                  className="break-all hover:text-[#d6335a]"
-                >
-                  {process.env.NEXT_PUBLIC_EMAIL_2}
-                </a>
-
-                <a
-                  href={`mailto:${process.env.NEXT_PUBLIC_EMAIL_3}`}
-                  className="break-all hover:text-[#d6335a]"
-                >
-                  {process.env.NEXT_PUBLIC_EMAIL_3}
-                </a>
+                {[
+                  process.env.NEXT_PUBLIC_EMAIL_1,
+                ]
+                  .filter((email): email is string => Boolean(email))
+                  .map((email) => (
+                    <a
+                      key={email}
+                      href={`mailto:${email}`}
+                      className="break-all hover:text-[#d6335a]"
+                    >
+                      {email}
+                    </a>
+                  ))}
               </div>
             </div>
 

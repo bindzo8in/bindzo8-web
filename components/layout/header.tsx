@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { Menu, X } from "lucide-react";
 import Logo from "@/public/img/logo.webp";
 
 const NavBar = () => {
@@ -208,61 +209,11 @@ const NavBar = () => {
             }
             aria-expanded={menuOpen}
           >
-            <div className="flex w-5 flex-col gap-1.5">
-              {/* TOP */}
-
-              <span
-                className={`
-                  h-[2px]
-                  w-full
-                  bg-white
-                  transition-all
-                  duration-300
-
-                  ${
-                    menuOpen
-                      ? "translate-y-[4px] rotate-45"
-                      : ""
-                  }
-                `}
-              />
-
-              {/* MIDDLE */}
-
-              <span
-                className={`
-                  h-[2px]
-                  w-full
-                  bg-white
-                  transition-all
-                  duration-300
-
-                  ${
-                    menuOpen
-                      ? "opacity-0"
-                      : ""
-                  }
-                `}
-              />
-
-              {/* BOTTOM */}
-
-              <span
-                className={`
-                  h-[2px]
-                  w-full
-                  bg-white
-                  transition-all
-                  duration-300
-
-                  ${
-                    menuOpen
-                      ? "-translate-y-[4px] -rotate-45"
-                      : ""
-                  }
-                `}
-              />
-            </div>
+            {menuOpen ? (
+              <X className="h-6 w-6 text-white" aria-hidden="true" />
+            ) : (
+              <Menu className="h-6 w-6 text-white" aria-hidden="true" />
+            )}
           </button>
         </div>
 

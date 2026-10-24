@@ -5,18 +5,6 @@ import { useRouter } from "next/navigation";
 
 const services = [
   {
-    id: "social-media-marketing",
-    title: "Social Media Marketing",
-    items: [
-      "Profile Creation & Optimization",
-      "Social Media Management",
-      "Content Creation & Design",
-      "Paid Campaign",
-    ],
-    icon: '/services_icons/digi_marketing.png',
-    link: '/services/social-media-marketing'
-  },
-  {
     id: "website-development",
     title: "Website Development",
     items: [
@@ -55,16 +43,16 @@ const services = [
     link: '/services/seo'
   },
   {
-    id: "graphic-design",
-    title: "Design Solution",
+    id: "social-media-marketing",
+    title: "Social Media Marketing",
     items: [
-      "Logo & Brand Identity",
-      "Business Promotional Design",
-      "Package & Label Design",
-      "UI & UX Design"
+      "Profile Creation & Optimization",
+      "Social Media Management",
+      "Content Creation & Design",
+      "Paid Campaign",
     ],
-    icon: '/services_icons/graphic-design.png',
-    link: '/services/graphic-design'
+    icon: '/services_icons/digi_marketing.png',
+    link: '/services/social-media-marketing'
   },
   {
     id: "video-editing",
@@ -77,6 +65,18 @@ const services = [
     ],
     icon: '/services_icons/video_editing.png',
     link: '/services/video-editing'
+  },
+  {
+    id: "graphic-design",
+    title: "Design Solution",
+    items: [
+      "Logo & Brand Identity",
+      "Business Promotional Design",
+      "Package & Label Design",
+      "UI & UX Design"
+    ],
+    icon: '/services_icons/graphic-design.png',
+    link: '/services/design-solutions'
   },
 ];
 

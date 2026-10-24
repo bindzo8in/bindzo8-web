@@ -38,7 +38,7 @@ const data = [
   {
     title: "E-Commerce Development",
     desc: "We build online stores that are fast, secure and easy to manage. From product pages to checkout flow, every detail is designed to turn visitors into customers.",
-    src: "/img/services/ecommerce.webp",
+    src: "/images/ecommerce/yassh-organics.webp",
   },
   {
     title: "Branding",
@@ -51,8 +51,8 @@ const data = [
     src: "/img/services/google-ads.webp",
   },
   {
-    title: "Product Shooting",
-    desc: "We produce high-quality product photography and videography that showcases your offerings in the best light, built for e-commerce listings, campaigns and social media.",
+    title: "Production Services",
+    desc: "Product photography, commercial video, model shoots, podcasts, studio content, and on-location production for your brand and campaigns.",
     src: "/img/services/product-shooting.webp",
   },
   {
