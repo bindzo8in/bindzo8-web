@@ -990,39 +990,43 @@ export default function Footer() {
               </a>
             )}
 
-            <a
-              href="https://a.com/bindzo8"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="
-                text-[10px]
-                uppercase
-                tracking-[0.22em]
-                text-white/50
-                transition-colors
-                hover:text-white
-                md:text-xs
-              "
-            >
-              Instagram
-            </a>
+            {process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM && (
+              <a
+                href={process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="
+                  text-[10px]
+                  uppercase
+                  tracking-[0.22em]
+                  text-white/50
+                  transition-colors
+                  hover:text-white
+                  md:text-xs
+                "
+              >
+                Instagram
+              </a>
+            )}
 
-            <a
-              href="https://linkedin.com/company/bindzo8"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="
-                text-[10px]
-                uppercase
-                tracking-[0.22em]
-                text-white/50
-                transition-colors
-                hover:text-white
-                md:text-xs
-              "
-            >
-              LinkedIn
-            </a>
+            {process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN && (
+              <a
+                href={process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="
+                  text-[10px]
+                  uppercase
+                  tracking-[0.22em]
+                  text-white/50
+                  transition-colors
+                  hover:text-white
+                  md:text-xs
+                "
+              >
+                LinkedIn
+              </a>
+            )}
 
             {process.env.NEXT_PUBLIC_SOCIAL_X && (
               <a

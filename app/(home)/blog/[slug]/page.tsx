@@ -25,16 +25,31 @@ export async function generateMetadata(
     }
   }
 
+  const title = post.metaTitle || post.title
+  const description = post.metaDescription || post.excerpt
+  const image = post.featuredImage || "/og-image.jpeg"
+  const imageWithAlt = { url: image, alt: post.featuredImageAlt || post.title }
+  const pageUrl = `/blog/${post.slug}`
+
   return {
-    title: post.metaTitle || post.title,
-    description: post.metaDescription || post.excerpt,
+    title,
+    description,
     openGraph: {
-      title: post.metaTitle || post.title,
-      description: post.metaDescription || post.excerpt,
+      title,
+      description,
       type: "article",
+      url: pageUrl,
+      siteName: "Bindzo 8",
+      locale: "en_US",
       publishedTime: post.publishedAt?.toISOString(),
-      authors: ["Bindzo8"],
-      images: post.featuredImage ? [{ url: post.featuredImage }] : [],
+      authors: ["Bindzo 8"],
+      images: [imageWithAlt],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [imageWithAlt],
     },
   }
 }

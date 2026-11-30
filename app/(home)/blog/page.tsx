@@ -50,18 +50,6 @@ export default async function BlogPage(props: BlogPageProps) {
     }
   })
 
-  const featuredPosts = await prisma.blogPost.findMany({
-    where: {
-      status: "PUBLISHED",
-      isFeatured: true,
-    },
-    orderBy: { publishedAt: "desc" },
-    take: 3,
-    include: {
-      category: true,
-    }
-  })
-
   return (
     <div className="dark bg-[#0b0b0c] text-white min-h-screen pt-20 md:pt-24">
       <div className="container mx-auto px-4 py-12 md:py-16 max-w-7xl">
@@ -71,17 +59,6 @@ export default async function BlogPage(props: BlogPageProps) {
           Insights, thoughts, and updates from our team.
         </p>
       </div>
-
-      {!categorySlug && !tagSlug && !searchQuery && featuredPosts.length > 0 && (
-        <div className="mb-20">
-          <h2 className="text-2xl font-bold mb-8">Featured Posts</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {featuredPosts.map(post => (
-              <BlogCard key={post.id} post={post} featured />
-            ))}
-          </div>
-        </div>
-      )}
 
       <div>
         <div className="flex items-center justify-between mb-8">
@@ -113,7 +90,7 @@ export default async function BlogPage(props: BlogPageProps) {
   )
 }
 
-function BlogCard({ post, featured = false }: { post: any, featured?: boolean }) {
+function BlogCard({ post }: { post: any }) {
   return (
     <Link href={`/blog/${post.slug}`} className="group flex flex-col h-full bg-card border rounded-xl overflow-hidden hover:shadow-lg transition-all duration-300">
       <div className="relative aspect-video w-full overflow-hidden bg-muted">
@@ -134,6 +111,11 @@ function BlogCard({ post, featured = false }: { post: any, featured?: boolean })
             {post.category.name}
           </Badge>
         </div>
+        {post.isFeatured && (
+          <div className="absolute top-4 right-4">
+            <Badge className="shadow-md">Featured</Badge>
+          </div>
+        )}
       </div>
       
       <div className="p-6 flex flex-col flex-grow">

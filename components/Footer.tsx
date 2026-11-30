@@ -42,13 +42,15 @@ const socialLinks = [
   },
   {
     icon: FaLinkedinIn,
-    href: "#",
+    href: process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN,
     label: "LinkedIn",
     color: "#0A66C2", // LinkedIn
   },
   {
     icon: FaWhatsapp,
-    href: `https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi, I would like to know more about your services.")}`,
+    href: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER
+      ? `https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi, I would like to know more about your services.")}`
+      : undefined,
     label: "WhatsApp",
     color: "#25D366", // WhatsApp
   },
@@ -106,9 +108,11 @@ export default function Footer() {
           </div>
           <div className="flex flex-wrap justify-center gap-3">
             {socialLinks.map((item) => (
-              <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer" aria-label={`Visit us on ${item.label}`}
-                className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/70 text-base hover:bg-[#d6335a] hover:text-white hover:border-[#d6335a] transition-all duration-300 hover:-translate-y-1 active:scale-95"
-              ><item.icon style={{ color: item.color }} /></a>
+              item.href && (
+                <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer" aria-label={`Visit us on ${item.label}`}
+                  className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/70 text-base hover:bg-[#d6335a] hover:text-white hover:border-[#d6335a] transition-all duration-300 hover:-translate-y-1 active:scale-95"
+                ><item.icon style={{ color: item.color }} /></a>
+              )
             ))}
           </div>
         </div>
