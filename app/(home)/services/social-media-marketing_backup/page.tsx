@@ -16,6 +16,7 @@ import { getServiceSchema } from "@/components/seo/Schemas";
 export const metadata: Metadata = {
   title: "Social Media Marketing Services",
   description: "Transform your online presence with expert social media marketing. We craft engaging content, targeted campaigns, and data-driven strategies to boost your brand, drive real engagement, and deliver measurable business results.",
+  robots: { index: false, follow: false },
   alternates: {
     canonical: "/services/social-media-marketing",
   },

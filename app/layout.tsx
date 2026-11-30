@@ -78,7 +78,7 @@ export const metadata: Metadata = {
     description: "Empowering businesses through cutting-edge technology and digital excellence.",
     images: [
       {
-        url: "/og-image.png",
+        url: "/og-image.jpeg",
         width: 1200,
         height: 630,
         alt: COMPANY_NAME,

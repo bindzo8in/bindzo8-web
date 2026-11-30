@@ -3,14 +3,41 @@ import Link from "next/link"
 import Image from "next/image"
 import { format } from "date-fns"
 import { Badge } from "@/components/ui/badge"
+import type { Metadata } from "next"
+import type { Prisma } from "@/app/generated/prisma/client"
 
-export const metadata = {
-  title: "Blog | Insights and Updates",
-  description: "Read our latest articles, insights, and updates.",
+interface BlogMetadataProps {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>
+}
+
+export async function generateMetadata({ searchParams }: BlogMetadataProps): Promise<Metadata> {
+  const params = await searchParams
+  const hasFilters = Boolean(params.category || params.tag || params.search)
+
+  return {
+    title: "Blog | Insights and Updates",
+    description: "Read our latest articles, insights, and updates.",
+    alternates: hasFilters ? undefined : { canonical: "/blog" },
+    robots: hasFilters ? { index: false, follow: true } : { index: true, follow: true },
+  }
 }
 
 interface BlogPageProps {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>
+}
+
+interface BlogCardPost {
+  id: string
+  slug: string
+  title: string
+  excerpt: string | null
+  featuredImage: string | null
+  featuredImageAlt: string | null
+  isFeatured: boolean
+  publishedAt: Date | null
+  readingTime: number | null
+  category: { name: string }
+  author: { email: string } | null
 }
 
 export default async function BlogPage(props: BlogPageProps) {
@@ -19,7 +46,7 @@ export default async function BlogPage(props: BlogPageProps) {
   const tagSlug = searchParams.tag as string | undefined
   const searchQuery = searchParams.search as string | undefined
 
-  const where: any = {
+  const where: Prisma.BlogPostWhereInput = {
     status: "PUBLISHED",
   }
 
@@ -90,7 +117,7 @@ export default async function BlogPage(props: BlogPageProps) {
   )
 }
 
-function BlogCard({ post }: { post: any }) {
+function BlogCard({ post }: { post: BlogCardPost }) {
   return (
     <Link href={`/blog/${post.slug}`} className="group flex flex-col h-full bg-card border rounded-xl overflow-hidden hover:shadow-lg transition-all duration-300">
       <div className="relative aspect-video w-full overflow-hidden bg-muted">

@@ -8,7 +8,7 @@ const bottomNavItems = [
   { label: "Home", href: "/", icon: Home },
   { label: "Services", href: "/services", icon: Briefcase },
   { label: "Portfolio", href: "/portfolio", icon: Package },
-  { label: "About", href: "/who-we-are", icon: Users },
+  { label: "About", href: "/about", icon: Users },
   { label: "Contact", href: "/contact", icon: Phone },
 ];
 

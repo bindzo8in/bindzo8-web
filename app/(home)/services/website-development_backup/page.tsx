@@ -17,6 +17,7 @@ import { getServiceSchema } from "@/components/seo/Schemas";
 export const metadata: Metadata = {
   title: "Website Development Services",
   description: "High-performance websites designed to convert. We build fast, responsive, and visually appealing websites engineered for seamless user experiences.",
+  robots: { index: false, follow: false },
   alternates: {
     canonical: "/services/website-development",
   },

@@ -2,19 +2,26 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://bindzo8.com';
 const COMPANY_NAME = process.env.NEXT_PUBLIC_COMPANY_NAME || 'Bindzo 8';
 const PHONE = process.env.NEXT_PUBLIC_PHONE || '';
 const EMAIL = process.env.NEXT_PUBLIC_EMAIL_1;
+const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+const LOCAL_BUSINESS_ID = `${SITE_URL}/#local-business`;
+const WEBSITE_ID = `${SITE_URL}/#website`;
+
+const absoluteUrl = (url: string) =>
+  /^https?:\/\//i.test(url) ? url : `${SITE_URL}${url.startsWith('/') ? url : `/${url}`}`;
 
 export const getOrganizationSchema = () => ({
   '@context': 'https://schema.org',
   '@type': 'Organization',
+  '@id': ORGANIZATION_ID,
   name: COMPANY_NAME,
   url: SITE_URL,
   logo: `${SITE_URL}/nav_logo.png`,
-  contactPoint: {
+  ...(PHONE || EMAIL ? { contactPoint: {
     '@type': 'ContactPoint',
-    telephone: PHONE,
+    ...(PHONE ? { telephone: PHONE } : {}),
     contactType: 'customer service',
-    email: EMAIL,
-  },
+    ...(EMAIL ? { email: EMAIL } : {}),
+  } } : {}),
   sameAs: [
     process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK || '',
     process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM || '',
@@ -25,36 +32,18 @@ export const getOrganizationSchema = () => ({
 export const getLocalBusinessSchema = () => ({
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
+  '@id': LOCAL_BUSINESS_ID,
   name: COMPANY_NAME,
   image: `${SITE_URL}/nav_logo.png`,
-  '@id': SITE_URL,
   url: SITE_URL,
-  telephone: PHONE,
+  ...(PHONE ? { telephone: PHONE } : {}),
   address: {
     '@type': 'PostalAddress',
-    streetAddress: '2nd Street, Gandhipuram, Coimbatore, Tamil Nadu 641012', // Add if available
+    streetAddress: '#197 & 198, 2nd Street, Gandhipuram',
     addressLocality: 'Coimbatore',
     addressRegion: 'Tamil Nadu',
     postalCode: '641012',
     addressCountry: 'IN',
-  },
-  geo: {
-    '@type': 'GeoCoordinates',
-    latitude: 11.0192549,
-    longitude: 76.9661506,
-  },
-  openingHoursSpecification: {
-    '@type': 'OpeningHoursSpecification',
-    dayOfWeek: [
-      'Monday',
-      'Tuesday',
-      'Wednesday',
-      'Thursday',
-      'Friday',
-      'Saturday',
-    ],
-    opens: '09:00',
-    closes: '19:00',
   },
 });
 
@@ -89,13 +78,9 @@ export const getFAQSchema = (faqs: { question: string; answer: string }[]) => ({
 export const getWebSiteSchema = () => ({
   '@context': 'https://schema.org',
   '@type': 'WebSite',
+  '@id': WEBSITE_ID,
   name: COMPANY_NAME,
   url: SITE_URL,
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: `${SITE_URL}/search?q={search_term_string}`,
-    'query-input': 'required name=search_term_string',
-  },
 });
 
 export const getBreadcrumbSchema = (items: { name: string; item: string }[]) => ({
@@ -145,8 +130,8 @@ export const getArticleSchema = (
   '@type': 'Article',
   headline: title,
   description,
-  image: image ? `${SITE_URL}${image}` : `${SITE_URL}/nav_logo.png`,
-  datePublished: publishedAt || new Date().toISOString(),
+  image: image ? absoluteUrl(image) : `${SITE_URL}/og-image.jpeg`,
+  ...(publishedAt ? { datePublished: publishedAt } : {}),
   author: {
     '@type': 'Person',
     name: authorName || COMPANY_NAME,

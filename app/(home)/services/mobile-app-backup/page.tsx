@@ -18,6 +18,7 @@ import { getServiceSchema } from "@/components/seo/Schemas";
 export const metadata: Metadata = {
   title: "Mobile App Development Services",
   description: "Custom Android & iOS apps built for performance, security, and scalability. We turn your ideas into seamless digital experiences.",
+  robots: { index: false, follow: false },
   alternates: {
     canonical: "/services/mobile-app",
   },

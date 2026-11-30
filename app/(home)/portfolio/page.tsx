@@ -7,6 +7,7 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: "Portfolio & Case Studies",
   description: "Explore our portfolio of website development, ecommerce, mobile apps, branding, and digital marketing case studies.",
+  alternates: { canonical: "/portfolio" },
 };
 
 export default async function PortfolioPage() {

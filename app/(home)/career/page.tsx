@@ -4,6 +4,7 @@ import { OpenPositions } from '@/components/open-positions';
 export const metadata = {
   title: 'Job Application',
   description: 'Apply for open positions at our company',
+  alternates: { canonical: '/career' },
 };
 
 export default function Home() {
@@ -15,7 +16,7 @@ export default function Home() {
           Join Our <span className="text-[#EF8030]">Creative Team</span>
         </h1>
         <p className="text-lg md:text-xl text-white/70 max-w-3xl mx-auto leading-relaxed">
-          We're looking for passionate individuals who want to build the future of digital experiences. Explore our open positions and start your journey with us.
+          We&apos;re looking for passionate individuals who want to build the future of digital experiences. Explore our open positions and start your journey with us.
         </p>
       </section>
 

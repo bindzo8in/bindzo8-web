@@ -22,6 +22,14 @@ export async function generateMetadata(
   if (!post) {
     return {
       title: "Post Not Found",
+      robots: { index: false, follow: false },
+    }
+  }
+
+  if (post.status !== "PUBLISHED") {
+    return {
+      title: post.metaTitle || post.title,
+      robots: { index: false, follow: false },
     }
   }
 
@@ -34,6 +42,9 @@ export async function generateMetadata(
   return {
     title,
     description,
+    alternates: {
+      canonical: pageUrl,
+    },
     openGraph: {
       title,
       description,
