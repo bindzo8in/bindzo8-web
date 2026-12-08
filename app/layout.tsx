@@ -1,50 +1,54 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Kumbh_Sans, Raleway, Antonio, Inter } from "next/font/google";
 import "./globals.css";
-import { AuthProvider } from "@/components/session-provider";
 // import FixedQuoteButton from "@/components/contact-button";
 import InactivityRedirect from "@/components/InactivityRedirect";
-import Chatbot from "@/components/chatbot";
+import LazyChatbot from "@/components/lazy-chatbot";
 
 import JsonLd from "@/components/seo/JsonLd";
 import { getOrganizationSchema, getLocalBusinessSchema, getWebSiteSchema } from "@/components/seo/Schemas";
-import { GoogleAnalytics } from '@next/third-parties/google'
+import Script from "next/script";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+  preload: false,
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  preload: false,
 });
 
 const kumbhSans = Kumbh_Sans({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
+  weight: 'variable',
   variable: '--font-kumbh',
+  preload: false,
 });
 
 const raleway = Raleway({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
+  weight: 'variable',
   variable: '--font-raleway',
   display: 'swap',
+  preload: false,
 })
 
 const antonio = Antonio({
   subsets: ["latin"],
-  weight: ["100", "200", "300", "400", "500", "600", "700"],
+  weight: "variable",
   variable: "--font-antonio",
   display: "swap",
+  preload: false,
 });
 
 const inter = Inter({
   subsets: ["latin"],
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
   variable: "--font-inter",
   display: "swap",
+  preload: false,
 });
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://bindzo8.com';
@@ -106,8 +110,7 @@ export const metadata: Metadata = {
 };
 
 import { Toaster } from "@/components/ui/sonner";
-import QuoteModal from "@/components/contact-model";
-import { Providers } from "@/components/providers";
+import LazyQuoteModal from "@/components/lazy-quote-modal";
 
 export default function RootLayout({
   children,
@@ -126,19 +129,28 @@ export default function RootLayout({
         <JsonLd data={getWebSiteSchema()} />
       </head>
       <body className="flex min-h-full flex-col">
-        <Providers>
-          <AuthProvider>
-            <InactivityRedirect />
-            {children}
-            {/* <FixedQuoteButton /> */}
-            <QuoteModal />
-            <Chatbot />
-            <Toaster expand richColors position="top-right" />
-          </AuthProvider>
-        </Providers>
+        <InactivityRedirect />
+        {children}
+        {/* <FixedQuoteButton /> */}
+        <LazyQuoteModal />
+        <LazyChatbot />
+        <Toaster expand richColors position="top-right" />
       </body>
       {process.env.NEXT_PUBLIC_GA_ID ? (
-        <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
+        <>
+          <Script
+            id="ga-init"
+            strategy="lazyOnload"
+            dangerouslySetInnerHTML={{
+              __html: `window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${process.env.NEXT_PUBLIC_GA_ID}');`,
+            }}
+          />
+          <Script
+            id="ga-script"
+            strategy="lazyOnload"
+            src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID}`}
+          />
+        </>
       ) : null}
     </html>
   );

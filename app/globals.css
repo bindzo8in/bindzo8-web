@@ -404,3 +404,116 @@
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(242, 239, 233, 0.6);
 }
+
+.clients-marquee {
+  position: relative;
+  overflow: hidden;
+}
+
+.clients-marquee::before,
+.clients-marquee::after {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  width: 140px;
+  content: "";
+  pointer-events: none;
+}
+
+.clients-marquee::before {
+  left: 0;
+  background: linear-gradient(to right, white, transparent);
+}
+
+.clients-marquee::after {
+  right: 0;
+  background: linear-gradient(to left, white, transparent);
+}
+
+.clients-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: clients-marquee-scroll 42s linear infinite;
+}
+
+.clients-marquee-group {
+  display: flex;
+  flex: 0 0 auto;
+}
+
+#home-faq details[open] .faq-number {
+  color: #c42b47;
+}
+
+#home-faq details[open] .faq-question {
+  color: #0a0a0a;
+}
+
+#home-faq details[open] .faq-icon {
+  border-color: #0a0a0a;
+  background-color: #0a0a0a;
+  color: white;
+}
+
+#home-faq details[open] .faq-icon-vertical {
+  transform: rotate(90deg);
+}
+
+#home-faq details[open] .faq-answer {
+  grid-template-rows: 1fr;
+}
+
+@keyframes clients-marquee-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clients-marquee-track {
+    animation: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .home-page .hero-description {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+      sans-serif;
+  }
+
+  .home-page > #services {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 2100px;
+  }
+
+  .home-page > #featured-work {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 3000px;
+  }
+
+  .home-page > #home-clients {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 700px;
+  }
+
+  .home-page > #home-testimonials {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 2600px;
+  }
+
+  .home-page > #partners {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 1700px;
+  }
+
+  .home-page > #home-team {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 3100px;
+  }
+
+  .home-page > #home-faq {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 1750px;
+  }
+}

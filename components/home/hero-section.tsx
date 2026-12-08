@@ -1,7 +1,3 @@
-"use client";
-
-import { useLayoutEffect, useRef } from "react";
-import gsap from "gsap";
 import Link from "next/link";
 
 const HEADING_WORDS = ["Crafting", "Digital", "Excellence"];
@@ -10,108 +6,8 @@ const DESCRIPTION =
   "We partner with ambitious businesses to build high-performance websites, custom software, and scalable marketing engines.";
 
 export default function HomeHeroSection() {
-  const heroRef = useRef<HTMLElement>(null);
-
-  useLayoutEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
-    const ctx = gsap.context(() => {
-      const letters = gsap.utils.toArray<HTMLElement>(".hero-letter");
-      const gradientWords = gsap.utils.toArray<HTMLElement>(
-        ".hero-gradient-word",
-      );
-      const descriptionWords = gsap.utils.toArray<HTMLElement>(
-        ".hero-description-word",
-      );
-      const buttons = gsap.utils.toArray<HTMLElement>(".hero-button");
-
-      if (prefersReducedMotion) {
-        gsap.set(letters, { autoAlpha: 1, y: 0, rotateX: 0 });
-        gsap.set(gradientWords, { autoAlpha: 1, y: 0, x: 0 });
-        gsap.set(descriptionWords, { autoAlpha: 1, y: 0 });
-        gsap.set(buttons, { autoAlpha: 1, y: 0 });
-        return;
-      }
-
-      // Initial states
-      gsap.set(letters, { autoAlpha: 0, y: 90, rotateX: -55 });
-      gsap.set(gradientWords, { autoAlpha: 0, y: 35, x: 20 });
-      gsap.set(descriptionWords, { autoAlpha: 0, y: 22 });
-      gsap.set(buttons, { autoAlpha: 0, y: 25 });
-
-      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-
-      // 1. Heading letters
-      tl.to(letters, {
-        autoAlpha: 1,
-        y: 0,
-        rotateX: 0,
-        duration: 0.7,
-        stagger: 0.025,
-        ease: "power4.out",
-      });
-
-      // 2. Gradient overlay (only opacity + slide, NO clip-path)
-      tl.to(
-        gradientWords,
-        {
-          autoAlpha: 1,
-          y: 0,
-          x: 0,
-          duration: 0.7,
-          stagger: 0.18,
-          ease: "power4.out",
-        },
-        "-=0.35",
-      );
-
-      // Fade out underlying white text smoothly to prevent edge bleeding
-      tl.to(
-        ".hero-letter-hide",
-        {
-          autoAlpha: 0,
-          duration: 0.5,
-          ease: "power2.out",
-        },
-        "-=0.4"
-      );
-
-      // 3. Description
-      tl.to(
-        descriptionWords,
-        {
-          autoAlpha: 1,
-          y: 0,
-          duration: 0.4,
-          stagger: 0.018,
-          ease: "power3.out",
-        },
-        "-=0.25",
-      );
-
-      // 4. Buttons
-      tl.to(
-        buttons,
-        {
-          autoAlpha: 1,
-          y: 0,
-          duration: 0.55,
-          stagger: 0.12,
-          ease: "power3.out",
-        },
-        "-=0.25",
-      );
-    }, heroRef);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
     <section
-      ref={heroRef}
-      // CRITICAL: overflow visible for entire section
       className="
         relative
         flex
@@ -169,9 +65,9 @@ export default function HomeHeroSection() {
           className="
             perspective-[1000px]
             overflow-visible   /* <--- h1 */
-            text-[3.25rem]
+            text-[clamp(2.75rem,15vw,3.25rem)]
             font-semibold
-            leading-[1.1]
+            leading-[1.2]
             tracking-normal
             sm:text-6xl
             sm:leading-[1.2]
@@ -202,7 +98,8 @@ export default function HomeHeroSection() {
                   inline-block
                   overflow-visible   
                   whitespace-nowrap
-                  px-4
+                  px-2
+                  py-1
                   sm:mr-2
                   sm:px-3
                   md:mr-3
@@ -210,56 +107,14 @@ export default function HomeHeroSection() {
                   
                 "
               >
-                {/* Base white text wrapper */}
                 <span
-                  className="
-                    hero-word-text
-                    relative
-                    inline-block
-                    overflow-visible   
-                  "
+                  className={`inline-block ${
+                    wordIndex === 0
+                      ? "text-white"
+                      : "bg-linear-to-r from-[#E7325C] to-[#EF8030] bg-clip-text text-transparent"
+                  }`}
                 >
-                  {word.split("").map((letter, letterIndex) => (
-                    <span
-                      key={`${word}-${letterIndex}`}
-                      className={`hero-letter inline-block text-white ${
-                        wordIndex > 0 ? "hero-letter-hide" : ""
-                      }`}
-                    >
-                      {letter}
-                    </span>
-                  ))}
-
-                  {/* Static gradient overlay (fades + slides) */}
-                  {wordIndex > 0 && (
-                    <span
-                      aria-hidden="true"
-                      className="
-                        hero-gradient-word
-                        pointer-events-none
-                        absolute
-                        inset-0
-                        overflow-visible  
-                        whitespace-nowrap
-                        bg-linear-to-r
-                        from-[#E7325C]
-                        to-[#EF8030]
-                        bg-clip-text
-                        text-transparent
-                        h-[inherit]
-                        w-full  
-                      "
-                    >
-                      {word.split("").map((letter, letterIndex) => (
-                        <span
-                          key={`${word}-gradient-${letterIndex}`}
-                          className="inline-block"
-                        >
-                          {letter}
-                        </span>
-                      ))}
-                    </span>
-                  )}
+                  {word}
                 </span>
               </span>
             ))}
@@ -269,6 +124,7 @@ export default function HomeHeroSection() {
         {/* Description */}
         <p
           className="
+            hero-description
             mx-auto
             mt-6
             max-w-[22rem]
@@ -284,18 +140,8 @@ export default function HomeHeroSection() {
             lg:max-w-4xl
             lg:text-3xl
           "
-          aria-label={DESCRIPTION}
         >
-          <span aria-hidden="true">
-            {DESCRIPTION.split(" ").map((word, index) => (
-              <span
-                key={`${word}-${index}`}
-                className="hero-description-word mr-[0.25em] inline-block"
-              >
-                {word}
-              </span>
-            ))}
-          </span>
+          {DESCRIPTION}
         </p>
 
         {/* Buttons */}

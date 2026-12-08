@@ -1,12 +1,5 @@
-"use client";
-
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
-import { useRef } from "react";
-
-gsap.registerPlugin(useGSAP, ScrollTrigger);
+import AnimatedHomeSection from "@/components/home/animated-home-section";
 
 const partners = [
   { name: "Adobe", logo: "/img/partners/adobe.svg" },
@@ -28,105 +21,9 @@ const partners = [
 ];
 
 export default function PartnersSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useGSAP(
-    () => {
-      const section = sectionRef.current;
-
-      if (!section) return;
-
-      const label = section.querySelector(".partners-label");
-      const heading = section.querySelector(".partners-heading");
-      const description = section.querySelector(".partners-description");
-      const items = section.querySelectorAll(".partner-item");
-
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          start: "top 75%",
-          toggleActions: "play none none reverse",
-        },
-      });
-
-      if (label) {
-        tl.fromTo(
-          label,
-          {
-            y: 20,
-            opacity: 0,
-          },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.6,
-            ease: "power3.out",
-          },
-        );
-      }
-
-      if (heading) {
-        tl.fromTo(
-          heading,
-          {
-            y: 100,
-            opacity: 0,
-            clipPath: "inset(100% 0% 0% 0%)",
-          },
-          {
-            y: 0,
-            opacity: 1,
-            clipPath: "inset(0% 0% 0% 0%)",
-            duration: 1,
-            ease: "power4.out",
-          },
-          "-=0.3",
-        );
-      }
-
-      if (description) {
-        tl.fromTo(
-          description,
-          {
-            y: 30,
-            opacity: 0,
-          },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.7,
-            ease: "power3.out",
-          },
-          "-=0.5",
-        );
-      }
-
-      if (items.length) {
-        tl.fromTo(
-          items,
-          {
-            y: 45,
-            opacity: 0,
-          },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.7,
-            stagger: 0.08,
-            ease: "power3.out",
-          },
-          "-=0.25",
-        );
-      }
-    },
-    {
-      scope: sectionRef,
-    },
-  );
-
   return (
-    <section
-      ref={sectionRef}
+    <AnimatedHomeSection
+      animation="partners"
       id="partners"
       className="
                 relative
@@ -166,7 +63,7 @@ export default function PartnersSection() {
                                     font-medium
                                     uppercase
                                     tracking-[0.2em]
-                                    text-gray-400
+                                    text-gray-600
                                 "
               >
                 Industry Standard
@@ -337,7 +234,7 @@ export default function PartnersSection() {
                             text-xs
                             uppercase
                             tracking-[0.18em]
-                            text-gray-400
+                            text-gray-600
                         "
           >
             Selected partners & collaborations
@@ -348,13 +245,13 @@ export default function PartnersSection() {
                             text-xs
                             uppercase
                             tracking-[0.18em]
-                            text-gray-400
+                            text-gray-600
                         "
           >
             08 — 2026
           </span>
         </div>
       </div>
-    </section>
+    </AnimatedHomeSection>
   );
 }

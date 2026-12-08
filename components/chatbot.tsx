@@ -1,20 +1,12 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
-import { MessageSquare, X, Send, Loader2 } from "lucide-react";
+import React, { useCallback, useState, useEffect, useRef } from "react";
+import { X, Send, Loader2 } from "lucide-react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { sendContactMails } from "@/lib/contact-email";
-import { toast } from "sonner";
 import { cn } from "@/lib/utils";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { marketingPagesData } from "@/lib/data/service";
 
 type Step = "name" | "email" | "phone" | "services" | "message" | "submitting" | "done";
@@ -25,8 +17,12 @@ type Message = {
   text: string;
 };
 
-export default function Chatbot() {
-  const [isOpen, setIsOpen] = useState(false);
+export default function Chatbot({
+  initiallyOpen = false,
+}: {
+  initiallyOpen?: boolean;
+}) {
+  const [isOpen, setIsOpen] = useState(initiallyOpen);
   const [step, setStep] = useState<Step>("name");
   const [messages, setMessages] = useState<Message[]>([
     { id: "msg-1", sender: "bot", text: "Hi there! 👋 I'm here to help you get started. What's your name?" },
@@ -43,16 +39,16 @@ export default function Chatbot() {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
+  const scrollToBottom = useCallback(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, []);
+
   useEffect(() => {
     if (isOpen) {
       setTimeout(() => inputRef.current?.focus(), 100);
       scrollToBottom();
     }
-  }, [isOpen, messages]);
-
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  };
+  }, [isOpen, messages, scrollToBottom]);
 
   const addBotMessage = (text: string) => {
     setMessages((prev) => [...prev, { id: Date.now().toString(), sender: "bot", text }]);
@@ -142,6 +138,10 @@ export default function Chatbot() {
     <>
       {/* Floating Button */}
       <Button
+        type="button"
+        aria-label={isOpen ? "Close chat" : "Open chat"}
+        aria-expanded={isOpen}
+        aria-haspopup="dialog"
         onClick={() => setIsOpen(!isOpen)}
         className={cn(
           "fixed bottom-20 lg:bottom-5 right-5 z-[9999] h-14 w-14 rounded-full shadow-2xl transition-all duration-300",

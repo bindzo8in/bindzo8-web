@@ -1,13 +1,5 @@
-"use client";
-
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
-import Marquee from "react-fast-marquee";
-import { useRef } from "react";
-import { useGSAP } from "@gsap/react";
-
-gsap.registerPlugin(useGSAP, ScrollTrigger);
+import AnimatedHomeSection from "@/components/home/animated-home-section";
 
 const clients = [
     {
@@ -41,104 +33,9 @@ const clients = [
 ];
 
 export default function ClientsSection() {
-    const sectionRef = useRef<HTMLElement>(null);
-
-    useGSAP(
-        () => {
-            const section = sectionRef.current;
-            if (!section) return;
-
-            /* =====================================================
-               UNIVERSAL SETUP (DOM Prep)
-            ===================================================== */
-            const label = section.querySelector(".clients-label");
-            const heading = section.querySelector(".clients-heading");
-            const paragraph = section.querySelector(".clients-paragraph");
-            const marquee = section.querySelector(".clients-marquee");
-
-            if (heading) {
-                const headingText = heading.textContent?.trim() || "";
-                const headingWords = headingText.split(" ");
-                heading.innerHTML = headingWords
-                    .map((word, index) => {
-                        const isLast = index === headingWords.length - 1;
-                        const gradientClass = isLast
-                            ? " bg-gradient-to-r from-[#E7325C] to-[#EF8030] bg-clip-text text-transparent"
-                            : "";
-                        return `<span class="clients-word-mask inline-block overflow-hidden align-top pb-[0.15em] -mb-[0.15em]"><span class="clients-word inline-block${gradientClass}">${word}</span></span>`;
-                    })
-                    .join(" ");
-            }
-
-            const mm = gsap.matchMedia();
-
-            /* =====================================================
-               DESKTOP
-            ===================================================== */
-
-            mm.add("(min-width: 768px)", () => {
-                if (!label || !heading || !paragraph || !marquee) return;
-                const words = heading.querySelectorAll(".clients-word");
-
-                /* Initial States */
-                gsap.set(label, { y: 30, opacity: 0 });
-                gsap.set(words, { yPercent: 110, opacity: 0 });
-                gsap.set(paragraph, { y: 40, opacity: 0 });
-                gsap.set(marquee, { y: 60, opacity: 0 });
-
-                const tl = gsap.timeline({
-                    scrollTrigger: {
-                        trigger: section,
-                        start: "top 75%",
-                        end: "top 25%",
-                        scrub: 1,
-                    },
-                });
-
-                tl.to(label, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 0);
-                tl.to(words, { yPercent: 0, opacity: 1, duration: 1, stagger: 0.12, ease: "power4.out" }, 0.1);
-                tl.to(paragraph, { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 0.55);
-                tl.to(marquee, { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" }, 0.7);
-            });
-
-            /* =====================================================
-               MOBILE
-            ===================================================== */
-
-            mm.add("(max-width: 767px)", () => {
-                if (!label || !heading || !paragraph || !marquee) return;
-                const words = heading.querySelectorAll(".clients-word");
-
-                /* Initial States */
-                gsap.set(label, { y: 20, opacity: 0 });
-                gsap.set(words, { yPercent: 110, opacity: 0 });
-                gsap.set(paragraph, { y: 20, opacity: 0 });
-                gsap.set(marquee, { y: 30, opacity: 0 });
-
-                const tl = gsap.timeline({
-                    scrollTrigger: {
-                        trigger: section,
-                        start: "top 85%",
-                        toggleActions: "play none none reverse",
-                    },
-                });
-
-                tl.to(label, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0);
-                tl.to(words, { yPercent: 0, opacity: 1, duration: 0.8, stagger: 0.1, ease: "power4.out" }, 0.1);
-                tl.to(paragraph, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0.4);
-                tl.to(marquee, { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 0.6);
-            });
-
-            return () => mm.revert();
-        },
-        {
-            scope: sectionRef,
-        }
-    );
-
     return (
-        <section
-            ref={sectionRef}
+        <AnimatedHomeSection
+            animation="clients"
             id="home-clients"
             className="
                 w-full
@@ -173,7 +70,7 @@ export default function ClientsSection() {
                             font-medium
                             uppercase
                             tracking-[0.2em]
-                            text-gray-400
+                            text-gray-600
                         "
                     >
                         Industry Standard
@@ -223,65 +120,59 @@ export default function ClientsSection() {
                     lg:mt-36
                 "
             >
-                <Marquee
-                    direction="left"
-                    speed={45}
-                    autoFill={true}
-                    pauseOnHover={false}
-                    gradient={true}
-                    gradientColor="white"
-                    gradientWidth="140px"
-                >
-                    {clients.map((client, index) => (
+                <div className="clients-marquee-track">
+                    {[false, true].map((duplicate) => (
                         <div
-                            key={`${client.name}-${index}`}
-                            className="
-                                group
-                                mx-8
-                                flex
-                                h-28
-                                w-52
-                                shrink-0
-                                items-center
-                                justify-center
-
-                                md:mx-12
-                                md:h-32
-                                md:w-60
-
-                                lg:mx-16
-                                lg:w-64
-                            "
+                            key={String(duplicate)}
+                            className="clients-marquee-group"
+                            aria-hidden={duplicate}
                         >
-                            <Image
-                                src={client.logo}
-                                alt={client.name}
-                                width={240}
-                                height={100}
-                                className="
-                                    max-h-14
-                                    w-auto
-                                    max-w-[190px]
-                                    object-contain
-
-                                    grayscale
-                                    opacity-45
-
-                                    transition-all
-                                    duration-500
-                                    ease-out
-
-                                    group-hover:scale-110
-                                    group-hover:grayscale-0
-                                    group-hover:opacity-100
-
-                                    md:max-h-16
-                                    md:max-w-[220px]
-                                "
-                            />
+                            {clients.map((client) => (
+                                <div
+                                    key={`${client.name}-${String(duplicate)}`}
+                                    className="
+                                        group
+                                        mx-8
+                                        flex
+                                        h-28
+                                        w-52
+                                        shrink-0
+                                        items-center
+                                        justify-center
+                                        md:mx-12
+                                        md:h-32
+                                        md:w-60
+                                        lg:mx-16
+                                        lg:w-64
+                                    "
+                                >
+                                    <Image
+                                        src={client.logo}
+                                        alt={duplicate ? "" : client.name}
+                                        width={240}
+                                        height={100}
+                                        className="
+                                            max-h-14
+                                            w-auto
+                                            max-w-[190px]
+                                            object-contain
+                                            grayscale
+                                            opacity-45
+                                            transition-all
+                                            duration-500
+                                            ease-out
+                                            group-hover:scale-110
+                                            group-hover:grayscale-0
+                                            group-hover:opacity-100
+                                            md:max-h-16
+                                            md:max-w-[220px]
+                                        "
+                                    />
+                                </div>
+                            ))}
                         </div>
                     ))}
-                </Marquee>
+                </div>
             </div>
 
             {/* =====================================================
@@ -301,11 +192,11 @@ export default function ClientsSection() {
                 "
             >
                 <div className="border-t border-gray-200 pt-5">
-                    <p className="text-xs uppercase tracking-[0.15em] text-gray-400">
+                    <p className="text-xs uppercase tracking-[0.15em] text-gray-600">
                         Selected collaborations
                     </p>
                 </div>
             </div>
-        </section>
+        </AnimatedHomeSection>
     );
 }

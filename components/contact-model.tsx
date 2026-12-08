@@ -12,6 +12,9 @@ export type QuoteModalProps = {
   className?: string;
   service?: string;
   customTrigger?: React.ReactNode;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  showTrigger?: boolean;
 };
 
 const quoteFormSchema = z.object({
@@ -48,8 +51,13 @@ export default function QuoteModal({
   className,
   service = "General Enquiry",
   customTrigger,
+  open: controlledOpen,
+  onOpenChange,
+  showTrigger = true,
 }: QuoteModalProps) {
-  const [open, setOpen] = React.useState(false);
+  const [uncontrolledOpen, setUncontrolledOpen] = React.useState(false);
+  const open = controlledOpen ?? uncontrolledOpen;
+  const handleOpenChange = onOpenChange ?? setUncontrolledOpen;
 
   return (
     <FormDialog
@@ -69,7 +77,7 @@ export default function QuoteModal({
         service,
       }}
       open={open}
-      onOpenChange={setOpen}
+      onOpenChange={handleOpenChange}
       submitText="Send Your Request"
       onSubmit={async (values) => {
         await sendQuoteMails({
@@ -81,16 +89,18 @@ export default function QuoteModal({
         });
       }}
       trigger={
-        customTrigger || (
-          <Button
-            className={cn(
-              "fixed right-0 top-1/2 z-[9999] hidden h-[42px] w-[120px] -translate-y-1/2 translate-x-[39px] -rotate-90 items-center justify-center rounded-b-[0px] bg-gradient-to-r from-[#E7325C] to-[#EF8030] font-[var(--font-space-grotesk)] text-[14px] font-semibold text-[#f2efe9] shadow-lg transition hover:opacity-90 sm:flex",
-              className
-            )}
-          >
-            {triggerLabel}
-          </Button>
-        )
+        showTrigger
+          ? customTrigger || (
+            <Button
+              className={cn(
+                "fixed right-0 top-1/2 z-[9999] hidden h-[42px] w-[120px] -translate-y-1/2 translate-x-[39px] -rotate-90 items-center justify-center rounded-b-[0px] bg-gradient-to-r from-[#E7325C] to-[#EF8030] font-[var(--font-space-grotesk)] text-[14px] font-semibold text-[#f2efe9] shadow-lg transition hover:opacity-90 sm:flex",
+                className,
+              )}
+            >
+              {triggerLabel}
+            </Button>
+          )
+          : undefined
       }
     />
   );

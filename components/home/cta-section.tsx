@@ -30,6 +30,7 @@ export default function CTASection() {
       const section = sectionRef.current;
 
       if (!section) return;
+      if (window.matchMedia("(max-width: 767px)").matches) return;
 
       const mm = gsap.matchMedia();
 
@@ -572,7 +573,7 @@ export default function CTASection() {
                 className="
                   cta-heading-text
                   block
-                  text-white/30
+                  text-white/70
                   will-change-transform
                 "
               >

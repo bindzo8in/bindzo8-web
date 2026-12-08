@@ -9,14 +9,6 @@ import { CheckCircle2, Sparkles } from "lucide-react";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-type ScrollableLenis = Window["lenis"] & {
-  scrollTo: (target: number, options: { duration: number }) => void;
-};
-
-function isScrollableLenis(lenis: Window["lenis"]): lenis is ScrollableLenis {
-  return "scrollTo" in lenis && typeof lenis.scrollTo === "function";
-}
-
 const stages = [
   {
     id: "shoot",
@@ -217,8 +209,8 @@ export default function EditingProcess() {
     if (stRef.current && window.innerWidth >= 1280) {
       const progress = (idx + 0.12) / 4;
       const targetScroll = stRef.current.start + progress * (stRef.current.end - stRef.current.start);
-      const lenis = window.lenis;
-      if (isScrollableLenis(lenis)) {
+      const lenis = window.__bindzoLenis;
+      if (lenis) {
         lenis.scrollTo(targetScroll, { duration: 1 });
       } else {
         window.scrollTo({ top: targetScroll, behavior: "smooth" });

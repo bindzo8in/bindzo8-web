@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
+import { useRef } from "react";
+import { useDesktopGsap } from "@/components/use-desktop-gsap";
 
 export default function FeaturedWorkCursor() {
   const cursorRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLSpanElement>(null);
 
-  useEffect(() => {
+  useDesktopGsap((gsap) => {
     const cursor = cursorRef.current;
     const text = textRef.current;
 
@@ -111,7 +111,7 @@ export default function FeaturedWorkCursor() {
         );
       });
     };
-  }, []);
+  }, cursorRef);
 
   return (
     <div

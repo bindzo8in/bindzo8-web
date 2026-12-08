@@ -3,15 +3,11 @@
 import Image from "next/image";
 import { useRef } from "react";
 import { Mail, MapPin, Phone } from "lucide-react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
 import { usePathname } from "next/navigation";
+import { useDesktopGsap } from "@/components/use-desktop-gsap";
 
 import Logo from "@/public/img/logo.webp";
 import LogoSymbol from "@/public/img/logo-symbol.png";
-
-gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const services = [
   "Website Development",
@@ -49,11 +45,12 @@ export default function Footer() {
   const ctaButtonRef = useRef<HTMLAnchorElement>(null);
   const pathname = usePathname();
 
-  useGSAP(
-    () => {
+  useDesktopGsap(
+    (gsap) => {
       const footer = footerRef.current;
 
       if (!footer) return;
+      if (window.matchMedia("(max-width: 767px)").matches) return;
 
       const mm = gsap.matchMedia();
 
@@ -433,10 +430,8 @@ export default function Footer() {
         mm.revert();
       };
     },
-    {
-      scope: footerRef,
-      dependencies: [pathname],
-    },
+    footerRef,
+    [pathname],
   );
 
   return (

@@ -147,6 +147,7 @@ export default function Sidebar() {
                     alt={cat.text}
                     fill
                     sizes="(max-width: 640px) 120px, 145px"
+                    unoptimized={cat.media.endsWith(".gif")}
                     className="object-contain p-2"
                   />
                 </div>
@@ -207,6 +208,7 @@ export default function Sidebar() {
                 alt={previewItem.text}
                 fill
                 sizes="390px"
+                unoptimized={previewItem.media.endsWith(".gif")}
                 className="rounded-xl bg-white object-contain"
               />
             </div>

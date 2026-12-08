@@ -1,17 +1,14 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Lenis from "lenis";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import type Lenis from "lenis";
 import { usePathname } from "next/navigation";
 
-gsap.registerPlugin(ScrollTrigger);
-ScrollTrigger.config({ ignoreMobileResize: true });
-ScrollTrigger.defaults({
-  fastScrollEnd: true,
-  preventOverlaps: true
-});
+declare global {
+  interface Window {
+    __bindzoLenis?: Lenis;
+  }
+}
 
 export default function SmoothScroll({
   children,
@@ -22,100 +19,143 @@ export default function SmoothScroll({
   const pathname = usePathname();
 
   useEffect(() => {
-    const lenis = new Lenis({
-      duration: 1.2,
-      smoothWheel: true,
-    });
-    lenisRef.current = lenis;
+    const desktop = window.matchMedia("(min-width: 768px)");
+    window.history.scrollRestoration = "manual";
+    let cancelled = false;
+    let loading = false;
+    let dispose = () => {};
 
-    if (typeof window !== "undefined") {
-      (window as any).lenis = lenis;
-    }
+    const initialize = async () => {
+      if (!desktop.matches || loading || lenisRef.current) return;
+      loading = true;
 
-    // Keep ScrollTrigger in sync with every Lenis scroll tick.
-    lenis.on("scroll", ScrollTrigger.update);
+      try {
+        const [lenisModule, gsapModule, scrollTriggerModule] =
+          await Promise.all([
+            import("lenis"),
+            import("gsap"),
+            import("gsap/ScrollTrigger"),
+          ]);
+        loading = false;
 
-    // Tell Lenis to recalculate scrollable distance when ScrollTrigger refreshes (e.g. pin spacer added)
-    const onRefresh = () => lenis.resize();
-    ScrollTrigger.addEventListener("refresh", onRefresh);
+        if (cancelled || !desktop.matches) return;
 
-    const update = (time: number) => {
-      lenis.raf(time * 1000);
-    };
+        const Lenis = lenisModule.default;
+        const gsap = gsapModule.default;
+        const ScrollTrigger = scrollTriggerModule.ScrollTrigger;
 
-    gsap.ticker.add(update);
-    gsap.ticker.lagSmoothing(0);
+        gsap.registerPlugin(ScrollTrigger);
+        ScrollTrigger.config({ ignoreMobileResize: true });
+        ScrollTrigger.defaults({
+          fastScrollEnd: true,
+          preventOverlaps: true,
+        });
 
-    // Initial refresh so pin spacers are accounted for on mount.
-    ScrollTrigger.refresh();
+        const lenis = new Lenis({ duration: 1.2, smoothWheel: true });
+        lenisRef.current = lenis;
+        window.__bindzoLenis = lenis;
+        lenis.on("scroll", ScrollTrigger.update);
 
-    // Debounced ResizeObserver to refresh ScrollTrigger and Lenis when content height updates (e.g. images load).
-    let resizeTimer: ReturnType<typeof setTimeout> | null = null;
-    const resizeObserver = new ResizeObserver(() => {
-      if (resizeTimer) clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => {
+        const onRefresh = () => lenis.resize();
+        ScrollTrigger.addEventListener("refresh", onRefresh);
+
+        const update = (time: number) => lenis.raf(time * 1000);
+        gsap.ticker.add(update);
+        gsap.ticker.lagSmoothing(0);
         ScrollTrigger.refresh();
-        lenis.resize();
-      }, 150);
-    });
-    
-    resizeObserver.observe(document.body);
 
-    return () => {
-      if (resizeTimer) clearTimeout(resizeTimer);
-      resizeObserver.disconnect();
-      ScrollTrigger.removeEventListener("refresh", onRefresh);
-      gsap.ticker.remove(update);
-      lenis.destroy();
-      if (typeof window !== "undefined") {
-        delete (window as any).lenis;
+        let resizeTimer: ReturnType<typeof setTimeout> | null = null;
+        const resizeObserver = new ResizeObserver(() => {
+          if (resizeTimer) clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(() => {
+            ScrollTrigger.refresh();
+            lenis.resize();
+          }, 150);
+        });
+        resizeObserver.observe(document.body);
+
+        dispose = () => {
+          if (resizeTimer) clearTimeout(resizeTimer);
+          resizeObserver.disconnect();
+          ScrollTrigger.removeEventListener("refresh", onRefresh);
+          gsap.ticker.remove(update);
+          lenis.destroy();
+          lenisRef.current = null;
+          delete window.__bindzoLenis;
+          dispose = () => {};
+        };
+      } catch (error) {
+        loading = false;
+        console.error("Failed to load desktop smooth scrolling.", error);
       }
     };
-  }, []);
 
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      window.history.scrollRestoration = "manual";
-    }
-  }, []);
+    const handleMediaChange = () => {
+      if (desktop.matches) {
+        void initialize();
+      } else {
+        dispose();
+      }
+    };
 
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-
-    // Clear ScrollTrigger's scroll memory so it doesn't try to restore stale scroll offsets
-    ScrollTrigger.clearScrollMemory();
-
-    // Reset window and lenis scroll position on route change
-    window.scrollTo(0, 0);
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(0, { immediate: true });
-    }
-
-    // If there is a hash in the URL (e.g. #services), scroll to it smoothly after route components mount
-    const hash = window.location.hash;
-    let hashTimer: ReturnType<typeof setTimeout> | null = null;
-    if (hash) {
-      hashTimer = setTimeout(() => {
-        const target = document.querySelector(hash);
-        if (target && lenisRef.current) {
-          lenisRef.current.scrollTo(target as HTMLElement, { offset: -80, duration: 1.2 });
-        }
-      }, 350);
-    }
-
-    // Staged refreshes to ensure all Next.js async route components, layouts and fonts are rendered
-    const t1 = setTimeout(() => {
-      ScrollTrigger.refresh();
-    }, 150);
-
-    const t2 = setTimeout(() => {
-      ScrollTrigger.refresh();
-      if (lenisRef.current) lenisRef.current.resize();
-    }, 500);
+    desktop.addEventListener("change", handleMediaChange);
+    void initialize();
 
     return () => {
-      clearTimeout(t1);
-      clearTimeout(t2);
+      cancelled = true;
+      desktop.removeEventListener("change", handleMediaChange);
+      dispose();
+    };
+  }, []);
+
+  useEffect(() => {
+    window.history.scrollRestoration = "manual";
+    const desktop = window.matchMedia("(min-width: 768px)");
+
+    if (!desktop.matches) {
+      window.scrollTo(0, 0);
+      return;
+    }
+
+    let cancelled = false;
+    let hashTimer: ReturnType<typeof setTimeout> | undefined;
+    let firstRefresh: ReturnType<typeof setTimeout> | undefined;
+    let secondRefresh: ReturnType<typeof setTimeout> | undefined;
+
+    void import("gsap/ScrollTrigger")
+      .then(({ ScrollTrigger }) => {
+        if (cancelled) return;
+
+        ScrollTrigger.clearScrollMemory();
+        window.scrollTo(0, 0);
+
+        const hash = window.location.hash;
+        if (hash) {
+          hashTimer = setTimeout(() => {
+            const target = document.querySelector(hash);
+            if (target && lenisRef.current) {
+              lenisRef.current.scrollTo(target as HTMLElement, {
+                offset: -80,
+                duration: 1.2,
+              });
+            }
+          }, 350);
+        }
+
+        firstRefresh = setTimeout(() => ScrollTrigger.refresh(), 150);
+        secondRefresh = setTimeout(() => {
+          ScrollTrigger.refresh();
+          lenisRef.current?.resize();
+        }, 500);
+      })
+      .catch((error: unknown) => {
+        console.error("Failed to restore desktop scroll state.", error);
+      });
+
+    return () => {
+      cancelled = true;
+      if (firstRefresh) clearTimeout(firstRefresh);
+      if (secondRefresh) clearTimeout(secondRefresh);
       if (hashTimer) clearTimeout(hashTimer);
     };
   }, [pathname]);

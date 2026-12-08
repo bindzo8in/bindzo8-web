@@ -1,16 +1,15 @@
-import ClientsSection from "@/components/home/clients-section";
-import FAQSection from "@/components/home/faq-section";
+import dynamicLoader from "next/dynamic";
 import HomeHeroSection from "@/components/home/hero-section";
-import PartnersSection from "@/components/home/partner-section";
-import PortfolioSection from "@/components/home/portfolio-section";
-import ServiceSection from "@/components/home/service-section";
-import TeamSection from "@/components/home/team-section";
-import TestimonialSection from "@/components/home/testimonial-section";
-import SmoothScroll from "@/components/smooth-scroll";
-import React from "react";
 import { Metadata } from "next";
-import FeaturedWork from "@/components/featured-work/FeaturedWork";
 import { prisma } from "@/lib/prisma";
+
+const ClientsSection = dynamicLoader(() => import("@/components/home/clients-section"), { ssr: true });
+const FAQSection = dynamicLoader(() => import("@/components/home/faq-section"), { ssr: true });
+const PartnersSection = dynamicLoader(() => import("@/components/home/partner-section"), { ssr: true });
+const ServiceSection = dynamicLoader(() => import("@/components/home/service-section"), { ssr: true });
+const TeamSection = dynamicLoader(() => import("@/components/home/team-section"), { ssr: true });
+const TestimonialSection = dynamicLoader(() => import("@/components/home/testimonial-section"), { ssr: true });
+const FeaturedWork = dynamicLoader(() => import("@/components/featured-work/FeaturedWork"), { ssr: true });
 
 export const dynamic = 'force-dynamic';
 
@@ -117,7 +116,7 @@ const Page = async () => {
     getFeaturedWorks()
   ]);
   return (
-      <main>
+      <main className="home-page">
         <HomeHeroSection />
         <ServiceSection />
         {/* <PortfolioSection /> */}

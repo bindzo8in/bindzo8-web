@@ -1,6 +1,7 @@
 "use client";
 
 import { useProjects } from "@/lib/hooks/use-projects";
+import { Providers } from "@/components/providers";
 import { useEffect, useRef, useState, useMemo } from "react";
 import MasonryLayout from "@/components/ui/masonry-layout";
 import FeaturedWorkCard from "@/components/featured-work/FeaturedWorkCard";
@@ -15,7 +16,17 @@ interface FeaturedPortfolioListProps {
   emptyMessage?: string;
 }
 
-export default function FeaturedPortfolioList({
+export default function FeaturedPortfolioList(
+  props: FeaturedPortfolioListProps,
+) {
+  return (
+    <Providers>
+      <FeaturedPortfolioListContent {...props} />
+    </Providers>
+  );
+}
+
+function FeaturedPortfolioListContent({
   services,
   defaultServiceId,
   excludeServiceId,

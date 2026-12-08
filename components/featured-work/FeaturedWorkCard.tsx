@@ -1,7 +1,29 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import type { FeaturedWorkItem } from "./featured-work.types";
+
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+
+function subscribeToMotionPreference(onChange: () => void) {
+  const mediaQuery = window.matchMedia(REDUCED_MOTION_QUERY);
+  mediaQuery.addEventListener("change", onChange);
+
+  return () => mediaQuery.removeEventListener("change", onChange);
+}
+
+function getMotionPreference() {
+  return !window.matchMedia(REDUCED_MOTION_QUERY).matches;
+}
+
+function getServerMotionPreference() {
+  return false;
+}
 
 interface FeaturedWorkCardProps {
   item: FeaturedWorkItem;
@@ -15,10 +37,54 @@ export default function FeaturedWorkCard({
   onMediaLoad,
 }: FeaturedWorkCardProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [isNearViewport, setIsNearViewport] = useState(false);
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
+  const motionAllowed = useSyncExternalStore(
+    subscribeToMotionPreference,
+    getMotionPreference,
+    getServerMotionPreference,
+  );
+
+  const mediaUrl = item.video || item.image;
+  const isVideo =
+    Boolean(item.video) ||
+    /\.(mp4|webm|mov)$/i.test(mediaUrl || "");
+
+  useEffect(() => {
+    if (!isVideo) return;
+
+    const video = videoRef.current;
+
+    if (!video) return;
+
+    if (typeof window.IntersectionObserver === "undefined") {
+      const frame = window.requestAnimationFrame(() => {
+        setIsNearViewport(true);
+        setShouldLoadVideo(true);
+      });
+
+      return () => window.cancelAnimationFrame(frame);
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsNearViewport(entry.isIntersecting);
+        if (entry.isIntersecting) setShouldLoadVideo(true);
+      },
+      { rootMargin: "150px 0px" },
+    );
+
+    observer.observe(video);
+
+    return () => observer.disconnect();
+  }, [isVideo]);
+
+  useEffect(() => {
+    if (!isNearViewport) videoRef.current?.pause();
+  }, [isNearViewport]);
 
   useEffect(() => {
     const video = videoRef.current;
-
     if (!video) return;
 
     const handleLoaded = () => {
@@ -35,15 +101,7 @@ export default function FeaturedWorkCard({
     };
   }, [onMediaLoad]);
 
-  const mediaUrl =
-    item.video ||
-    item.image;
-
   if (!mediaUrl) return null;
-
-  const isVideo =
-    Boolean(item.video) ||
-    /\.(mp4|webm|mov)$/i.test(mediaUrl);
 
   return (
     <article
@@ -104,12 +162,13 @@ export default function FeaturedWorkCard({
             <video
               ref={videoRef}
               data-work-video
-              src={mediaUrl}
+              src={shouldLoadVideo ? mediaUrl : undefined}
+              poster={shouldLoadVideo ? item.image ?? undefined : undefined}
               muted
               loop
               playsInline
-              autoPlay
-              preload="metadata"
+              autoPlay={isNearViewport && motionAllowed}
+              preload="none"
               className="
                 absolute
                 inset-0
@@ -128,6 +187,8 @@ export default function FeaturedWorkCard({
             <img
               src={mediaUrl}
               alt={item.title}
+              loading="lazy"
+              decoding="async"
               onLoad={onMediaLoad}
               className="
                 absolute

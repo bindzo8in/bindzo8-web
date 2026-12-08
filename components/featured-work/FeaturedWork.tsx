@@ -1,16 +1,13 @@
 "use client";
 
 import {
-  useLayoutEffect,
+  useEffect,
   useMemo,
   useRef,
-  useState,
 } from "react";
 
 import { Fraunces, Space_Grotesk } from "next/font/google";
-
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useDesktopGsap } from "@/components/use-desktop-gsap";
 
 import FeaturedWorkHero from "./FeaturedWorkHero";
 import FeaturedWorkMarquee from "./FeaturedWorkMarquee";
@@ -29,12 +26,14 @@ const fraunces = Fraunces({
   variable: "--font-fraunces",
   weight: ["300", "500", "600"],
   style: ["normal", "italic"],
+  preload: false,
 });
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   variable: "--font-space-grotesk",
   weight: ["400", "500", "600"],
+  preload: false,
 });
 
 interface FeaturedWorkProps {
@@ -46,31 +45,12 @@ export default function FeaturedWork({
 }: FeaturedWorkProps) {
   const sectionRef = useRef<HTMLElement>(null);
 
-  const [activeFilter, setActiveFilter] =
-    useState("all");
-
   const normalizedItems =
     useMemo<FeaturedWorkItem[]>(() => {
       return items.map(normalizeProjectToFeaturedWorkItem);
     }, [items]);
 
-  const filteredItems =
-    useMemo<FeaturedWorkItem[]>(() => {
-      if (activeFilter === "all") {
-        return normalizedItems;
-      }
-
-      return normalizedItems.filter(
-        (item) =>
-          item.category === activeFilter,
-      );
-    }, [
-      activeFilter,
-      normalizedItems,
-    ]);
-
-  useLayoutEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
+  useDesktopGsap((gsap) => {
 
     const section = sectionRef.current;
 
@@ -149,20 +129,31 @@ export default function FeaturedWork({
     }, section);
 
     return () => ctx.revert();
-  }, []);
+  }, sectionRef);
 
-  useLayoutEffect(() => {
+  useEffect(() => {
+    if (window.matchMedia("(max-width: 767px)").matches) return;
+
+    let cancelled = false;
     const timeout = window.setTimeout(() => {
-      ScrollTrigger.refresh();
+      void import("gsap/ScrollTrigger")
+        .then(({ ScrollTrigger }) => {
+          if (!cancelled) ScrollTrigger.refresh();
+        })
+        .catch((error: unknown) => {
+          console.error("Failed to refresh featured work animations.", error);
+        });
     }, 300);
 
     return () => {
+      cancelled = true;
       window.clearTimeout(timeout);
     };
-  }, [filteredItems]);
+  }, [normalizedItems]);
 
   return (
     <section
+      id="featured-work"
       ref={sectionRef}
       className={`
         ${fraunces.variable}
@@ -209,7 +200,7 @@ export default function FeaturedWork({
         <FeaturedWorkMarquee />
 
         <FeaturedWorkGrid
-          items={filteredItems}
+          items={normalizedItems}
         />
 
         <div className="mt-16 flex justify-center">

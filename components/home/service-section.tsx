@@ -1,62 +1,69 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
+import Link from "next/link";
 import { useRef, useState } from "react";
-
-gsap.registerPlugin(useGSAP, ScrollTrigger);
+import { useDesktopGsap } from "@/components/use-desktop-gsap";
 
 const data = [
   {
     title: "Social Media Marketing",
+    href: "/services/social-media-marketing",
     desc: "Elevate your online presence with data-driven strategies and creative campaigns that convert. We plan, create and manage content that builds engagement and grows your audience across every platform.",
     src: "/img/services/social-media-marketing.webp",
   },
   {
     title: "Website Development",
+    href: "/services/website-development",
     desc: "We create marketing websites that explain products clearly, strengthen brands and support business growth. From structure and content to responsive design and development, every website is built around a specific goal.",
     src: "/img/services/web-development.webp",
   },
   {
     title: "Mobile App Development",
+    href: "/services/mobile-app",
     desc: "We design and build mobile apps that are fast, intuitive and built to scale. From concept to launch, we handle UX, development and testing across iOS and Android.",
     src: "/img/services/app-development.webp",
   },
   {
     title: "SEO Optimization",
+    href: "/services/seo",
     desc: "We help brands rank higher and reach the right audience through technical SEO, content strategy and continuous optimization, built for long-term organic visibility.",
     src: "/img/services/seo.webp",
   },
   {
     title: "DV 360",
+    href: "/services/dv360-advertising-services",
     desc: "We run programmatic advertising through Google's Display & Video 360 platform, reaching the right audience across web, video and connected TV with precision targeting.",
     src: "/img/services/dv360.webp",
   },
   {
     title: "E-Commerce Development",
+    href: "/services/ecommerce-website-development-services",
     desc: "We build online stores that are fast, secure and easy to manage. From product pages to checkout flow, every detail is designed to turn visitors into customers.",
     src: "/images/ecommerce/yassh-organics.webp",
   },
   {
     title: "Branding",
+    href: "/services/branding",
     desc: "We create visual identities that give companies a distinct and consistent presence. From typography and color to digital guidelines and campaign assets, every element is designed to work as one system.",
     src: "/img/services/branding.webp",
   },
   {
     title: "Google Ads",
+    href: "/services/google-ads",
     desc: "We plan and manage Google Ads campaigns that put your business in front of people actively searching for what you offer, maximizing reach while keeping cost per acquisition in check.",
     src: "/img/services/google-ads.webp",
   },
   {
     title: "Production Services",
+    href: "/services/production",
     desc: "Product photography, commercial video, model shoots, podcasts, studio content, and on-location production for your brand and campaigns.",
     src: "/img/services/product-shooting.webp",
   },
   {
     title: "Design Solution",
+    href: "/services/design-solutions",
     desc: "We deliver end-to-end design solutions across digital and print, combining creativity and strategy to solve real business problems.",
     src: "/img/services/design-solution.webp",
   },
@@ -65,8 +72,8 @@ const data = [
 export default function ServiceSection() {
   const introRef = useRef<HTMLDivElement>(null);
 
-  useGSAP(
-    () => {
+  useDesktopGsap(
+    (gsap) => {
       const section = introRef.current;
 
       if (!section) return;
@@ -166,9 +173,7 @@ export default function ServiceSection() {
         tl.kill();
       };
     },
-    {
-      scope: introRef,
-    },
+    introRef,
   );
 
   return (
@@ -205,7 +210,7 @@ export default function ServiceSection() {
             font-medium
             uppercase
             tracking-[0.25em]
-            text-gray-400
+            text-gray-600
           "
               >
                 Services
@@ -218,7 +223,7 @@ export default function ServiceSection() {
           font-medium
           uppercase
           tracking-[0.2em]
-          text-gray-400
+          text-gray-600
         "
             >
               01 — 10
@@ -238,7 +243,7 @@ export default function ServiceSection() {
           font-medium
           uppercase
           tracking-[0.2em]
-          text-gray-400
+          text-gray-600
         "
             >
               What we bring to the table
@@ -299,7 +304,7 @@ export default function ServiceSection() {
           font-medium
           uppercase
           tracking-[0.2em]
-          text-gray-400
+          text-gray-600
           lg:block
         "
             >
@@ -351,7 +356,7 @@ function MobileServiceSection() {
                 <div className="flex items-center justify-between">
                   <span
                     className={cn(
-                      "text-sm text-gray-400",
+                      "text-sm text-gray-600",
                       isActive && "text-white/70",
                     )}
                   >
@@ -359,9 +364,9 @@ function MobileServiceSection() {
                   </span>
                 </div>
 
-                <h4 className="text-2xl font-semibold leading-tight">
+                <h3 className="text-2xl font-semibold leading-tight">
                   {item.title}
-                </h4>
+                </h3>
               </div>
 
               <div
@@ -388,8 +393,8 @@ function DesktopServiceSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const cardsWrapperRef = useRef<HTMLDivElement>(null);
 
-  useGSAP(
-    () => {
+  useDesktopGsap(
+    (gsap, ScrollTrigger) => {
       const mm = gsap.matchMedia();
 
       mm.add("(min-width: 768px)", () => {
@@ -708,9 +713,7 @@ function DesktopServiceSection() {
         mm.revert();
       };
     },
-    {
-      scope: sectionRef,
-    },
+    sectionRef,
   );
 
   return (
@@ -739,11 +742,15 @@ function DesktopServiceSection() {
       >
         <div className="flex flex-col gap-2">
           {data.map((item, index) => (
-            <article
+            <Link
               key={item.title}
+              href={item.href}
+              prefetch={false}
+              aria-label={`Learn more about ${item.title}`}
               className="
                                 desktop-service-card
                                 relative
+                                block
                                 overflow-hidden
                                 rounded-2xl
                                 border
@@ -752,6 +759,9 @@ function DesktopServiceSection() {
                                 p-7
                                 lg:p-10
                                 will-change-[background-color,color]
+                                focus-visible:outline-2
+                                focus-visible:outline-offset-4
+                                focus-visible:outline-[#E7325C]
                             "
             >
               {/* ==================================================
@@ -773,7 +783,8 @@ function DesktopServiceSection() {
                   src={item.src}
                   alt=""
                   fill
-                  priority={index === 0}
+                  loading="lazy"
+                  fetchPriority="low"
                   className="
                                         object-cover
                                         object-center
@@ -807,7 +818,7 @@ function DesktopServiceSection() {
                                         gap-6
                                     "
                 >
-                  <h4
+                  <h3
                     className="
                                             max-w-3xl
                                             text-2xl
@@ -817,7 +828,7 @@ function DesktopServiceSection() {
                                         "
                   >
                     {item.title}
-                  </h4>
+                  </h3>
 
                   <span
                     className="
@@ -825,7 +836,7 @@ function DesktopServiceSection() {
                                             shrink-0
                                             pt-1
                                             text-sm
-                                            text-gray-400
+                                            text-gray-600
                                         "
                   >
                     {String(index + 1).padStart(2, "0")}
@@ -845,7 +856,7 @@ function DesktopServiceSection() {
                   {item.desc}
                 </p>
               </div>
-            </article>
+            </Link>
           ))}
         </div>
       </div>

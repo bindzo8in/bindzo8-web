@@ -13,7 +13,6 @@ export default function Loading() {
             fill
             sizes="192px"
             className="object-contain"
-            priority
           />
         </div>
         

@@ -6,6 +6,9 @@ export function normalizeProjectToFeaturedWorkItem(project: FeaturedWorkProject)
   );
 
   const firstMedia = sortedMedia[0];
+  const posterUrl =
+    sortedMedia.find((media) => media.type.toLowerCase() === "image")?.url ||
+    null;
 
   const mediaType = firstMedia?.type?.toLowerCase();
 
@@ -14,10 +17,12 @@ export function normalizeProjectToFeaturedWorkItem(project: FeaturedWorkProject)
 
   if (mediaType === "video") {
     videoUrl = firstMedia?.url || null;
+    imageUrl = posterUrl;
   } else if (/\.(mp4|webm|mov)$/i.test(project.featuredMediaUrl || "")) {
     videoUrl = project.featuredMediaUrl;
+    imageUrl = posterUrl;
   } else {
-    imageUrl = project.featuredMediaUrl || firstMedia?.url || null;
+    imageUrl = project.featuredMediaUrl || posterUrl || firstMedia?.url || null;
   }
 
   return {

@@ -1,7 +1,3 @@
-"use client";
-
-import { useState } from "react";
-
 const FAQS = [
   {
     question: "What kind of projects do you work on?",
@@ -36,10 +32,11 @@ const FAQS = [
 ];
 
 export default function FAQSection() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
-
   return (
-    <section className="relative overflow-hidden bg-white py-24 sm:py-28 lg:py-36">
+    <section
+      id="home-faq"
+      className="relative overflow-hidden bg-white py-24 sm:py-28 lg:py-36"
+    >
       {/* ========================================
           BACKGROUND DECORATION
       ========================================= */}
@@ -292,7 +289,7 @@ export default function FAQSection() {
 
                   <div className="flex items-end justify-between gap-6">
                     <div>
-                      <p className="text-xs uppercase tracking-[0.16em] text-white/30">
+                      <p className="text-xs uppercase tracking-[0.16em] text-white/70">
                         Start a conversation
                       </p>
 
@@ -331,16 +328,16 @@ export default function FAQSection() {
 
           <div className="divide-y divide-neutral-200 border-y border-neutral-200">
             {FAQS.map((faq, index) => {
-              const isOpen = openIndex === index;
-
               return (
-                <div key={faq.question} className="group">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setOpenIndex(isOpen ? null : index)
-                    }
+                <details
+                  key={faq.question}
+                  name="homepage-faq"
+                  open={index === 0}
+                  className="group"
+                >
+                  <summary
                     className="
+                      list-none
                       flex
                       w-full
                       items-center
@@ -349,41 +346,34 @@ export default function FAQSection() {
                       py-6
                       text-left
                       sm:py-7
+                      focus-visible:outline
+                      focus-visible:outline-2
+                      focus-visible:outline-offset-4
+                      focus-visible:outline-[#c42b47]
                     "
-                    aria-expanded={isOpen}
                   >
                     <div className="flex items-start gap-5">
                       <span
-                        className={`
+                        className="
+                          faq-number
                           mt-1
                           text-xs
                           font-medium
-                          transition-colors
-                          duration-300
-                          ${
-                            isOpen
-                              ? "text-[#E7325C]"
-                              : "text-neutral-400"
-                          }
-                        `}
+                          text-neutral-600
+                        "
                       >
                         0{index + 1}
                       </span>
 
                       <span
-                        className={`
+                        className="
+                          faq-question
                           text-lg
                           font-medium
                           tracking-[-0.02em]
-                          transition-colors
-                          duration-300
+                          text-neutral-700
                           sm:text-xl
-                          ${
-                            isOpen
-                              ? "text-neutral-950"
-                              : "text-neutral-700"
-                          }
-                        `}
+                        "
                       >
                         {faq.question}
                       </span>
@@ -392,7 +382,9 @@ export default function FAQSection() {
                     {/* Plus / minus */}
 
                     <span
-                      className={`
+                      aria-hidden="true"
+                      className="
+                        faq-icon
                         relative
                         flex
                         h-9
@@ -402,49 +394,41 @@ export default function FAQSection() {
                         justify-center
                         rounded-full
                         border
+                        border-neutral-200
+                        bg-white
+                        text-neutral-500
                         transition-all
                         duration-300
-                        ${
-                          isOpen
-                            ? "border-neutral-950 bg-neutral-950 text-white"
-                            : "border-neutral-200 bg-white text-neutral-500 group-hover:border-neutral-400"
-                        }
-                      `}
+                        group-hover:border-neutral-400
+                      "
                     >
                       <span className="absolute h-px w-3 bg-current" />
 
                       <span
-                        className={`
+                        className="
+                          faq-icon-vertical
                           absolute
                           h-3
                           w-px
                           bg-current
                           transition-transform
                           duration-300
-                          ${
-                            isOpen
-                              ? "rotate-90"
-                              : "rotate-0"
-                          }
-                        `}
+                        "
                       />
                     </span>
-                  </button>
+                  </summary>
 
                   {/* Answer */}
 
                   <div
-                    className={`
+                    className="
+                      faq-answer
                       grid
+                      grid-rows-[0fr]
                       transition-[grid-template-rows]
                       duration-400
                       ease-out
-                      ${
-                        isOpen
-                          ? "grid-rows-[1fr]"
-                          : "grid-rows-[0fr]"
-                      }
-                    `}
+                    "
                   >
                     <div className="overflow-hidden">
                       <div className="pb-7 pl-10 pr-10 sm:pb-8 sm:pl-[3.25rem]">
@@ -462,7 +446,7 @@ export default function FAQSection() {
                       </div>
                     </div>
                   </div>
-                </div>
+                </details>
               );
             })}
           </div>
