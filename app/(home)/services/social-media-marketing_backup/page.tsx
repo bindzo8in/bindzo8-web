@@ -12,6 +12,7 @@ import StepContent from "./step-content";
 import { Metadata } from "next";
 import JsonLd from "@/components/seo/JsonLd";
 import { getServiceSchema } from "@/components/seo/Schemas";
+import MotionProvider from "../../motion-provider";
 
 export const metadata: Metadata = {
   title: "Social Media Marketing Services",
@@ -98,23 +99,25 @@ your Potential Customers. </b>
 
 const Page = () => {
   return (
-    <main className="relative min-h-screen w-full overflow-hidden font-kumbh">
-      <JsonLd data={getServiceSchema(data.heading, data.subHeading)} />
-      <HeroSection heading={data.heading} subHeading={data.subHeading} />
+    <MotionProvider>
+      <main className="relative min-h-screen w-full overflow-hidden font-kumbh">
+        <JsonLd data={getServiceSchema(data.heading, data.subHeading)} />
+        <HeroSection heading={data.heading} subHeading={data.subHeading} />
 
-      <InfoSection content={data.info}/>
+        <InfoSection content={data.info}/>
 
-      <SectionFixedBlobs>
-        <HorizontalScroll>
-          <UsageContent />
-          <ProcessContent />
-          <ServiceContent services={data.services_1}/>
-          <ServiceContent services={data.services_2}/>
-        </HorizontalScroll>
+        <SectionFixedBlobs>
+          <HorizontalScroll>
+            <UsageContent />
+            <ProcessContent />
+            <ServiceContent services={data.services_1}/>
+            <ServiceContent services={data.services_2}/>
+          </HorizontalScroll>
 
-        <KeybenefitContent />
-      </SectionFixedBlobs>
-    </main>
+          <KeybenefitContent />
+        </SectionFixedBlobs>
+      </main>
+    </MotionProvider>
   );
 };
 

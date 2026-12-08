@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "motion/react";
+import * as m from "motion/react-m";
 import { useMemo, useEffect, useState } from "react";
 
 const clients = [
@@ -60,7 +60,7 @@ function MarqueeRow({
 
   return (
     <div className="relative overflow-hidden py-3 sm:py-4 md:py-6">
-      <motion.div
+      <m.div
         className="flex will-change-transform"
         style={{ width: totalWidth }}
         animate={{
@@ -93,7 +93,7 @@ function MarqueeRow({
             </div>
           </div>
         ))}
-      </motion.div>
+      </m.div>
     </div>
   );
 }

@@ -6,6 +6,14 @@ import React, {
   useRef,
 } from "react";
 
+const MASONRY_MIN_WIDTH = "(min-width: 640px)";
+
+interface MasonryInstance {
+  destroy?: () => void;
+  layout?: () => void;
+  reloadItems?: () => void;
+}
+
 interface MasonryLayoutProps<T> {
   items: T[];
 
@@ -36,12 +44,18 @@ export default function MasonryLayout<T>({
 }: MasonryLayoutProps<T>) {
   const gridRef = useRef<HTMLDivElement>(null);
 
-  const masonryRef = useRef<any>(null);
+  const masonryRef = useRef<MasonryInstance | null>(null);
 
   const initializedRef = useRef(false);
+  const initializingRef = useRef(false);
 
   const initializeMasonry = useCallback(async () => {
-    if (typeof window === "undefined") return;
+    if (
+      typeof window === "undefined" ||
+      !window.matchMedia(MASONRY_MIN_WIDTH).matches
+    ) {
+      return;
+    }
 
     const grid = gridRef.current;
 
@@ -54,63 +68,77 @@ export default function MasonryLayout<T>({
       return;
     }
 
-    const [
-      MasonryModule,
-      imagesLoadedModule,
-    ] = await Promise.all([
-      import("masonry-layout"),
-      import("imagesloaded"),
-    ]);
+    if (initializingRef.current) return;
+    initializingRef.current = true;
 
-    const Masonry =
-      MasonryModule.default;
+    try {
+      const [
+        MasonryModule,
+        imagesLoadedModule,
+      ] = await Promise.all([
+        import("masonry-layout"),
+        import("imagesloaded"),
+      ]);
 
-    const imagesLoaded =
-      imagesLoadedModule.default;
+      const Masonry =
+        MasonryModule.default;
 
-    // Component might have unmounted while importing
-    if (!gridRef.current) return;
+      const imagesLoaded =
+        imagesLoadedModule.default;
 
-    const masonry = new Masonry(grid, {
-      itemSelector: ".masonry-item",
-      columnWidth: ".masonry-sizer",
-      gutter: ".masonry-gutter-sizer",
-      percentPosition: true,
-      transitionDuration: "0.4s",
-      horizontalOrder: true,
-    });
+      if (
+        !gridRef.current ||
+        !window.matchMedia(MASONRY_MIN_WIDTH).matches
+      ) {
+        return;
+      }
 
-    masonryRef.current = masonry;
+      const masonry = new Masonry(grid, {
+        itemSelector: ".masonry-item",
+        columnWidth: ".masonry-sizer",
+        gutter: ".masonry-gutter-sizer",
+        percentPosition: true,
+        transitionDuration: "0.4s",
+        horizontalOrder: true,
+      });
 
-    initializedRef.current = true;
+      masonryRef.current = masonry;
 
-    imagesLoaded(grid, () => {
-      masonry.reloadItems?.();
-      masonry.layout?.();
-    });
+      initializedRef.current = true;
+
+      imagesLoaded(grid, () => {
+        masonry.reloadItems?.();
+        masonry.layout?.();
+      });
+    } finally {
+      initializingRef.current = false;
+    }
   }, []);
 
   /*
    * Initialize Masonry
    */
   useEffect(() => {
-    let isMounted = true;
-
-    const init = async () => {
-      await initializeMasonry();
-
-      if (!isMounted) return;
-    };
-
-    init();
-
-    return () => {
-      isMounted = false;
-
+    const layoutMedia = window.matchMedia(MASONRY_MIN_WIDTH);
+    const destroyMasonry = () => {
       masonryRef.current?.destroy?.();
-
       masonryRef.current = null;
       initializedRef.current = false;
+    };
+    const handleLayoutChange = (event: MediaQueryListEvent) => {
+      if (event.matches) {
+        void initializeMasonry();
+      } else {
+        destroyMasonry();
+      }
+    };
+
+    void initializeMasonry();
+    layoutMedia.addEventListener("change", handleLayoutChange);
+
+    return () => {
+      layoutMedia.removeEventListener("change", handleLayoutChange);
+      destroyMasonry();
     };
   }, [initializeMasonry]);
 
@@ -119,6 +147,7 @@ export default function MasonryLayout<T>({
    */
   useEffect(() => {
     if (typeof window === "undefined") return;
+    if (!window.matchMedia(MASONRY_MIN_WIDTH).matches) return;
 
     const timeout = window.setTimeout(async () => {
       const masonry = masonryRef.current;

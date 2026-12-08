@@ -142,10 +142,10 @@ function SectionHeader({
 }) {
     return (
         <div className="max-w-2xl font-inter">
-            <p className="text-[11px] font-[var(--font-space-grotesk)] tracking-[.14em] uppercase text-[#EF8030]/80 mb-3">
+            <p className="text-[11px] font-(--font-space-grotesk) tracking-[.14em] uppercase text-[#EF8030]/80 mb-3">
                 Bindzo 8
             </p>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-[var(--font-fraunces)] font-bold text-[#f2efe9] tracking-tight leading-[1.1]">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-(--font-fraunces) font-bold text-[#f2efe9] tracking-tight leading-[1.1]">
                 {title}
             </h2>
             {description && (

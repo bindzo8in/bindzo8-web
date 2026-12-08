@@ -2,7 +2,8 @@
 import { Button } from '@/components/ui/button'
 import Image from 'next/image'
 import React, { useState } from 'react'
-import { motion, AnimatePresence } from "motion/react"
+import * as m from "motion/react-m"
+import { AnimatePresence } from "motion/react"
 
 const content = [
     {
@@ -41,21 +42,21 @@ function HeroSection() {
             
             <div className="relative z-10 font-inter w-full px-4 sm:px-6 md:px-8 space-y-12 md:space-y-20">
                 <div className='max-w-4xl mx-auto text-center'>
-                    <motion.h1 
+                    <m.h1
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         className='capitalize text-4xl md:text-5xl lg:text-7xl font-[var(--font-fraunces)] font-bold mb-6 tracking-tight text-[#f2efe9]'
                     >
                         about us
-                    </motion.h1>
-                    <motion.p 
+                    </m.h1>
+                    <m.p
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.1 }}
                         className='text-base md:text-xl font-[var(--font-space-grotesk)] font-light leading-relaxed text-[#8b8985]'
                     >
                         We deliver complete end-to-end IT solutions, offering website development, mobile app development, software creation, graphic design, digital marketing, animation, and video production to meet all your business needs.
-                    </motion.p>
+                    </m.p>
                 </div>
 
                 <div className="flex flex-col md:flex-row items-center justify-center gap-12 lg:gap-24">
@@ -74,7 +75,7 @@ function HeroSection() {
                                 >
                                     <span className="relative z-10">{item.title}</span>
                                     {selectedContent === index && (
-                                        <motion.div 
+                                        <m.div
                                             layoutId="activeTabAbout"
                                             className="absolute inset-0 bg-gradient-to-r from-[#E7325C] to-[#EF8030] rounded-full"
                                             transition={{ type: "spring", stiffness: 300, damping: 30 }}
@@ -85,12 +86,12 @@ function HeroSection() {
                             ))}
                         </div>
 
-                        <motion.div 
+                        <m.div
                             layout
                             className="flex-1 min-h-[180px] flex flex-col justify-center bg-white/[0.02] backdrop-blur-md p-6 sm:p-10 rounded-[2rem] border border-[rgba(242,239,233,0.05)] shadow-sm overflow-hidden"
                         >
                             <AnimatePresence mode="wait">
-                                <motion.div
+                                <m.div
                                     key={selectedContent}
                                     initial={{ opacity: 0, x: 20 }}
                                     animate={{ opacity: 1, x: 0 }}
@@ -99,9 +100,9 @@ function HeroSection() {
                                     className="text-base md:text-lg leading-relaxed text-[#f2efe9] font-[var(--font-space-grotesk)] font-light"
                                 >
                                     {current.text}
-                                </motion.div>
+                                </m.div>
                             </AnimatePresence>
-                        </motion.div>
+                        </m.div>
                     </article>
                 </div>
             </div>

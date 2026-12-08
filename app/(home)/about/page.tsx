@@ -1,5 +1,6 @@
 import React from 'react'
 import HeroSection from './hero-section'
+import MotionProvider from '../motion-provider'
 import WeAre from './we-are'
 import Member from './members'
 import FAQSection from './faq'
@@ -17,7 +18,9 @@ export const metadata: Metadata = {
 function Page() {
   return (
     <main className='overflow-hidden pt-20 md:pt-24 bg-[#0b0b0c]'>
-        <HeroSection />
+        <MotionProvider>
+          <HeroSection />
+        </MotionProvider>
         <WhoWeAreSections />
         <WeAre />
         <Member />

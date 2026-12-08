@@ -5,7 +5,8 @@ import { useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { AnimatePresence, motion } from "motion/react";
+import * as m from "motion/react-m";
+import { AnimatePresence } from "motion/react";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -122,7 +123,7 @@ export const StatsSection = () => {
             </div>
             
             <AnimatePresence mode="wait">
-              <motion.div
+              <m.div
                 key={selectedSlide.title}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -138,13 +139,13 @@ export const StatsSection = () => {
                     </li>
                   ))}
                 </ul>
-              </motion.div>
+              </m.div>
             </AnimatePresence>
           </div>
 
           <div ref={imgRef} className="relative w-full h-[300px] md:h-[400px] rounded-3xl overflow-hidden bg-[#111]">
             <AnimatePresence mode="wait">
-              <motion.div
+              <m.div
                 key={selectedSlide.media}
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -158,7 +159,7 @@ export const StatsSection = () => {
                   fill 
                   className="object-cover opacity-80 mix-blend-screen"
                 />
-              </motion.div>
+              </m.div>
             </AnimatePresence>
           </div>
 

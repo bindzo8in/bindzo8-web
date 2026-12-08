@@ -8,6 +8,7 @@ import { ProcessSection } from "./process-section";
 import { TestimonialsSection } from "./testimonials-section";
 import JsonLd from "@/components/seo/JsonLd";
 import { getServiceSchema } from "@/components/seo/Schemas";
+import MotionProvider from "../../motion-provider";
 
 export const metadata: Metadata = {
   title: "Social Media Management Services",
@@ -19,16 +20,18 @@ export const metadata: Metadata = {
 
 const Page = () => {
   return (
-    <main className="font-kumbh bg-black min-h-screen">
-      <JsonLd data={getServiceSchema("Social Media Management", "Transform your online presence with expert social media management.")} />
-      <HeroSection />
-      <BrandsSection />
-      <ProcessSection />
-      <ServicesSection />
-      <StatsSection />
-      <CaseStudiesSection />
-      <TestimonialsSection />
-    </main>
+    <MotionProvider>
+      <main className="font-kumbh bg-black min-h-screen">
+        <JsonLd data={getServiceSchema("Social Media Management", "Transform your online presence with expert social media management.")} />
+        <HeroSection />
+        <BrandsSection />
+        <ProcessSection />
+        <ServicesSection />
+        <StatsSection />
+        <CaseStudiesSection />
+        <TestimonialsSection />
+      </main>
+    </MotionProvider>
   );
 };
 

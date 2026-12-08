@@ -1,5 +1,6 @@
 "use client"
-import { motion, useAnimationControls } from "motion/react"
+import * as m from "motion/react-m"
+import { useAnimationControls } from "motion/react"
 import { useEffect } from "react"
 import SlideButton from "./slide-button"
 // import Background from "./background"
@@ -33,7 +34,7 @@ export default function HeroSection() {
         {/* <Background /> */}
 
         {/* left side (text) */}
-        <motion.div
+        <m.div
           className="w-full lg:w-1/2 font-kumbh font-normal flex flex-col justify-center items-start gap-4 md:gap-6 z-10"
           initial={{ opacity: 0, x: -200 }}
           animate={{ opacity: 1, x: 0 }}
@@ -49,15 +50,15 @@ export default function HeroSection() {
           <div>
             <SlideButton />
           </div>
-        </motion.div>
+        </m.div>
 
         {/* right side (image) */}
-        <motion.div
+        <m.div
           className="w-full lg:w-1/2 flex justify-center items-center z-10"
           animate={floatControls}
         >
           <HeroRight className="w-full h-auto max-w-[609px]" />
-        </motion.div>
+        </m.div>
 
         {/* scroll indicator */}
         {/* <motion.div

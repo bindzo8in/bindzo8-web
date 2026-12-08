@@ -13,6 +13,7 @@ import KeyHighlightContent from "./keyhighlights-content";
 import { Metadata } from "next";
 import JsonLd from "@/components/seo/JsonLd";
 import { getServiceSchema } from "@/components/seo/Schemas";
+import MotionProvider from "../../motion-provider";
 
 export const metadata: Metadata = {
   title: "Website Development Services",
@@ -25,24 +26,26 @@ export const metadata: Metadata = {
 
 const Page = () => {
   return (
-    <main className="min-h-screen w-full overflow-hidden font-kumbh">
-      <JsonLd data={getServiceSchema("Website Development", "High-performance websites designed to convert visitors into customers.")} />
-      <HeroSection heading="Website Development" subHeading="High-performance websites designed to convert visitors into customers."/>
+    <MotionProvider>
+      <main className="min-h-screen w-full overflow-hidden font-kumbh">
+        <JsonLd data={getServiceSchema("Website Development", "High-performance websites designed to convert visitors into customers.")} />
+        <HeroSection heading="Website Development" subHeading="High-performance websites designed to convert visitors into customers."/>
 
-      <InfoSection content="Your website is often the first impression your customers have of your brand. At Bindzo 8 Private Limited, we build websites that are not only visually appealing but also fast, responsive, and engineered for seamless user experiences." />
+        <InfoSection content="Your website is often the first impression your customers have of your brand. At Bindzo 8 Private Limited, we build websites that are not only visually appealing but also fast, responsive, and engineered for seamless user experiences." />
 
-      <SectionFixedBlobs>
-        <HorizontalScroll>
-          <StepContent />
-          <ProcessContent />
-          <ProjectContent />
-          <KeyHighlightContent />
-         
-        </HorizontalScroll>
+        <SectionFixedBlobs>
+          <HorizontalScroll>
+            <StepContent />
+            <ProcessContent />
+            <ProjectContent />
+            <KeyHighlightContent />
+           
+          </HorizontalScroll>
 
-        <KeybenefitContent />
-      </SectionFixedBlobs>
-    </main>
+          <KeybenefitContent />
+        </SectionFixedBlobs>
+      </main>
+    </MotionProvider>
   );
 };
 

@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { useEffect, useState, useRef } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
+import { AnimatePresence } from "motion/react";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import Link from "next/link";
 
@@ -128,16 +129,16 @@ export default function ServiceSection() {
 
         {/* Heading */}
         <div className="mb-8 lg:mb-12 text-left">
-          <motion.h4
+          <m.h4
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="text-[#d3325c] text-xs uppercase tracking-[0.3em] font-semibold mb-2"
           >
             Our Expertise
-          </motion.h4>
+          </m.h4>
 
-          <motion.h2
+          <m.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -148,7 +149,7 @@ export default function ServiceSection() {
             <span className="text-[#c42b47]">
               Digital Excellence.
             </span>
-          </motion.h2>
+          </m.h2>
         </div>
 
         {/* Service List */}
@@ -198,7 +199,7 @@ export default function ServiceSection() {
 
               {index === current && (
                 <>
-                  <motion.div
+                  <m.div
                     layoutId="activeIndicator"
                     className="absolute inset-0 bg-white/5 border border-white/10 rounded-xl hidden lg:block"
                     transition={{
@@ -208,7 +209,7 @@ export default function ServiceSection() {
                     }}
                   />
 
-                  <motion.div
+                  <m.div
                     layoutId="mobileIndicator"
                     className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-[#c42b47] rounded-full lg:hidden"
                     initial={{ scale: 0 }}
@@ -231,7 +232,7 @@ export default function ServiceSection() {
       {/* RIGHT COLUMN */}
       <div className="w-full lg:w-[62%] sticky top-20 h-auto lg:h-[calc(100vh-14rem)] lg:max-h-[600px]">
         <AnimatePresence mode="wait">
-          <motion.div
+          <m.div
             key={current}
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -240,7 +241,7 @@ export default function ServiceSection() {
             className="h-full p-6 md:p-8 lg:p-12 rounded-[1.5rem] lg:rounded-[2rem] bg-white/[0.03] border border-white/10 backdrop-blur-xl flex flex-col justify-between overflow-hidden shadow-2xl"
           >
             {/* Service Image */}
-            <motion.div
+            <m.div
               initial={{ opacity: 0, scale: 0.5 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.1, duration: 0.6 }}
@@ -254,7 +255,7 @@ export default function ServiceSection() {
                 priority
               />
               {/* Optional floating badge */}
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.3 }}
@@ -263,29 +264,29 @@ export default function ServiceSection() {
                 <span className="text-white/70 text-sm font-medium">
                   {services[current].title}
                 </span>
-              </motion.div>
-            </motion.div>
+              </m.div>
+            </m.div>
 
             {/* Service Content */}
             <div className="relative z-10">
-              <motion.h3
+              <m.h3
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
                 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-3"
               >
                 {services[current].title}
-              </motion.h3>
-              <motion.p
+              </m.h3>
+              <m.p
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}
                 className="text-base md:text-lg lg:text-xl text-white/60 leading-relaxed mb-6 lg:mb-8"
               >
                 {services[current].description}
-              </motion.p>
+              </m.p>
 
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 }}
@@ -297,13 +298,13 @@ export default function ServiceSection() {
                   Explore
                   <ArrowRight className="w-4 h-4 lg:w-5 lg:h-5 group-hover:translate-x-1 transition-transform" />
                 </Link>
-              </motion.div>
+              </m.div>
             </div>
 
             {/* Background Accents */}
             <div className="absolute -top-32 -right-32 w-56 h-56 bg-[#c42b47]/20 blur-[100px] rounded-full pointer-events-none" />
             <div className="absolute -bottom-32 -left-32 w-56 h-56 bg-[#d3325c]/10 blur-[100px] rounded-full pointer-events-none" />
-          </motion.div>
+          </m.div>
         </AnimatePresence>
       </div>
 

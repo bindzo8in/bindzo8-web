@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useRef } from "react";
 import { ArrowRight } from "lucide-react";
-import { motion } from "motion/react";
+import * as m from "motion/react-m";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import Image from "next/image";
@@ -144,7 +144,7 @@ return (
             <div className="flex justify-center lg:justify-start">
               <button className="flex items-center gap-3 rounded-full bg-[#ef832d] px-6 py-3 text-[15px] font-semibold text-black transition hover:bg-[#ff973f] sm:px-8 sm:text-[16px]">
                 Start Your Career
-                <motion.div
+                <m.div
                   animate={{ x: ["0%", "50%", "0%"] }}
                   transition={{
                     duration: 1.5,
@@ -153,7 +153,7 @@ return (
                   }}
                 >
                   <ArrowRight size={22} />
-                </motion.div>
+                </m.div>
               </button>
             </div>
           </div>

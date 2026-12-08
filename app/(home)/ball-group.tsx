@@ -1,6 +1,6 @@
 import * as React from "react"
 import { SVGProps } from "react"
-import { motion } from "motion/react"
+import * as m from "motion/react-m"
 
 const sharedTransition = {
   duration: 6,
@@ -62,7 +62,7 @@ const BallGroup = (props: SVGProps<SVGSVGElement>) => (
   <g id="ball_group">
 
       {/* ball_3 — small: (0,0) → (−111, 0) → (−158, +205) → back */}
-      <motion.g
+      <m.g
         animate={{ x: [0, -111, -158, 0], y: [0, 0, 205, 0] }}
         transition={sharedTransition}
       >
@@ -72,10 +72,10 @@ const BallGroup = (props: SVGProps<SVGSVGElement>) => (
           x={149} y={29} width={52} height={54}
           fill="url(#pattern0_1384_2182)"
         />
-      </motion.g>
+      </m.g>
 
       {/* ball_2 — medium: (0,0) → (−47, −1) → (−69, +114) → back */}
-      <motion.g
+      <m.g
         animate={{ x: [0, -47, -69, 0], y: [0, -1, 114, 0] }}
         transition={sharedTransition}
       >
@@ -85,10 +85,10 @@ const BallGroup = (props: SVGProps<SVGSVGElement>) => (
           x={92} y={45} width={83} height={79}
           fill="url(#pattern1_1384_2182)"
         />
-      </motion.g>
+      </m.g>
 
       {/* ball_1 — large: (0,0) → (+42, −1) → (+42, −1) → back */}
-      <motion.g
+      <m.g
         animate={{ x: [0, 42, 42, 0], y: [0, -1, -1, 0] }}
         transition={sharedTransition}
       >
@@ -98,7 +98,7 @@ const BallGroup = (props: SVGProps<SVGSVGElement>) => (
           x={32} y={74} width={92} height={99}
           fill="url(#pattern2_1384_2182)"
         />
-      </motion.g>
+      </m.g>
 
     </g>
     <defs>

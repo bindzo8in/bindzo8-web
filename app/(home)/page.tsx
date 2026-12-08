@@ -2,6 +2,7 @@ import dynamicLoader from "next/dynamic";
 import HomeHeroSection from "@/components/home/hero-section";
 import { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
+import { Suspense } from "react";
 
 const ClientsSection = dynamicLoader(() => import("@/components/home/clients-section"), { ssr: true });
 const FAQSection = dynamicLoader(() => import("@/components/home/faq-section"), { ssr: true });
@@ -107,25 +108,39 @@ const getFeaturedWorks = async () => {
   });
 };
 
+async function HomeFeaturedWorkSection() {
+  const features = await getFeaturedWorks();
+  return <FeaturedWork items={features} />;
+}
 
+async function HomeTestimonialSection() {
+  const testimonials = await getTestimonials();
+  return <TestimonialSection testimonials={testimonials} />;
+}
 
-const Page = async () => {
-  const [teams, testimonials, features] = await Promise.all([
-    getTeamMembers(),
-    getTestimonials(),
-    getFeaturedWorks()
-  ]);
+async function HomeTeamSection() {
+  const teams = await getTeamMembers();
+  return <TeamSection teams={teams} />;
+}
+
+const Page = () => {
   return (
       <main className="home-page">
         <HomeHeroSection />
         <ServiceSection />
         {/* <PortfolioSection /> */}
-        <FeaturedWork items={features} />
+        <Suspense fallback={null}>
+          <HomeFeaturedWorkSection />
+        </Suspense>
         <ClientsSection />
-        <TestimonialSection testimonials={testimonials} />
+        <Suspense fallback={null}>
+          <HomeTestimonialSection />
+        </Suspense>
         <PartnersSection />
         {/* <CTASection /> */}
-        <TeamSection teams={teams} />
+        <Suspense fallback={null}>
+          <HomeTeamSection />
+        </Suspense>
         <FAQSection />
       </main>
   );

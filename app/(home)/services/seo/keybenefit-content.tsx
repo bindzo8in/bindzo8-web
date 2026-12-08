@@ -7,7 +7,8 @@ import { useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { AnimatePresence, motion } from "motion/react";
+import * as m from "motion/react-m";
+import { AnimatePresence } from "motion/react";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -120,7 +121,7 @@ const KeybenefitContent = () => {
         </div>
         {/* Content */}
         <AnimatePresence mode="wait">
-          <motion.div
+          <m.div
             key={selectedSlide.title}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -137,7 +138,7 @@ const KeybenefitContent = () => {
             <figure className="relative h-40 w-40 mt-2">
               <Image src={selectedSlide.media} alt={selectedSlide.title} fill className="object-contain" />
             </figure>
-          </motion.div>
+          </m.div>
         </AnimatePresence>
       </div>
 
@@ -170,7 +171,7 @@ const KeybenefitContent = () => {
         {/* content section */}
         <section className="flex min-w-[650px] flex-col items-center justify-center gap-4 p-8 text-white">
           <AnimatePresence mode="wait">
-            <motion.div
+            <m.div
               key={selectedSlide.title}
               initial={{ opacity: 0, y: 25 }}
               animate={{ opacity: 1, y: 0 }}
@@ -198,7 +199,7 @@ const KeybenefitContent = () => {
                   className="object-contain"
                 />
               </figure>
-            </motion.div>
+            </m.div>
           </AnimatePresence>
         </section>
       </div>

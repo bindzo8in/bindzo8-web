@@ -1,6 +1,6 @@
 import * as React from "react"
 import { SVGProps } from "react"
-import { motion } from "motion/react"
+import * as m from "motion/react-m"
 
 const HeroRight = (props: SVGProps<SVGSVGElement>) => (
 //   <svg
@@ -61,7 +61,7 @@ const HeroRight = (props: SVGProps<SVGSVGElement>) => (
     <g id="hero_right">
 
       {/* Layer 1 — bg_1: fade in */}
-      <motion.g
+      <m.g
         id="bg_1"
         filter="url(#filter0_d_1372_2173)"
         initial={{ opacity: 0 }}
@@ -72,10 +72,10 @@ const HeroRight = (props: SVGProps<SVGSVGElement>) => (
           d="M487.344 203C428.844 278.5 542.634 441.5 317.844 475C93.0541 508.5 -38.6558 339 51.8441 272C142.344 205 57.8443 150.5 116.844 63C175.844 -24.5 545.844 127.5 487.344 203Z"
           fill="#FFE8E8"
         />
-      </motion.g>
+      </m.g>
 
       {/* Layer 2 — bg_2: from top */}
-      <motion.g
+      <m.g
         id="bg_2"
         filter="url(#filter1_d_1372_2173)"
         initial={{ y: -100, opacity: 0 }}
@@ -86,10 +86,10 @@ const HeroRight = (props: SVGProps<SVGSVGElement>) => (
           d="M444.476 274.098C385.976 349.599 415.976 427.598 280.976 452.098C145.976 476.598 12.4758 377.098 70.9759 323.098C129.476 269.098 131.476 195.098 190.476 107.598C249.475 20.0984 502.976 198.598 444.476 274.098Z"
           fill="#FFD0D1"
         />
-      </motion.g>
+      </m.g>
 
       {/* Layer 3 — bg_3: from left */}
-      <motion.g
+      <m.g
         id="bg_3"
         filter="url(#filter2_d_1372_2173)"
         initial={{ x: -100, opacity: 0 }}
@@ -100,10 +100,10 @@ const HeroRight = (props: SVGProps<SVGSVGElement>) => (
           d="M382.947 335.547C324.447 411.047 215.947 347.547 195.947 409.547C175.947 471.547 60.5785 297.646 148.447 258.547C236.315 219.449 214.447 250.547 273.447 163.047C332.446 75.5473 441.447 260.047 382.947 335.547Z"
           fill="#FF7477"
         />
-      </motion.g>
+      </m.g>
 
       {/* Layer 4 — charactor: from bottom */}
-      <motion.g
+      <m.g
         initial={{ y: 100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8, delay: 0.6, ease: "easeOut" }}
@@ -116,10 +116,10 @@ const HeroRight = (props: SVGProps<SVGSVGElement>) => (
           height={301}
           fill="url(#pattern0_1372_2173)"
         />
-      </motion.g>
+      </m.g>
 
       {/* Layer 5 — pencil: fade in (keep SVG rotate transform on the rect, not on motion wrapper) */}
-      <motion.g
+      <m.g
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8, delay: 0.8, ease: "easeInOut" }}
@@ -133,7 +133,7 @@ const HeroRight = (props: SVGProps<SVGSVGElement>) => (
           transform="rotate(-56.3573 424.844 197.573)"
           fill="url(#pattern1_1372_2173)"
         />
-      </motion.g>
+      </m.g>
 
     </g>
     <defs>

@@ -1,7 +1,8 @@
 "use client"
 
 import { ArrowRight } from "lucide-react"
-import { motion, useMotionValue, useTransform, animate } from "motion/react"
+import * as m from "motion/react-m"
+import { useMotionValue, useTransform, animate } from "motion/react"
 import { useState, useEffect, useRef, useLayoutEffect } from "react"
 import { useRouter } from "next/navigation"
 
@@ -64,27 +65,27 @@ export default function SlideButton() {
   }
 
   return (
-    <motion.div
+    <m.div
       ref={containerRef}
       className="relative w-full max-w-[300px] min-w-[200px] h-[56px] rounded-full flex items-center cursor-pointer select-none overflow-hidden touch-none"
       style={{ backgroundColor }}
       onClick={isCompleted ? handleReset : undefined}
     >
-      <motion.span
+      <m.span
         className="absolute inset-0 flex items-center justify-center text-white font-bold pointer-events-none text-[10px] uppercase tracking-tight sm:tracking-wider px-12 sm:px-0 sm:pl-12"
         style={{ opacity: slideOpacity }}
       >
         Slide to explore
-      </motion.span>
+      </m.span>
 
-      <motion.span
+      <m.span
         className="absolute inset-0 flex items-center justify-center text-white font-bold pointer-events-none text-[10px] uppercase tracking-tight sm:tracking-wider"
         style={{ opacity: exploreOpacity }}
       >
         Explore
-      </motion.span>
+      </m.span>
 
-      <motion.div
+      <m.div
         className="absolute left-[6px] w-[44px] h-[44px] rounded-full bg-white flex items-center justify-center z-10 cursor-grab active:cursor-grabbing shadow-lg"
         style={{ x }}
         drag="x"
@@ -94,7 +95,7 @@ export default function SlideButton() {
         onDragEnd={handleDragEnd}
       >
         <ArrowRight className="text-[#d3325c] w-6 h-6" />
-      </motion.div>
-    </motion.div>
+      </m.div>
+    </m.div>
   )
 }

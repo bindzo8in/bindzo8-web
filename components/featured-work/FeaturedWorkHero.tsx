@@ -45,8 +45,14 @@ export default function FeaturedWorkHero() {
             font-semibold
             italic
             tracking-[-0.02em]
+            bg-gradient-to-br
+            from-[#E7325C]
+            to-[#EF8030]
+            bg-clip-text
             text-transparent
-            [-webkit-text-stroke:1.4px_rgba(242,239,233,0.35)]
+            [-webkit-text-stroke:0px]
+            md:bg-none
+            md:[-webkit-text-stroke:1.4px_rgba(242,239,233,0.35)]
           "
         >
           Selected
@@ -56,6 +62,8 @@ export default function FeaturedWorkHero() {
           aria-hidden="true"
           className="
             hero-fill
+            hidden
+            md:block
             absolute
             left-0
             top-0
@@ -89,8 +97,14 @@ export default function FeaturedWorkHero() {
             font-semibold
             italic
             tracking-[-0.02em]
+            bg-gradient-to-br
+            from-[#E7325C]
+            to-[#EF8030]
+            bg-clip-text
             text-transparent
-            [-webkit-text-stroke:1.4px_rgba(242,239,233,0.35)]
+            [-webkit-text-stroke:0px]
+            md:bg-none
+            md:[-webkit-text-stroke:1.4px_rgba(242,239,233,0.35)]
           "
         >
           Work.
@@ -100,6 +114,8 @@ export default function FeaturedWorkHero() {
           aria-hidden="true"
           className="
             hero-fill
+            hidden
+            md:block
             absolute
             right-0
             top-0

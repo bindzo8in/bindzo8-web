@@ -38,6 +38,7 @@ export default function AnimatedHomeSection({
     const desktop = window.matchMedia("(min-width: 768px)");
     let cancelled = false;
     let loading = false;
+    let observer: IntersectionObserver | undefined;
 
     const loadAnimations = async () => {
       if (!desktop.matches || loading) return;
@@ -57,19 +58,44 @@ export default function AnimatedHomeSection({
       }
     };
 
+    const observeSection = () => {
+      if (!desktop.matches) return;
+
+      const section = sectionRef.current;
+      if (!section || !("IntersectionObserver" in window)) {
+        void loadAnimations();
+        return;
+      }
+
+      observer?.disconnect();
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) return;
+          observer?.disconnect();
+          observer = undefined;
+          void loadAnimations();
+        },
+        { rootMargin: "400px 0px" },
+      );
+      observer.observe(section);
+    };
+
     const handleBreakpointChange = () => {
       if (desktop.matches) {
-        void loadAnimations();
+        observeSection();
       } else {
+        observer?.disconnect();
+        observer = undefined;
         setDesktopAnimations(null);
       }
     };
 
     desktop.addEventListener("change", handleBreakpointChange);
-    void loadAnimations();
+    observeSection();
 
     return () => {
       cancelled = true;
+      observer?.disconnect();
       desktop.removeEventListener("change", handleBreakpointChange);
     };
   }, []);
