@@ -11,8 +11,13 @@ permissions:
   contents: read
   packages: write
 
+concurrency:
+  group: bindzo8-production-deploy
+  cancel-in-progress: false
+
 jobs:
   build-and-push:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
     steps:
@@ -81,7 +86,18 @@ jobs:
             NEXT_PUBLIC_TWITTER_HANDLE=${{ secrets.NEXT_PUBLIC_TWITTER_HANDLE }}
             NEXT_PUBLIC_GA_ID=${{ secrets.NEXT_PUBLIC_GA_ID }}
 
+      - name: Build and push Prisma migration image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          target: migrator
+          push: true
+          tags: ghcr.io/${{ github.repository }}:migrator
+          cache-from: type=gha,scope=migrator
+          cache-to: type=gha,mode=max,scope=migrator
+
   deploy:
+    if: github.ref == 'refs/heads/main'
     needs: build-and-push
     runs-on: ubuntu-latest
 
@@ -169,6 +185,7 @@ jobs:
 
           GHCR_USERNAME: ${{ secrets.GHCR_USERNAME }}
           GHCR_TOKEN: ${{ secrets.GHCR_TOKEN }}
+          MIGRATOR_IMAGE: ghcr.io/${{ github.repository }}:migrator
 
         with:
           host: ${{ secrets.SERVER_HOST }}
@@ -176,7 +193,7 @@ jobs:
           username: ${{ secrets.SERVER_USER }}
           key: ${{ secrets.SERVER_SSH_KEY }}
 
-          envs: DATABASE_URL, PRISMA_DATABASE_URL, AUTH_TRUST_HOST, AUTH_SECRET, AUTH_URL, ADMIN_EMAIL, ADMIN_PASSWORD, CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET, RESEND_API_KEY, RESEND_FROM_EMAIL, NEXT_PUBLIC_SOCIAL_FACEBOOK, NEXT_PUBLIC_SOCIAL_X, NEXT_PUBLIC_SOCIAL_INSTAGRAM, NEXT_PUBLIC_SOCIAL_GOOGLE, NEXT_PUBLIC_SOCIAL_BEHANCE, NEXT_PUBLIC_EMAIL_1, NEXT_PUBLIC_PHONE, NEXT_PUBLIC_WHATSAPP_NUMBER, NEXT_PUBLIC_PHONE_LABEL, NEXT_PUBLIC_LOCATION, NEXT_PUBLIC_SITE_URL, NEXT_PUBLIC_COMPANY_NAME, NEXT_PUBLIC_TWITTER_HANDLE, NEXT_PUBLIC_GA_ID,GHCR_USERNAME,GHCR_TOKEN
+          envs: DATABASE_URL, PRISMA_DATABASE_URL, AUTH_TRUST_HOST, AUTH_SECRET, AUTH_URL, ADMIN_EMAIL, ADMIN_PASSWORD, CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET, RESEND_API_KEY, RESEND_FROM_EMAIL, NEXT_PUBLIC_SOCIAL_FACEBOOK, NEXT_PUBLIC_SOCIAL_X, NEXT_PUBLIC_SOCIAL_INSTAGRAM, NEXT_PUBLIC_SOCIAL_GOOGLE, NEXT_PUBLIC_SOCIAL_BEHANCE, NEXT_PUBLIC_EMAIL_1, NEXT_PUBLIC_PHONE, NEXT_PUBLIC_WHATSAPP_NUMBER, NEXT_PUBLIC_PHONE_LABEL, NEXT_PUBLIC_LOCATION, NEXT_PUBLIC_SITE_URL, NEXT_PUBLIC_COMPANY_NAME, NEXT_PUBLIC_TWITTER_HANDLE, NEXT_PUBLIC_GA_ID,GHCR_USERNAME,GHCR_TOKEN,MIGRATOR_IMAGE
 
           script: |
             set -e
@@ -184,6 +201,8 @@ jobs:
             mkdir -p "$HOME/apps/bindzo8-web"
 
             cd "$HOME/apps/bindzo8-web"
+
+            umask 077
 
             echo "Logging into GHCR..."
 
@@ -222,17 +241,59 @@ jobs:
             NEXT_PUBLIC_GA_ID=$NEXT_PUBLIC_GA_ID
             EOF
 
+            chmod 600 .env
+
             echo "Pulling latest Docker image..."
 
             docker compose pull
+
+            echo "Pulling Prisma migration image..."
+
+            docker pull "$MIGRATOR_IMAGE"
+
+            echo "Running Prisma migrations..."
+
+            docker run --rm \
+              --network web_network \
+              --env-file .env \
+              "$MIGRATOR_IMAGE"
 
             echo "Starting application..."
 
             docker compose up -d
 
-            echo "Running Prisma migrations..."
+            echo "Waiting for application health..."
 
-            docker compose exec -T web prisma migrate deploy
+            for attempt in $(seq 1 24); do
+              container_state=$(docker inspect --format='{{.State.Status}}' bindzo8-web)
+
+              if [ "$container_state" != "running" ]; then
+                echo "Application container is not running (state: $container_state)." >&2
+                docker compose logs --tail=100 web
+                exit 1
+              fi
+
+              health_status=$(docker inspect --format='{{.State.Health.Status}}' bindzo8-web)
+
+              if [ "$health_status" = "healthy" ]; then
+                echo "Application is healthy."
+                break
+              fi
+
+              if [ "$health_status" = "unhealthy" ]; then
+                echo "Application health check failed." >&2
+                docker compose logs --tail=100 web
+                exit 1
+              fi
+
+              if [ "$attempt" -eq 24 ]; then
+                echo "Application did not become healthy within 120 seconds." >&2
+                docker compose logs --tail=100 web
+                exit 1
+              fi
+
+              sleep 5
+            done
 
             echo "Cleaning old Docker images..."
 
