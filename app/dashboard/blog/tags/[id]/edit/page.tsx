@@ -6,9 +6,14 @@ export const metadata = {
   title: "Admin | Edit Tag",
 }
 
-export default async function AdminEditTagPage({ params }: { params: { id: string } }) {
+export default async function AdminEditTagPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
   const tag = await prisma.blogTag.findUnique({
-    where: { id: params.id },
+    where: { id },
   })
 
   if (!tag) {

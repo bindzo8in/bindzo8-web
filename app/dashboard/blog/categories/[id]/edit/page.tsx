@@ -6,9 +6,14 @@ export const metadata = {
   title: "Admin | Edit Category",
 }
 
-export default async function AdminEditCategoryPage({ params }: { params: { id: string } }) {
+export default async function AdminEditCategoryPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
   const category = await prisma.blogCategory.findUnique({
-    where: { id: params.id },
+    where: { id },
   })
 
   if (!category) {

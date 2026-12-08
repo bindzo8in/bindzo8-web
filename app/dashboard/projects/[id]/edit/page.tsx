@@ -2,7 +2,11 @@ import { ProjectForm } from "@/components/dashboard/projects/project-form";
 import { prisma } from "@/lib/prisma";
 import { notFound } from "next/navigation";
 
-export default async function EditProjectPage({ params }: { params: { id: string } }) {
+export default async function EditProjectPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
   const { id } = await params;
   
   const [project, services] = await Promise.all([
