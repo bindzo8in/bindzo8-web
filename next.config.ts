@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  experimental: {
+    agentUpgrade: "latest",
+  },
   images: {
     remotePatterns: [
       {
@@ -60,17 +63,7 @@ const nextConfig: NextConfig = {
     return config;
   },
 
-  async redirects() {
-    return [
-      {
-        source: '/who-we-are',
-        destination: '/about',
-        permanent: true,
-      },
-    ]
-  },
   output: "standalone",
-  allowedDevOrigins: ["192.168.1.3"]
 };
 
 export default nextConfig;
