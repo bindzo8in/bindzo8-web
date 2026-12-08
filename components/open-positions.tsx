@@ -3,41 +3,59 @@ import { Card } from '@/components/ui/card';
 
 const openPositions = [
   {
+    title: 'Business Development Manager',
+    description: "We're seeking a talented business development manager to be a part of our creative team.",
+    salary: 'Full-time',
+    status: 'Not Disclosed',
+  },
+  {
+    title: 'Marketing Executive',
+    description: "We're seeking a talented marketing executive to be a part of our creative team.",
+    salary: 'Full-time',
+    status: 'Not Disclosed',
+  },
+  {
+    title: 'Video Editor',
+    description: "We're seeking a talented video editor to be a part of our creative team.",
+    salary: 'Full-time',
+    status: 'Not Disclosed',
+  },
+  {
     title: 'UI & UX Designer',
-    description: "We're seeking a talented junior UI/UX Designer to be a part of our creative team.",
+    description: "We're seeking a talented UI/UX Designer to be a part of our creative team.",
     salary: 'Full-time',
     status: 'Not Disclosed',
   },
   {
     title: 'Web Developer',
-    description: "We're seeking a talented junior UI/UX Designer to be a part of our creative team.",
+    description: "We're seeking a talented web developer to be a part of our creative team.",
     salary: 'Full-time',
     status: 'Not Disclosed',
   },
   {
-    title: 'Mobile App Developer - iOS',
-    description: "We're seeking a talented junior UI/UX Designer to be a part of our creative team.",
+    title: 'Mobile App Developer - iOS & Android',
+    description: "We're seeking a talented mobile app developer to be a part of our creative team.",
     salary: 'Full-time',
     status: 'Not Disclosed',
   },
   {
-    title: 'Digital Marketing',
-    description: "We're seeking a talented junior UI/UX Designer to be a part of our creative team.",
+    title: 'Digital Marketing Specialist',
+    description: "We're seeking a talented digital marketing specialist to be a part of our creative team.",
     salary: 'Full-time',
     status: 'Not Disclosed',
   },
   {
-    title: 'React',
-    description: "We're seeking a talented junior UI/UX Designer to be a part of our creative team.",
+    title: 'Graphic Designer',
+    description: "We're seeking a talented graphic designer to be a part of our creative team.",
     salary: 'Full-time',
     status: 'Not Disclosed',
   },
   {
-    title: 'Graphic',
-    description: "We're seeking a talented junior UI/UX Designer to be a part of our creative team.",
+    title: 'SEO Specialist',
+    description: "We're seeking a talented SEO specialist to be a part of our creative team.",
     salary: 'Full-time',
     status: 'Not Disclosed',
-  },
+  }
 ];
 
 export function OpenPositions() {
