@@ -194,7 +194,7 @@ jobs:
           envs: DATABASE_URL, PRISMA_DATABASE_URL, AUTH_TRUST_HOST, AUTH_SECRET, AUTH_URL, ADMIN_EMAIL, ADMIN_PASSWORD, CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET, RESEND_API_KEY, RESEND_FROM_EMAIL, NEXT_PUBLIC_SOCIAL_FACEBOOK, NEXT_PUBLIC_SOCIAL_INSTAGRAM, NEXT_PUBLIC_SOCIAL_GOOGLE, NEXT_PUBLIC_SOCIAL_BEHANCE, NEXT_PUBLIC_EMAIL_1, NEXT_PUBLIC_PHONE, NEXT_PUBLIC_WHATSAPP_NUMBER, NEXT_PUBLIC_PHONE_LABEL, NEXT_PUBLIC_LOCATION, NEXT_PUBLIC_SITE_URL, NEXT_PUBLIC_COMPANY_NAME, NEXT_PUBLIC_TWITTER_HANDLE, NEXT_PUBLIC_GA_ID,GHCR_USERNAME,GHCR_TOKEN,MIGRATOR_IMAGE
 
           script: |
-            set -e
+            set -eu
 
             mkdir -p "$HOME/apps/bindzo8-web"
 
@@ -244,6 +244,18 @@ jobs:
 
             docker compose pull
 
+            cleanup_migrator_image() {
+              status=$?
+              trap - EXIT
+
+              if docker image inspect "$MIGRATOR_IMAGE" >/dev/null 2>&1; then
+                docker image rm "$MIGRATOR_IMAGE" || status=$?
+              fi
+
+              exit "$status"
+            }
+            trap cleanup_migrator_image EXIT
+
             echo "Pulling Prisma migration image..."
 
             docker pull "$MIGRATOR_IMAGE"
@@ -254,6 +266,11 @@ jobs:
               --network web_network \
               --env-file .env \
               "$MIGRATOR_IMAGE"
+
+            echo "Removing Prisma migration image..."
+
+            docker image rm "$MIGRATOR_IMAGE"
+            trap - EXIT
 
             echo "Starting application..."
 
