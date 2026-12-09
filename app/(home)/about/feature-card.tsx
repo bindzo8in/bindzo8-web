@@ -28,7 +28,7 @@ export function FeatureCard({ title, description, image, index = 0 }: FeatureCar
                     src={image}
                     alt={title}
                     fill
-                    sizes="128px"
+                    sizes="(min-width: 768px) 128px, 96px"
                     className="object-contain p-4 md:p-6 filter grayscale invert opacity-70 group-hover:filter-none group-hover:opacity-100 transition-all duration-500 group-hover:scale-110"
                 />
             </div>

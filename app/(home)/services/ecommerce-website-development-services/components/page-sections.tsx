@@ -361,6 +361,7 @@ function CommerceMockup() {
                     : "(max-width: 640px) 52vw, 320px"
                 }
                 preload={project.featured}
+                fetchPriority={project.featured ? "high" : undefined}
                 className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
               />
             </div>

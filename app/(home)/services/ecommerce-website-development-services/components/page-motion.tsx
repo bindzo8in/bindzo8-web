@@ -1,11 +1,7 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
-
-gsap.registerPlugin(useGSAP, ScrollTrigger);
+import { useDesktopGsap } from "@/components/use-desktop-gsap";
 
 type EcommercePageMotionProps = {
   children: ReactNode;
@@ -16,8 +12,8 @@ export default function EcommercePageMotion({
 }: EcommercePageMotionProps) {
   const pageRef = useRef<HTMLDivElement>(null);
 
-  useGSAP(
-    () => {
+  useDesktopGsap(
+    (gsap) => {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
       const page = pageRef.current;
@@ -76,7 +72,7 @@ export default function EcommercePageMotion({
         );
       });
     },
-    { scope: pageRef },
+    pageRef,
   );
 
   return <div ref={pageRef}>{children}</div>;

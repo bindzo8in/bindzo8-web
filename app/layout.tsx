@@ -8,7 +8,6 @@ import LazyChatbot from "@/components/lazy-chatbot";
 import JsonLd from "@/components/seo/JsonLd";
 import { getOrganizationSchema, getLocalBusinessSchema, getWebSiteSchema } from "@/components/seo/Schemas";
 import Script from "next/script";
-import { GoogleAnalytics } from '@next/third-parties/google'
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -136,8 +135,22 @@ export default function RootLayout({
         <LazyQuoteModal />
         <LazyChatbot />
         <Toaster expand richColors position="top-right" />
+        {process.env.NEXT_PUBLIC_GA_ID && (
+          <>
+            <Script id="google-analytics-init" strategy="lazyOnload">
+              {`window.dataLayer = window.dataLayer || [];
+                function gtag(){window.dataLayer.push(arguments);}
+                gtag('js', new Date());
+                gtag('config', ${JSON.stringify(process.env.NEXT_PUBLIC_GA_ID)});`}
+            </Script>
+            <Script
+              id="google-analytics"
+              src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(process.env.NEXT_PUBLIC_GA_ID)}`}
+              strategy="lazyOnload"
+            />
+          </>
+        )}
       </body>
-      {process.env.NEXT_PUBLIC_GA_ID && <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />}
     </html>
   );
 }

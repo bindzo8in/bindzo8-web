@@ -198,7 +198,7 @@ export default function TestimonialSection({
                   text-[10px]
                   uppercase
                   tracking-[0.25em]
-                  text-white/20
+                  text-white/70
                 "
               >
                 {String(index + 1).padStart(2, "0")}
@@ -230,7 +230,7 @@ export default function TestimonialSection({
                     <p className="text-sm font-semibold tracking-wide text-white">
                       {testimonial.author}
                     </p>
-                    <p className="testimonial-meta mt-1 text-xs text-white/40">
+                    <p className="testimonial-meta mt-1 text-xs text-white/70">
                       {testimonial.position}
                       {testimonial.position && ` — ${testimonial.position}`}
                     </p>
