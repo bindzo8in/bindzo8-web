@@ -85,7 +85,7 @@ export default function PartnersSection() {
                                 text-black
                             "
             >
-              Partners we put
+              Partners we put{" "}
               <br />
               our trust{" "}
               <span

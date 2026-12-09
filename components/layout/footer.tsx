@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef } from "react";
+import { Fragment, useRef } from "react";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useDesktopGsap } from "@/components/use-desktop-gsap";
@@ -555,11 +555,11 @@ export default function Footer() {
             "
           >
             {headline.map((line, lineIndex) => (
-              <span key={lineIndex} className="flex flex-wrap gap-x-6">
+              <span key={lineIndex} className="block">
                 {line.map((word, wordIndex) => (
-                  <span
-                    key={wordIndex}
-                    className="
+                  <Fragment key={wordIndex}>
+                    <span
+                      className="
                       footer-word
                       inline-block
                       overflow-hidden
@@ -568,9 +568,9 @@ export default function Footer() {
                       -mb-[0.15em]
                       leading-[0.85]
                     "
-                  >
-                    <span
-                      className={`
+                    >
+                      <span
+                        className={`
                         footer-word-inner
                         inline-block
                         text-[clamp(3.6rem,11vw,10.5rem)]
@@ -580,11 +580,14 @@ export default function Footer() {
                             : "text-white"
                         }
                       `}
-                    >
-                      {word}
+                      >
+                        {word}
+                      </span>
                     </span>
-                  </span>
+                    {wordIndex < line.length - 1 ? " " : null}
+                  </Fragment>
                 ))}
+                {lineIndex < headline.length - 1 ? " " : null}
               </span>
             ))}
           </h2>
@@ -760,7 +763,6 @@ export default function Footer() {
             <Image
               src={Logo}
               alt="Bindzo 8"
-              priority={false}
               className="h-14 w-auto object-contain md:h-20"
             />
 
@@ -911,7 +913,18 @@ export default function Footer() {
                           href={`mailto:${email}`}
                           className="break-all text-sm text-white/65 transition-colors hover:text-white"
                         >
+                          {/* Keep Cloudflare from rewriting this mailto into a crawler-visible 404. */}
+                          <span
+                            dangerouslySetInnerHTML={{
+                              __html: "<!--email_off-->",
+                            }}
+                          />
                           {email}
+                          <span
+                            dangerouslySetInnerHTML={{
+                              __html: "<!--/email_off-->",
+                            }}
+                          />
                         </a>
                       ))}
                   </div>
@@ -1086,8 +1099,7 @@ export default function Footer() {
       >
         <Image
           src={LogoSymbol}
-          alt=""
-          priority={false}
+          alt="bindzo8 logo"
           sizes="(max-width: 768px) 45vw, 30vw"
           className="
             h-auto

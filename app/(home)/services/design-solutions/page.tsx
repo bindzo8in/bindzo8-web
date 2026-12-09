@@ -25,7 +25,16 @@ export const metadata: Metadata = {
     description:
       "Transform your ideas into impossible-to-ignore visuals. From brand identities and packaging to digital creatives, we craft purposeful design solutions.",
     url: "/services/design-solutions",
+    siteName: "Bindzo 8",
     type: "website",
+    images: [
+      {
+        url: "/og-image.jpeg",
+        width: 1200,
+        height: 630,
+        alt: "Bindzo 8 design and creative services",
+      },
+    ],
   },
 };
 

@@ -69,7 +69,7 @@ export default function BrandingLogoDesignsContent() {
         src={`/client_logos_slide/${i + 1}.png`}
         alt={`${logo.name} logo`}
         fill
-        priority={i < 3}
+        preload={i < 3}
         sizes="65px"
         className="object-contain"
       />

@@ -16,6 +16,7 @@ export const metadata: Metadata = {
     description:
       "Plan product photography, commercial video, model shoots, podcast content, and on-location production with Bindzo 8.",
     url: "/services/production",
+    siteName: "Bindzo 8",
     images: [
       {
         url: "/img/services/product-shooting.webp",

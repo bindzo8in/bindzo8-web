@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     title: "Custom CRM Development Services | Bindzo 8",
+    siteName: "Bindzo 8",
     description:
       "Build a custom CRM around your customer workflows, sales process, team, and business systems.",
     url: "/services/crm-development",

@@ -21,16 +21,24 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     openGraph: {
       title: project.title,
       description: project.shortDescription || `Case study for ${project.title}`,
-      url: `${process.env.NEXT_PUBLIC_SITE_URL}/portfolio/${slug}`,
+      url: `/portfolio/${slug}`,
+      siteName: "Bindzo 8",
       type: "article",
-      images: project.featuredMediaUrl ? [
-        {
-          url: project.featuredMediaUrl,
-          width: 1200,
-          height: 630,
-          alt: project.title,
-        }
-      ] : [],
+      images: [
+        project.featuredMediaUrl
+          ? {
+              url: project.featuredMediaUrl,
+              width: 1200,
+              height: 630,
+              alt: project.title,
+            }
+          : {
+              url: "/og-image.jpeg",
+              width: 1200,
+              height: 630,
+              alt: `${project.title} project by Bindzo 8`,
+            },
+      ],
     },
     twitter: {
       card: "summary_large_image",

@@ -682,6 +682,7 @@ export function createServiceMetadata(service: PendingService): Metadata {
       title: service.metadataTitle,
       description: service.description,
       url: path,
+      siteName: "Bindzo 8",
       images: [
         {
           url: service.image,

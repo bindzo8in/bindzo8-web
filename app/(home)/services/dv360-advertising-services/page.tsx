@@ -33,6 +33,15 @@ export const metadata: Metadata = {
     title: pageTitle,
     description: pageDescription,
     url: "/services/dv360-advertising-services",
+    siteName: "Bindzo 8",
+    images: [
+      {
+        url: "/og-image.jpeg",
+        width: 1200,
+        height: 630,
+        alt: "Bindzo 8 DV360 advertising services",
+      },
+    ],
   },
   twitter: {
     card: "summary",

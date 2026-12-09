@@ -1,4 +1,3 @@
-import React from 'react'
 import HeroSection from './hero-section'
 import MotionProvider from '../motion-provider'
 import WeAre from './we-are'

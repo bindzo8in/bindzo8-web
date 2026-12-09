@@ -127,6 +127,7 @@ export default function TeamSection({
           <h2 className="team-mobile-heading text-6xl font-medium leading-[0.9] tracking-[-0.06em]">
             Creative
             <br />
+            {" "}
             Minds
           </h2>
         </div>

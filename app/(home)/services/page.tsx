@@ -27,7 +27,7 @@ export default function Home() {
       <JsonLd data={getFAQSchema(faqs)} />
       {/* Mobile-only ServicesSection (appears first) */}
       <div className="w-full lg:hidden order-1">
-        <ServicesSection />
+        <ServicesSection headingLevel="h1" />
       </div>
 
       {/* Sidebar (appears second on mobile, first on desktop) */}
@@ -37,7 +37,7 @@ export default function Home() {
       <div className="flex-1 w-full min-w-0 bg-[#0b0b0c] order-3 lg:order-none">
         {/* Desktop-only ServicesSection */}
         <div className="hidden lg:block">
-          <ServicesSection />
+          <ServicesSection headingLevel="h2" />
         </div>
         <WebCreateSection />
         <FAQSection />

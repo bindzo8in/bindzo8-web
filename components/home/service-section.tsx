@@ -781,7 +781,7 @@ function DesktopServiceSection() {
               >
                 <Image
                   src={item.src}
-                  alt=""
+                  alt={`${item.title} services by Bindzo 8`}
                   fill
                   loading="lazy"
                   fetchPriority="low"
@@ -789,7 +789,7 @@ function DesktopServiceSection() {
                                         object-cover
                                         object-center
                                     "
-                  sizes="40vw"
+                  sizes="(min-width: 1536px) 512px, (min-width: 1024px) 40vw, 1px"
                 />
 
                 <div

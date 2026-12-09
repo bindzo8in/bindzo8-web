@@ -80,15 +80,20 @@ const services = [
   },
 ];
 
-export default function ServicesSection() {
+export default function ServicesSection({
+  headingLevel,
+}: {
+  headingLevel: "h1" | "h2";
+}) {
   const router = useRouter();
+  const Heading = headingLevel;
 
   return (
     <section className="px-4 sm:px-8 pt-12 md:pt-20 pb-16 bg-transparent min-h-screen">
       {/* Heading */}
-      <h1 className="text-center text-[clamp(2.2rem,4vw,3.2rem)] font-bold text-[#EF8030] mb-12 tracking-tight">
+      <Heading className="text-center text-[clamp(2.2rem,4vw,3.2rem)] font-bold text-[#EF8030] mb-12 tracking-tight">
         Our Services
-      </h1>
+      </Heading>
 
       {/* Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 max-w-[1100px] mx-auto">

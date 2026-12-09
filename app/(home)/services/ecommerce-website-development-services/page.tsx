@@ -23,6 +23,7 @@ export const metadata: Metadata = {
     title: pageTitle,
     description: pageDescription,
     url: "/services/ecommerce-website-development-services",
+    siteName: "Bindzo 8",
     images: [
       {
         url: "/images/ecommerce/yassh-organics.webp",

@@ -1,5 +1,3 @@
-import React from 'react'
-
 function WeAre() {
   return (
     <section className="relative w-full min-h-[400px] md:min-h-[500px] flex items-center justify-center bg-[#0b0b0c] text-[#f2efe9] overflow-hidden font-inter py-16 md:py-24 border-y border-[rgba(242,239,233,0.05)]">
@@ -15,8 +13,8 @@ function WeAre() {
           We are
         </p>
 
-        <h2 className="text-3xl md:text-6xl lg:text-7xl font-[var(--font-fraunces)] font-bold mb-6 tracking-tight leading-tight">
-          Bindzo 8 <span className='hidden sm:inline'>Private Limited</span><span className='sm:hidden inline'>Pvt. Ltd.</span>
+        <h2 className="text-[clamp(1.25rem,5vw,3rem)] md:text-5xl lg:text-7xl font-[var(--font-fraunces)] font-bold mb-6 tracking-tight leading-tight">
+          Bindzo 8 Private Limited
         </h2>
 
         <div className="flex items-center justify-center gap-4 mb-8">

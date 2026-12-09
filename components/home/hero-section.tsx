@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Fragment } from "react";
 
 const HEADING_WORDS = ["Crafting", "Digital", "Excellence"];
 
@@ -91,8 +92,8 @@ export default function HomeHeroSection() {
             "
           >
             {HEADING_WORDS.map((word, wordIndex) => (
+              <Fragment key={word}>
               <span
-                key={word}
                 className="
                   relative
                   inline-block
@@ -117,6 +118,8 @@ export default function HomeHeroSection() {
                   {word}
                 </span>
               </span>
+              {wordIndex < HEADING_WORDS.length - 1 ? " " : null}
+              </Fragment>
             ))}
           </span>
         </h1>

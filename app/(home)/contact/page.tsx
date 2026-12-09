@@ -1,4 +1,3 @@
-import React from "react";
 import ContactForm from "./form";
 import { Metadata } from "next";
 

@@ -66,7 +66,7 @@ export default function PackageDesignsContent() {
                   src={item.src}
                   alt={item.name}
                   fill
-                  priority={i < 3}
+                  preload={i < 3}
                   sizes="430px"
                   className="object-contain"
                 />

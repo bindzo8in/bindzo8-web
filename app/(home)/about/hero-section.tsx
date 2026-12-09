@@ -1,7 +1,5 @@
 "use client"
-import { Button } from '@/components/ui/button'
-import Image from 'next/image'
-import React, { useState } from 'react'
+import { useState } from 'react'
 import * as m from "motion/react-m"
 import { AnimatePresence } from "motion/react"
 

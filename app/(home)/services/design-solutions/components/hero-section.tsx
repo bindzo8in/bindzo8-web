@@ -317,7 +317,7 @@ export const HeroSection = () => {
                       fill
                       className="object-contain"
                       sizes="(max-width: 768px) 75px, 115px"
-                      priority={index < 4}
+                      preload={index < 4}
                     />
                   </div>
                 </div>

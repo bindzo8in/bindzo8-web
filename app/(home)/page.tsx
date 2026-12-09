@@ -1,6 +1,7 @@
 import dynamicLoader from "next/dynamic";
 import HomeHeroSection from "@/components/home/hero-section";
 import { Metadata } from "next";
+import { unstable_cache } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { Suspense } from "react";
 
@@ -36,6 +37,14 @@ export const metadata: Metadata = {
     url: "/",
     siteName: "Bindzo 8",
     type: "website",
+    images: [
+      {
+        url: "/og-image.jpeg",
+        width: 1200,
+        height: 630,
+        alt: "Bindzo 8",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
@@ -45,8 +54,8 @@ export const metadata: Metadata = {
   },
 };
 
-const getTeamMembers = async () => {
-  return await prisma.teamMember.findMany({
+const getTeamMembers = unstable_cache(async () => {
+  return prisma.teamMember.findMany({
     select: {
       id: true,
       name: true,
@@ -57,9 +66,10 @@ const getTeamMembers = async () => {
       dateOfJoining: "asc",
     },
   });
-};
-const getTestimonials = async () => {
-  return await prisma.testimonial.findMany({
+}, ["homepage-team-members"], { revalidate: 300 });
+
+const getTestimonials = unstable_cache(async () => {
+  return prisma.testimonial.findMany({
     take: 5,
     select: {
       id: true,
@@ -71,8 +81,9 @@ const getTestimonials = async () => {
       createdAt: "asc",
     },
   });
-};
-const getFeaturedWorks = async () => {
+}, ["homepage-testimonials"], { revalidate: 300 });
+
+const getFeaturedWorks = unstable_cache(async () => {
   return prisma.project.findMany({
     take: 12,
     where: {
@@ -106,7 +117,7 @@ const getFeaturedWorks = async () => {
       sortOrder: "desc",
     },
   });
-};
+}, ["homepage-featured-works"], { revalidate: 300 });
 
 async function HomeFeaturedWorkSection() {
   const features = await getFeaturedWorks();
