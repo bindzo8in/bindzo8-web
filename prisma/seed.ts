@@ -290,13 +290,6 @@ async function main() {
   //     mediaType: "image",
   //   },
   //   {
-  //     name: "Ranjani Rajkumar",
-  //     position: "UI/UX Designer",
-  //     dateOfJoining: new Date("2022-03-15"),
-  //     mediaUrl: "/binzo8_members/ranjani_mam.png",
-  //     mediaType: "image",
-  //   },
-  //   {
   //     name: "Arjun Pradeep",
   //     position: "Full Stack Developer",
   //     dateOfJoining: new Date("2022-06-01"),

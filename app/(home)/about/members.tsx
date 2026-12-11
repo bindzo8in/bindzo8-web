@@ -15,7 +15,6 @@ const LIMIT = 100;
 const FALLBACK_MEMBERS = [
   { name: "Balaji", position: "Founder", mediaUrl: "/binzo8_members/balaji_sir.png", id: "1" },
   { name: "Manikandan R", position: "Graphic Designer", mediaUrl: "/binzo8_members/mani_bro.png", id: "2" },
-  { name: "Ranjani Rajkumar", position: "UI/UX Designer", mediaUrl: "/binzo8_members/ranjani_mam.png", id: "3" },
   { name: "Jeyapandi R", position: "Developer", mediaUrl: "/binzo8_members/m3.png", id: "4" },
 ];
 
